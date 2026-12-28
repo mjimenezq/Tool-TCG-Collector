@@ -97,6 +97,10 @@ i.im{display:block;background:#8884 0 0/500% 500% no-repeat}i.slot{display:grid;
 .des{display:grid;grid-auto-flow:column;grid-auto-columns:158px;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) #0000;padding:4px 0 12px;margin-right:calc(-1*max(16px,4vw));padding-right:max(16px,4vw)}.des .cov{scroll-snap-align:start}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:18px;max-width:620px}.tabs button{border:1.5px solid var(--line);border-radius:12px;background:none;padding:9px 8px;font-size:15px;line-height:1.2;text-align:left}.tabs b{display:block;font-size:25px;line-height:1.1}.tabs [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .anota.pri2{background:var(--sun);color:#1b1a20;border-color:var(--sun)}.mas1.si{background:var(--ink);color:var(--bg)}
+.trq.mkb{flex-wrap:wrap;gap:8px 12px}.mkb p{align-items:center;font-size:15px}.mkb .val{line-height:1.45;font-weight:600}.mkb .dch{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;font-weight:600}.mkb .dch button{background:none;color:#ffd83a;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}.mkb>button.pri3{padding:0 20px}
+.mk{padding-bottom:18px}.mk>p{font-size:17px;margin-bottom:10px}.mkc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*max(16px,4vw));padding:2px max(16px,4vw) 4px 2px}.mkc button{flex:none;border:1.5px solid var(--line);background:none;border-radius:10px;min-height:48px;padding:0 14px;font-weight:600;white-space:nowrap}.mkc small{font-weight:400;font-size:15px;color:var(--soft);margin-left:5px}.mkc [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b1a20}.mkc [aria-pressed=true] small{color:inherit}
+.mk label{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-weight:600;margin-top:12px}.mk select{height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit;padding:0 10px}
+.mkt{position:relative;touch-action:manipulation}.mkt .gris .ph{opacity:.62}.mkt .tk{position:absolute;right:-3px;top:-7px;width:32px;height:41px;border-radius:6px;border:2.500px solid #fff;background:#1b1a20b0;transform:rotate(12deg);display:grid;place-items:center}.mkt[aria-pressed=true] .tk{background:#ffd83a;border-color:#1b1a20}.mkt[aria-pressed=true] .pic{outline:3px solid #ffd83a}.tk svg{width:22px;height:22px;opacity:0}.mkt[aria-pressed=true] .tk svg{opacity:1}.mkt:disabled{color:inherit;opacity:1}
 .trq{position:sticky;bottom:12px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#1b1a20;color:#fff;border:1.5px solid #ffffff2e;border-radius:16px;padding:10px 10px 10px 18px;margin-bottom:24px;box-shadow:0 8px 26px #0006}.trq p{display:flex;gap:20px;font-size:14px;line-height:1.2}.trq p b{display:block;font-size:19px}.trq button{border:0;border-radius:10px;background:#ffd83a;color:#1b1a20;font-weight:700;min-height:50px;padding:0 16px}
 .ofs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(170px,42vw),1fr));gap:24px 16px;padding-bottom:60px;align-items:start}.opt{position:relative;border:0;background:none;padding:0;text-align:left;display:block}.opt .of{background:light-dark(#efedf2,#26242d);box-shadow:0 3px 10px #0004}.opt b{display:block;font-size:17px;line-height:1.15;margin-top:10px}.opt small{display:block;font-size:14px;line-height:1.35;color:var(--soft)}.opt strong{display:block;font-size:22px;line-height:1.2;margin-top:5px}.opt em{display:block;font-style:normal;font-weight:700;font-size:15px;color:var(--ok);margin-top:2px}
 .card .px em{display:block;line-height:1.45;color:var(--ink)}.card .px .nn{color:var(--soft)}
@@ -198,7 +202,7 @@ footer{padding-block:30px 50px;color:var(--soft);font-size:15px}footer p{max-wid
 <select id="ord" aria-label="Orden"><option value="n">Por número</option><option value="u">Más caras</option><option value="d">Más baratas</option><option value="x">Orden Pokédex</option></select>
 <input id="q2" type="search" placeholder="Buscar aquí" aria-label="Buscar en estas cartas" autocomplete="off"><button class="anota tic" id="amb" aria-pressed="false" hidden>Solo mis sets</button><button class="anota" id="ajus" hidden>Ajustar estado</button></div>
 <div class="tools" id="etools" hidden><select id="eset" aria-label="Set"></select><select id="etod" aria-label="Cambiar el estado de todas las de la lista"></select></div>
-<div class="tools" id="mtools2" hidden style="padding-top:0"><button class="anota" data-esc>Sacar foto</button><details class="filt" id="filt" hidden><summary id="fsum">Más filtros</summary><div class="fs" id="fs"></div><button id="flim">Limpiar filtros</button></details><button class="anota pri2" id="mgu2" hidden>Guardar como colección</button></div>
+<div class="mk" id="mk" hidden></div><div class="tools" id="mtools2" hidden style="padding-top:0"><button class="anota pri2" id="mkb" hidden>Marcar las que tengo</button><button class="anota" data-esc>Sacar foto</button><details class="filt" id="filt" hidden><summary id="fsum">Más filtros</summary><div class="fs" id="fs"></div><button id="flim">Limpiar filtros</button></details><button class="anota pri2" id="mgu2" hidden>Guardar como colección</button></div>
 <div class="tools" id="mtools" hidden><button class="anota" id="mesc" data-esc>Sacar foto a una carta</button><button class="anota pri2" id="mgua">Guardar en mis colecciones</button><button class="anota" id="mcom">Compartir</button><button class="anota" id="mren">Cambiar nombre</button><button class="anota" id="mbor">Borrar</button></div>
 <div class="tools" id="optools" hidden><select id="osort" aria-label="Ordenar oportunidades"><option value="r">Mejor oportunidad</option><option value="p">Mayor diferencia en %</option><option value="s">Mayor ahorro en pesos</option></select><select id="omax" aria-label="Precio máximo"><option value="0">Cualquier precio</option><option value="5000">Hasta $5.000</option><option value="15000">Hasta $15.000</option><option value="30000">Hasta $30.000</option><option value="60000">Hasta $60.000</option></select><select id="ocond" aria-label="Estado"><option value="g">Solo buen estado</option><option value="a">Cualquier estado</option></select></div>
 <details class="como" id="onote" hidden><summary id="onotes"></summary><p id="onotep"></p></details><div class="tools" id="atools" hidden></div><div class="tabs" id="atab" hidden></div>
@@ -223,10 +227,14 @@ dialog{border:0;border-radius:16px;padding:0;background:var(--bg);color:var(--in
 .cols{display:flex;flex-wrap:wrap;gap:10px}.cols input:not([type=color]){position:absolute;opacity:0;width:1px;height:1px}.cols label{margin:0;width:44px;height:44px;border-radius:5px 11px 11px 5px;background:var(--k);cursor:pointer}.cols label:has(:checked){outline:3px solid var(--ink);outline-offset:2px}.cols label:has(:focus-visible){outline:3px solid #2b56c4;outline-offset:2px}
 .quien{display:flex;align-items:center;gap:12px;font-weight:700;font-size:21px;margin-bottom:10px}.quien .av{width:44px;height:44px;font-size:24px;background:var(--sun);color:#1b1a20}
 .dl .chk{display:flex;align-items:center;gap:12px;min-height:44px;margin:4px 0 0}.dl .chk input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}.dl .lk{font-size:15px}
+.eli{padding:0;width:min(560px,96vw);height:min(780px,94dvh);max-height:94dvh;overflow:hidden}.eli[open]{display:flex;flex-direction:column}.eli header{padding:20px 20px 14px}.eli header h3{margin:0}.eli header input{margin-top:12px}.eli .cue{flex:1;overflow:auto;padding:0 20px 20px;overscroll-behavior:contain}.eli .cue h4{position:sticky;top:0;z-index:1;background:var(--bg);font-size:17px;margin:0;padding:8px 0}.eli .lst{padding-bottom:10px}.eli .pie{display:flex;gap:8px;border-top:1px solid var(--line);padding:12px 20px}.eli .pie button{flex:1 1 0;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:none;font-weight:600;padding:0 8px;line-height:1.15}
+.eli .lgx{height:92px;display:grid;place-items:center start}.eli .lgx img{max-width:230px;max-height:88px;object-fit:contain}.eli .cif{margin:6px 0 4px}.eli .cif dt,.eli .cif small{color:var(--soft)}.eli .cue select{width:100%;height:50px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit;padding:0 12px}
+.opc{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:14px;background:none;min-height:78px;padding:8px 14px 8px 8px;margin-top:10px;line-height:1.2}.opc svg{width:64px;height:58px;flex:none}.opc b{display:block;font-size:19px}.opc small{display:block;font-size:15px;color:var(--soft);margin-top:3px}
 .cant{display:inline-flex;align-items:center;gap:10px}.cant button,.quita{border:1.5px solid var(--line);background:none;border-radius:10px;min-width:44px;min-height:44px;font-weight:700}.quita{width:100%;margin-top:12px}
 </style>
 <dialog id="ses" class="dl" aria-labelledby="sest"></dialog>
 <dialog id="com" class="dl" aria-labelledby="comt"></dialog>
+<dialog id="eli" class="dl eli" aria-labelledby="elit"></dialog>
 <dialog id="nue" class="dl" aria-labelledby="nuet"><form method="dialog" id="nuef"><h3 id="nuet">Agregar colección</h3><p id="nuep">Sirve para una carpeta, un mazo o lo que quieras. Después le agregas cartas con fotos.</p><label for="nuen">Nombre</label><input id="nuen" maxlength="40" autocomplete="off" placeholder="Por ejemplo, Carpeta roja"><p style="margin:14px 0 6px;font-weight:600;color:inherit;font-size:inherit">Color</p><div class="cols" id="nuec" role="radiogroup" aria-label="Color"></div><div class="fila"><button type="button" id="nuex">Cancelar</button><button class="si" value="ok">Crear</button></div><button type="button" class="quita" id="nuea" data-arma>Mejor armarla por Pokémon, rareza o tipo</button></form></dialog>
 <dialog id="dlg" aria-labelledby="dn"><div class="det" id="det"></div><div class="nav"><button id="pv">Anterior</button><button id="cl" autofocus>Cerrar</button><button id="nx">Siguiente</button></div></dialog>
 
@@ -257,6 +265,8 @@ const moda=a=>{const n={};a.forEach(c=>{const e=est(c);n[e]=(n[e]||0)+1});return
 const cifras=(a,mas='',tit='Máster set',ten='Tengo',fal='Me falta')=>{const T=a.filter(c=>c.own),e=enE||moda(T),s=COND[e][2],v=x=>enEdo(x,e),t=v(a),o=suma(T),f=v(a.filter(c=>!c.own));
  return `<dl class="cif"><div><dt>${tit} en ${s}</dt><dd>${us0(t)}<small>${mil(t)}</small></dd></div><div><dt>${ten}</dt><dd>${us0(o)}<small>${pct(o,t)} del valor</small></dd></div><div><dt>${fal} en ${s}</dt><dd>${us0(f)}<small>${mil(f)}</small></dd></div>${mas}</dl>
  <div class="eq"><span id="eql">Ver el valor en</span><div role="group" aria-labelledby="eql">${Object.entries(COND).filter(([i])=>i!='d'||e=='d').map(([i,[n,,g]])=>`<button data-en="${i}" aria-pressed="${i==e}" aria-label="${g}, ${n.toLowerCase()}">${g}</button>`).join('')}</div></div>`};
+// Las que ya hay, a lo que se venden en Chile: la más barata de cada una, en su estado o mejor
+const miCh=a=>{const T=a.filter(c=>c.own),x=sumaCL(T);return x.n?`<div><dt>${CL} Las que ${segun('tengo','tienes','tiene')}, en Chile</dt><dd>${clp(Math.round(x.v/1000)*1000)}<small>${x.n} de ${T.length} a la venta</small></dd></div>`:''};
 // Lo pagado se guarda solo en este equipo (localStorage). Nunca va al repo.
 let pag={};try{pag=JSON.parse(localStorage.getItem('pagado'))||{}}catch(e){}
 const guarda=()=>{if(!pag.d&&Object.keys(pag).some(k=>k!='e'))pag.d=HOY();try{localStorage.setItem('pagado',JSON.stringify(pag));return true}catch(e){return false}};
@@ -305,7 +315,7 @@ const fuera=()=>{const m=new Map(),pon1=(i,x,u)=>{if(!delAlbum(i)&&!m.has(i))m.s
 const ajustables=()=>{const v=new Set(),L=conAlbum()?all.filter(c=>c.own):[];L.forEach(c=>v.add(c.tid));Object.keys(tengo).forEach(i=>{if(!v.has(i)&&CA?.por[i]){v.add(i);L.push(CA.por[i])}});mias.forEach(k=>deMia(k).forEach(c=>{if(!v.has(c.x.i)){v.add(c.x.i);L.push(c)}}));return L};
 const misTodas=()=>[...(conAlbum()?all.filter(c=>c.own):[]),...fuera()];
 const bajaS=()=>fetch('cartas/sets.json').then(r=>r.json());let antesS=bajaS().catch(()=>null);
-const cSets=()=>pideS??=antesS.then(d=>d||bajaS()).then(d=>{antesS=Promise.resolve(null);d.inv={};d.deAlb={};Object.entries(d.alb).forEach(([k,i])=>{const[s,n]=k.split('_'),c=get(s,n);d.deAlb[s]??=setDe(i);if(c){c.tid=i;d.inv[i]=c}});d.por={};d.sets=d.sets.map(([id,n,ser,f,k,logo,sym,ab])=>d.por[id]={id,n,ser,f,k,logo,sym,ab});return SE=d}).catch(x=>{pideS=null;throw x});
+const cSets=()=>pideS??=antesS.then(d=>d||bajaS()).then(d=>{antesS=Promise.resolve(null);d.inv={};d.deAlb={};Object.entries(d.alb).forEach(([k,i])=>{const[s,n]=k.split('_'),c=get(s,n);d.deAlb[s]??=setDe(i);if(c){c.tid=i;d.inv[i]=c}});d.por={};d.sets=d.sets.map(([id,n,ser,f,k,logo,sym,ab,of])=>d.por[id]={id,n,ser,f,k,logo,sym,ab,of});return SE=d}).catch(x=>{pideS=null;throw x});
 const cCartas=()=>pideC??=Promise.all([cSets(),fetch('cartas/cartas.json').then(r=>r.json())]).then(([S,d])=>{
  const L=[],por={},porS={};S.sets.forEach(s=>(d.c[s.id]||[]).forEach(([l,n,g,r,ti,fin,il,u,tp])=>{const i=s.id+'-'+l,a=S.inv[i],c={cat:1,i,s:s.id,n:l,lab:l,name:n,set:s.n,foto:g?`en/${S.ser[s.ser][0]}/${s.id}/${l}`:'',vec:g==1,tp,rar:d.rar[r]||'',type:d.tip[ti]||'',fin:fin||0,ilu:d.ilu[il]||'',usd:a?.usd||u||null,min:a?.min,best:a?.best,id:a?.id,dex:a?.dex,a};
   Object.defineProperties(c,{own:{get:()=>tiene(i)},q:{get:()=>cant(c)}});if(a?.usd)Object.defineProperty(c,'usd',{enumerable:true,get:()=>a.usd,set(){}});
@@ -335,7 +345,7 @@ const delta=(v,p)=>v<p?bajoP(v,p):`<span class="sube">${peso2(v,p)}<small>${porc
 const voy=g=>g.p&&g.v>g.p?`<div><dt>${ses?'Voy ganando':'Va ganando'}</dt><dd>${delta(g.v,g.p)}</dd></div>`:'';
 function pinta(){
  if($('set').hidden)portada();
- if(NAME[view])$('scif').innerHTML=cifras(pool,enCh(pool)+voy(inv(view)))+(pool.some(c=>c.own)?`<button class="anota" data-gs="${view}">${dueno()?'Gráfico y lo que pagué':'Ver gráfico'}</button>`:'');
+ if(NAME[view])$('scif').innerHTML=cifras(pool,miCh(pool)+enCh(pool)+voy(inv(view)))+(pool.some(c=>c.own)?`<button class="anota" data-gs="${view}">${dueno()?'Gráfico y lo que pagué':'Ver gráfico'}</button>`:'');
 }
 // Gráficos. historial.json trae el precio casi nueva de cada producto de TCGplayer, en centavos de dólar; historial-1ed.json, el de las 1ª edición, y se baja solo si hay alguna.
 let HI=null,pideH=null,HOYP=0,verG=!!lee('grafico',0),rgo=lee('rango',6),mon=lee('moneda','u'),gset='todo',gDe='';
@@ -518,35 +528,40 @@ function banda(){
 }
 const get=(s,n)=>all.find(c=>c.s==s&&c.n==n);
 const ph=(c,big)=>c.tp?`<img class="ph" loading="lazy" alt="${esc(c.name)}" src="https://tcgplayer-cdn.tcgplayer.com/product/${+c.tp}_${big?'in_600x600':'200w'}.jpg"><span class="fm">${c.own?segun('Sin foto mía','La tienes','Sin foto'):F3()}</span>`:'';
-const pic=(c,big)=>c.cat&&delAlbum(c.i)?.own&&c.a.img?pic(c.a,big):c.x||c.cat?`<span class="pic${c.own?'':' gris'} van">${c.foto||c.tp?`<img class="ph" ${big?'':'loading="lazy"'} alt="${esc(c.name)}" src="${esc(urlF(c.foto,c.tp,big))}">`:''}<b>${esc(c.lab)}</b>${c.own&&c.q>1?`<span class="tag">x${c.q}</span>`:c.own&&c.a?.ed1?'<span class="tag">1ª ed.</span>':''}${big?'':sigla(c)}</span>`:c.img?`<span class="pic">${face(c,big)}${c.ed1?'<span class="tag">1ª ed.</span>':''}${c.patch?'<span class="tag pat">Parche</span>':c.ref?'<span class="tag pat" style="background:#374151">Referencia</span>':''}${big?'':sigla(c)}</span>`
+const pic=(c,big)=>c.cat&&delAlbum(c.i)?.own&&c.a.img?pic(c.a,big):big==2?pic(c).replace(/<span class="edo".*?<\/span>/,''):c.x||c.cat?`<span class="pic${c.own?'':' gris'} van">${c.foto||c.tp?`<img class="ph" ${big?'':'loading="lazy"'} alt="${esc(c.name)}" src="${esc(urlF(c.foto,c.tp,big))}">`:''}<b>${esc(c.lab)}</b>${c.own&&c.q>1?`<span class="tag">x${c.q}</span>`:c.own&&c.a?.ed1?'<span class="tag">1ª ed.</span>':''}${big?'':sigla(c)}</span>`:c.img?`<span class="pic">${face(c,big)}${c.ed1?'<span class="tag">1ª ed.</span>':''}${c.patch?'<span class="tag pat">Parche</span>':c.ref?'<span class="tag pat" style="background:#374151">Referencia</span>':''}${big?'':sigla(c)}</span>`
  :`<span class="pic no" style="--t:${esc(c.bg)}">${ph(c,big)}<b>${esc(c.lab)}</b><small>${c.own?'Sin foto':F3()}</small></span>`;
 const GL='<svg class="ic" viewBox="0 0 24 24" role="img" aria-label="Precio internacional"><circle cx="12" cy="12" r="10.5" fill="#2f7fd6"/><path d="M4 6.5 9 3l3.5 1-1 3-3.5 1.500L7 12l-3.500-1zM8 13l4.500 1 1 3-3 4.500L8.500 18zM15 7l5-1.500 2.400 5L20 15l-3-1-2.500-3z" fill="#5fc06b"/><circle cx="12" cy="12" r="10.5" fill="none" stroke="#1d4f8a"/></svg>',
  CL='<svg class="ic fl" viewBox="0 0 30 20" role="img" aria-label="En Chile"><path fill="#fff" d="M0 0h30v10H0z"/><path fill="#d52b1e" d="M0 10h30v10H0z"/><path fill="#0039a6" d="M0 0h10v10H0z"/><path fill="#fff" d="m5 2 .7 2.100h2.200L6.100 5.400l.7 2.100L5 6.200 3.200 7.500l.7-2.100L2.100 4.100h2.200z"/><path fill="none" stroke="#0004" d="M.5.5h29v19H.5z"/></svg>';
 // Precio en Chile: la mas barata a la venta en TCGmatch, en el mismo estado o mejor. ok:0 si solo hay en peor estado. Solo lo traen las cartas del album.
 const RK=e=>'nlmhd'.indexOf(e),cartaCL=c=>c.a||(c.best?c:SE?.inv[idT(c)]);
 const enCL=(c,e=c.own?est(c):'n')=>{const a=cartaCL(c),L=a?offers(a).sort((x,y)=>x.p-y.p):[],k=Math.max(1,RK(e)),o=L.find(x=>RK(x.st)<=k);return o?{...o,ok:1}:L[0]&&{...L[0],ok:0}};
-const sumaCL=a=>a.reduce((t,c)=>{const o=enCL(c),q=c.own?c.q||1:1;return o?.ok?{v:t.v+o.p*q,n:t.n+1}:t},{v:0,n:0});
+const sumaCL=(a,e)=>a.reduce((t,c)=>{const o=enCL(c,e),q=c.own&&!e?c.q||1:1;return o?.ok?{v:t.v+o.p*q,n:t.n+1}:t},{v:0,n:0});
 const todasCL=c=>{const a=cartaCL(c);return a?offers(a).sort((x,y)=>x.p-y.p):[]};
 const linCL=c=>{const o=c.own?enCL(c):todasCL(c)[0];return o?`<em>${CL} ${clp(o.p)}${RK(o.st)<=Math.max(1,c.own?RK(est(c)):0)?'':` <small>${COND[o.st][2]}</small>`}</em>`:c.usd?`<em class="nn">≈ ${peso(uv(c))}</em>`:''};
 const opE=(e,sig)=>Object.entries(COND).map(([v,[n,,s]])=>`<option value="${v}" ${v==e?'selected':''}>${n}${sig?` (${s})`:''}</option>`).join('');
 const sigla=c=>c.own&&!/^(estados|pokedex|amigo)/.test(view||'')?`<span class="edo" title="${COND[est(c)][0]}">${COND[est(c)][2]}</span>`:'';
 const px=c=>`<span class="px">${c.cat?`<em class="nn">n.º ${esc(c.lab)}</em>`:''}${c.usd?`<em>${GL} ${us(uv(c))}</em>`:'<em class="nn">Sin precio</em>'}${linCL(c)}</span>`;
-const tile=(c,i)=>c.cat?`<div class="ct"><button class="card" data-i="${i}">${pic(c)}<strong>${esc(c.name)}</strong>${/^(buscar|idea|mia)/.test(view)?`<em class="st2">${esc(c.set)}</em>`:''}${px(c)}</button>${c.own||VIS?'':`<button class="mas1" data-mas="${esc(c.i)}" aria-label="Agregar ${esc(c.name)}, ${esc(c.lab)}">+</button>`}</div>`:`<button class="card" data-i="${i}">${pic(c)}<strong>${esc(c.name)}</strong>${px(c)}</button>`;
-const tileE=(c,i)=>`<div class="ct es">${tile(c,i)}<select data-ei="${i}" ${est(c)=='n'?'':'class="mal"'} aria-label="Estado de ${esc(c.name)}, ${esc(c.lab)}">${opE(est(c))}</select></div>`;
+// + la agrega y ✓ la saca. Las del álbum del dueño no se sacan desde aquí.
+const tic=c=>{const i=idT(c);return !i||c.x||VIS||delPub(c)||demo()&&c.own?'':`<button class="mas1${c.own?' si':''}" data-mas="${esc(i)}" aria-pressed="${!!c.own}" aria-label="La tengo: ${esc(c.name)}, ${esc(c.lab)}">${c.own?'✓':'+'}</button>`};
+const carta=(c,i)=>`<button class="card" data-i="${i}">${pic(c)}<strong>${esc(c.name)}</strong>${c.cat&&/^(buscar|idea|mia|mias|faltan)/.test(view)?`<em class="st2">${esc(c.set)}</em>`:''}${px(c)}</button>`,tile=(c,i)=>`<div class="ct">${carta(c,i)}${tic(c)}</div>`;
+// Para marcar rápido: toda la carta es el botón
+const TK='<svg viewBox="0 0 24 24" fill="none" stroke="#1b1a20" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 6.500"/></svg>';
+const tileM=c=>`<button class="card mkt" data-mk="${esc(idT(c))}" aria-pressed="${!!c.own}" ${delPub(c)?'disabled':''}>${pic(c,2)}<i class="tk">${TK}</i><strong>${esc(c.name)}</strong><em>n.º ${esc(c.lab)}</em></button>`;
+const tileE=(c,i)=>`<div class="ct es">${carta(c,i)}<select data-ei="${i}" ${est(c)=='n'?'':'class="mal"'} aria-label="Estado de ${esc(c.name)}, ${esc(c.lab)}">${opE(est(c))}</select></div>`;
 const cover=(id,name,col,c,t,sub,p)=>`<button class="cov" data-go="${id}" style="--c:${col};--p:${p}%"><b>${esc(name)}</b>${mini(c)}<span>${sub}${p==null?'':'<i></i>'}</span></button>`;
 
 const best=a=>a.filter(c=>c.own&&c.img&&!c.patch).sort((x,y)=>(y.usd||0)-(x.usd||0))[0]||a[0];
 // Según de quién es lo que se ve: el álbum del dueño, la de quien entró o la de ejemplo
 const segun=(a,b,c)=>dueno()?a:ses?b:c,T3=()=>segun('Tengo','Tienes','Tiene'),F3=()=>segun('Me falta','Te falta','Le falta'),dice=c=>demo()?c.own?'Está en el ejemplo':'No está en el ejemplo':c.own?segun('La tengo','La tienes','La tiene'):F3();
 const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/></svg>';
-const botones=()=>VIS?'<button class="pri" id="cmp1">Compararla con la mía</button><button id="salv">Salir</button>':demo()?`<button class="pri" data-emp>Empezar mi colección</button><button data-go="sets">Ver todos los sets</button><button data-esc>${CAM}Sacar foto</button>`:`<button class="pri" data-esc>${CAM}Sacar foto a una carta</button><button data-go="sets">Mis sets</button><button data-nueva>Agregar colección</button>`;
+const botones=()=>VIS?'<button class="pri" id="cmp1">Compararla con la mía</button><button id="salv">Salir</button>':demo()?`<button class="pri" data-emp>Empezar mi colección</button><button data-go="sets">Ver todos los sets</button><button data-esc>${CAM}Sacar foto</button>`:`<button class="pri" data-eli>Agregar cartas de un set</button><button data-esc>${CAM}Sacar foto</button><button data-go="sets">Mis sets</button>${dueno()?'<button data-nueva>Agregar colección</button>':''}`;
 // Abanico de quien no tiene fotos propias: sus cinco cartas más valiosas, o las del ejemplo
 const fotoId=i=>{const s=SE?.por[setDe(i)];return s?`en/${SE.ser[s.ser][0]}/${s.id}/${i.slice(s.id.length+1)}`:''};
 const fanO=()=>{const v=new Set(),L=[...misTodas()].sort((a,b)=>uv(b)-uv(a)).map(idT).filter(i=>i&&!v.has(i)&&v.add(i));return(demo()||L.length<5?DE.fan||[]:L.slice(0,5)).map((i,j)=>`<button data-ci="${esc(i)}" style="--r:${(j-2)*13}deg" aria-label="${esc(SE?.inv[i]?.name||'Ver la carta')}"><img class="im ph2" alt="" src="${esc(urlF(fotoId(i),0,1))}"></button>`).join('')};
 function home(){
  document.querySelectorAll('#org [data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o==org));
  const own=misTodas(),nc=own.reduce((t,c)=>t+(c.q||1),0),alb=conAlbum();
- $('sum').textContent=demo()?'Así se ve una colección: cuánto vale, cuánto va ganando y qué le falta. Arma la tuya cuando quieras.':nc?`${pl(nc.toLocaleString('es-CL'))}, cada una con el precio de su estado.`:'Aún no tienes cartas. Elige un set y marca las que tienes, o sácales una foto.';
+ $('sum').textContent=demo()?'Así se ve una colección: cuánto vale, cuánto va ganando y qué le falta. Arma la tuya cuando quieras.':nc?`${pl(nc.toLocaleString('es-CL'))}, cada una con el precio de su estado.`:'Aún no tienes cartas. Elige un set y marca las que tienes.';
  $('avm').hidden=!esM()||alb;$('bot').innerHTML=botones();$('qmis').hidden=!alb;$('ami').hidden=$('gus').hidden=!!VIS;
  $('fan2').innerHTML='';$('fan').innerHTML=!alb?fanO():$('fan2').innerHTML=FANM.map(([s,n],i)=>{const c=get(s,n);return `<button data-c="${s}_${n}" style="--r:${(i-2)*13}deg" aria-label="${esc(c.name)}">${mini(c)}</button>`}).join('');
  $('due').textContent=demo()?'Colección de ejemplo':'Colección de '+(VIS?.n||ses);$('qcol').textContent=VIS?'Sus sets':'Mis Colecciones';$('qest').hidden=!ses;
@@ -560,7 +575,7 @@ function open(id){
  const L=LISTS.find(l=>l[0]==id);let t,col;
  const isOp=id=='oportunidades';$('tools').hidden=isOp;$('optools').hidden=!isOp;$('onote').hidden=!isOp;$('grid').className=isOp?'ofs':'grid';
  $('more').hidden=true;$('scif').innerHTML='';cabe=null;const lg=SE?.por[SE.deAlb[id]||id.replace(/^set-/,'')]?.logo;$('tl').innerHTML=lg?`<img class="ph2" alt="" src="${esc(urlLogo(lg))}">`:'';if(id!=view)enE=null;
- $('mtools').hidden=$('mtools2').hidden=$('filt').hidden=$('atools').hidden=$('atab').hidden=$('trq').hidden=$('mgu2').hidden=$('etools').hidden=$('ajus').hidden=true;$('seg').hidden=false;$('none').textContent='No hay cartas con ese filtro.';
+ $('mk').hidden=$('mkb').hidden=true;$('trq').className='trq';if(id!=view&&marca!=id){antesT=null;dichoM=marca=''}$('mtools').hidden=$('mtools2').hidden=$('filt').hidden=$('atools').hidden=$('atab').hidden=$('trq').hidden=$('mgu2').hidden=$('etools').hidden=$('ajus').hidden=true;$('seg').hidden=false;$('none').textContent='No hay cartas con ese filtro.';
  if(id.startsWith('set-')&&SE&&!SE.por[id.slice(4)]){location.hash='sets';return}
  if(id=='ganancia'){view=id;$('tools').hidden=true;$('grid').className='gan';$('grid').innerHTML='';$('none').hidden=true;$('tt').textContent=ses?'Mi portafolio':VIS?'Portafolio de '+VIS.n:'Portafolio de ejemplo';$('top').style.setProperty('--c','#1d1b22');$('ts').textContent=demo()?`Las cartas y los costos son inventados. Los precios son reales, al ${FECHA}.`:`Precios al ${FECHA}. Se actualizan solos cada mañana.`;$('tb').hidden=true;$('home').hidden=true;$('set').hidden=false;drawGan();return}
  if(isOp){view=id;$('tt').textContent='Oportunidades';$('top').style.setProperty('--c','#1d1b22');$('tb').hidden=true;$('home').hidden=true;$('set').hidden=false;drawOps();return}
@@ -574,7 +589,7 @@ function open(id){
  $('mesc').hidden=!!RG;$('mgua').hidden=!RG||!!P;$('mcom').hidden=!RG;$('mren').hidden=$('mbor').hidden=!P;
  if(RG){pool=porRegla(RG.r);t=RG.nombre;col=RG.color;$('mtools').hidden=$('mtools2').hidden=$('filt').hidden=false}
  else if(P){pool=deMia(P);t=P.nombre;col=P.color;$('mtools').hidden=false;$('seg').hidden=true;$('none').textContent='Todavía no hay cartas aquí. Sácale una foto a la primera.'}
- else if(Z){pool=CA.L.filter(c=>c.s==Z).sort((a,b)=>a.lab.localeCompare(b.lab,'en',{numeric:true}));t=SE.por[Z].n;col='#1d1b22';$('mtools2').hidden=$('filt').hidden=false}
+ else if(Z){pool=CA.L.filter(c=>c.s==Z).sort((a,b)=>a.lab.localeCompare(b.lab,'en',{numeric:true}));t=SE.por[Z].n;col='#1d1b22';$('filt').hidden=false;$('mtools2').hidden=marca==id;$('mkb').hidden=!!VIS}
  else if(id=='estados'){if(!CA&&Object.keys(tengo).some(i=>!delAlbum(i)))cCartas().then(()=>{if(view==id)open(id)},()=>{});pool=ajustables();t=V[0];col='#1d1b22';$('etools').hidden=$('onote').hidden=false;$('seg').hidden=true;$('none').textContent=pool.length?'No hay cartas con ese nombre.':'Todavía no tienes cartas. Sácale una foto a la primera.';$('onotes').textContent='¿En qué estado está mi carta?';$('onotep').innerHTML=GUIA}
  else if(V){const m=VC&&enMis();pool=VC?CA.L.filter(c=>m(c)):all;t=V[0];col='#1b1a20'}
  else if(id=='pokedex'){pool=species();t='Pokédex';col='#a5281d'}
@@ -586,17 +601,17 @@ function open(id){
  view=id;$('tt').textContent=t;$('top').style.setProperty('--c',col);
  const o=pool.filter(c=>c.own).length,isSet=!!RG||(!L&&!V&&!P&&id!='buscar');
  $('ts').textContent=P&&!RG?pl(cuenta(P))+' en este equipo':id=='estados'?'Elige cómo está cada una y su precio cambia al instante.':V?`De ${segun('todas mis colecciones','todos tus sets',VIS?'todos sus sets':'los sets del ejemplo')}. Cambia el filtro y el orden como quieras.`:id=='pokedex'?`${T3()} al menos una carta de ${o} de ${pool.length} Pokémon`:isSet?`${T3()} ${o} de ${pool.length}${RG?.de?'. Idea de '+RG.de:''}`:id=='baratas-que-faltan'?'De US$5 o menos, de la más barata a la más cara':id=='buscar'?CA?arma?'Escribe uno o más Pokémon, o elige filtros. Cuando te guste, guárdala.':tsBus():'Cargando el catálogo completo…':`${pool.length} cartas`;
- pinta();if(Z||RG){cabe=()=>{const g=Z&&inv(Z);$('scif').innerHTML=cifras(pool,g?voy(g):'',RG?'Completa':'Máster set',T3(),F3())+(g&&pool.some(c=>c.own)?`<button class="anota" data-gs="${esc(Z)}">Ver gráfico</button>`:'')};cabe()}
+ pinta();if(Z||RG){cabe=()=>{const g=Z&&inv(Z);$('scif').innerHTML=cifras(pool,miCh(pool)+enCh(pool)+(g?voy(g):''),RG?'Completa':'Máster set',T3(),F3())+(g&&pool.some(c=>c.own)?`<button class="anota" data-gs="${esc(Z)}">Ver gráfico</button>`:'')};cabe()}
  if(P&&RG)gusto();
  if(P&&!RG){const g=invM(P),u=suma(pool);$('scif').innerHTML=`<dl class="cif"><div><dt>Vale hoy</dt><dd>${clp(valeDe(pool))}<small>${us0(u)}</small></dd></div>${voy(g)}</dl>`;refresca(P)}
  $('tb').hidden=!isSet;$('tb').firstChild.style.width=o/pool.length*100+'%';
  $('home').hidden=true;$('set').hidden=false;draw();
 }
-const filaS=(s,n)=>`<button class="st" data-go="set-${esc(s.id)}"><span class="lg">${s.logo?`<img class="ph2" loading="lazy" alt="" src="${esc(urlLogo(s.logo))}">`:''}<s>${esc(s.ab||s.n)}</s></span><span><b>${esc(s.n)}</b><small>${n} de ${s.k}</small></span>${anillo(n,s.k)}</button>`;
+const filaS=(s,n,at)=>`<button class="st" ${at||`data-go="set-${esc(s.id)}"`}><span class="lg">${s.logo?`<img class="ph2" loading="lazy" alt="" src="${esc(urlLogo(s.logo))}">`:''}<s>${esc(s.ab||s.n)}</s></span><span><b>${esc(s.n)}</b><small>${n} de ${s.k}</small></span>${anillo(n,s.k)}</button>`;
 // Portada de quien no es el dueño: sus propios sets primero
 function tusSets(otro){
  $('tus').hidden=!otro||!SE;if(!otro||!SE)return;const m=cuentaSets(),L=SE.sets.filter(s=>m[s.id]).sort((a,b)=>m[b.id]/b.k-m[a.id]/a.k);
- $('tus').innerHTML=`<h2>${ses?'Tus sets':'Sets del ejemplo'}</h2>${L.length?`<div class="lst" style="margin-top:16px;padding:0">${L.slice(0,6).map(s=>filaS(s,m[s.id])).join('')}</div>`:'<p class="sub2" style="margin-bottom:0">Aquí van a aparecer los sets de tus cartas, con cuánto llevas de cada uno.</p>'}<div class="qs"><button data-go="sets">${L.length?'Ver todos los sets':'Elegir un set'}</button>${L.length?`<button data-go="faltan-caras">Lo que ${ses?'me':'le'} falta</button>${ses?'<button data-go="estados">Estado de mis cartas</button>':''}`:''}</div>`;
+ $('tus').innerHTML=`<h2>${ses?'Tus sets':'Sets del ejemplo'}</h2>${L.length?`<div class="lst" style="margin-top:16px;padding:0">${L.slice(0,6).map(s=>filaS(s,m[s.id])).join('')}</div>`:'<p class="sub2" style="margin-bottom:0">Aquí van a aparecer los sets de tus cartas, con cuánto llevas de cada uno.</p>'}<div class="qs">${L.length?'':'<button data-eli>Elegir un set</button>'}<button data-go="sets">Ver todos los sets</button>${L.length?`<button data-go="faltan-caras">Lo que ${ses?'me':'le'} falta</button>${ses?'<button data-go="estados">Estado de mis cartas</button>':''}`:''}</div>`;
 }
 let verT=false,arma=false;
 const tsBus=()=>`En ${CA.L.length.toLocaleString('es-CL')} cartas de ${SE.sets.length} sets, en inglés`;
@@ -604,10 +619,69 @@ const anillo=(o,k)=>{const p=k?o/k*100:0;return `<span class="ani" style="--p:${
 function drawSets(){
  const m=cuentaSets(),con=SE.sets.filter(s=>m[s.id]),L=verT?SE.sets:con,sm=(a,f)=>a.reduce((t,s)=>t+f(s),0),tn=s=>m[s.id]||0,tk=s=>s.k;
  $('ts').textContent=`${pl(sm(con,tn))} en ${con.length} ${con.length==1?'set':'sets'}. Hay ${SE.sets.length} sets disponibles.`;
- $('grid').innerHTML=`<div class="tot"><p><b>${sm(con,tn).toLocaleString('es-CL')}</b> de ${sm(con,tk).toLocaleString('es-CL')} en ${ses?'tus sets':'estos sets'}</p><div class="seg"><button data-vt="" aria-pressed="${!verT}">Con cartas</button><button data-vt="1" aria-pressed="${verT}">Todos</button></div></div>`
+ $('grid').innerHTML=(VIS?'':'<div class="tools" style="padding-bottom:0"><button class="anota pri2" data-eli>Agregar cartas de un set</button></div>')+`<div class="tot"><p><b>${sm(con,tn).toLocaleString('es-CL')}</b> de ${sm(con,tk).toLocaleString('es-CL')} en ${ses?'tus sets':'estos sets'}</p><div class="seg"><button data-vt="" aria-pressed="${!verT}">Con cartas</button><button data-vt="1" aria-pressed="${verT}">Todos</button></div></div>`
  +(L.length?SE.ser.map(([,n],j)=>{const a=L.filter(s=>s.ser==j);if(!a.length)return '';const o=sm(a,tn),k=sm(a,tk);return `<details ${!verT||o?'open':''}><summary><b>${esc(n)}<small>${a.length} ${a.length==1?'set':'sets'}, ${o.toLocaleString('es-CL')} de ${k.toLocaleString('es-CL')} cartas</small></b>${anillo(o,k)}</summary><div class="lst">${a.map(s=>filaS(s,tn(s))).join('')}</div></details>`}).join('')
- :'<p style="font-size:18px;padding-bottom:20px">Aún no agregas cartas. Sácale una foto a la primera, o toca Todos y elige un set.</p><button class="anota" data-esc>Sacar foto a una carta</button>');
+ :'<p style="font-size:18px;padding-bottom:20px">Aún no agregas cartas. Elige un set y marca las que tienes.</p>');
 }
+// Menú para elegir un set y decir de una vez cuáles se tienen
+let eliS='',edoM='n';const ALB0={};
+const CART=(n,s='')=>`<svg viewBox="4 6 58 48" aria-hidden="true" ${s}><g stroke="#1b1a20" stroke-width="2.600">${[['#8465dc',-24],['#ff6a4d',-6],['#ffd83a',12]].slice(3-n).map(([f,g])=>`<rect x="19.500" y="11" width="27" height="38" rx="4.200" fill="${f}" transform="rotate(${g} 33 58)"/>`).join('')}</g><path d="M26 30.500l5.400 5.400L40.800 23.700" fill="none" stroke="#1b1a20" stroke-width="5.800" stroke-linecap="round" stroke-linejoin="round" transform="rotate(12 33 58)"/></svg>`;
+const comunes=L=>L.filter(c=>/^(common|uncommon)$/i.test(c.rar)),numeradas=(L,s)=>s.of?L.filter(c=>/^\d+[a-z]?$/i.test(c.lab)&&parseInt(c.lab)<=s.of):[];
+// Los grupos que se marcan juntos: [id, nombre, detalle, cartas]
+const grupos=s=>{const L=CA.porS[s.id]||[],N=numeradas(L,s),C=comunes(L),r=[['todas','Las tengo todas',`Las ${L.length} cartas${N.length?', con las especiales':''}`,L]];
+ if(N.length&&N.length<L.length)r.push(['num','Tengo las normales, sin las especiales',`${N.length} cartas, de la 1 a la ${s.of}`,N]);
+ if(C.length&&C.length<(N.length||L.length))r.push(['com',N.length?'Tengo solo las comunes':'Tengo las normales, sin las raras',`${C.length} cartas, comunes y poco comunes`,C]);return r};
+async function elige(id=''){
+ if(!await conSesion())return;eliS=id;const d=$('eli');if(!SE)try{await cSets()}catch(x){alert('No pude cargar los sets. Revisa tu conexión y prueba de nuevo.');return}
+ Object.entries(SE.deAlb).forEach(([a,i])=>ALB0[i]=a);pintaEli();if(!d.open)d.showModal()}
+const listaEli=q=>{const m=cuentaSets(),p=plano(q).split(/\s+/).filter(Boolean),n=s=>m[s.id]||0,L=SE.sets.filter(s=>{s.b??=plano([s.n,s.ab,SE.ser[s.ser][1],NAME[ALB0[s.id]]].join(' '));return p.every(x=>s.b.includes(x))}),g=(t,a)=>a.length?`<h4>${esc(t)}</h4><div class="lst">${a.map(s=>filaS(s,n(s),`data-es="${esc(s.id)}"`)).join('')}</div>`:'';
+ return(p.length?'':g('Los que ya empezaste',L.filter(n)))+SE.ser.map(([,t],j)=>g(t,L.filter(s=>s.ser==j&&(p.length||!n(s))))).join('')||'<p style="padding-top:10px">No encontré ese set. Prueba con el nombre en inglés.</p>'};
+function pintaEli(){
+ const d=$('eli'),s=SE.por[eliS];
+ if(!s){d.innerHTML=`<header><h3 id="elit">¿De qué set tienes cartas?</h3><input id="eliq" type="search" placeholder="Busca un set, por ejemplo Jungle" aria-label="Buscar un set" autocomplete="off"></header><div class="cue" id="elil">${listaEli('')}</div><div class="pie"><button data-esc>Sacar foto</button><button data-cierra>Cancelar</button></div>`;return}
+ const L=CA?.porS[s.id],y=cuentaSets()[s.id]||0;
+ d.innerHTML=`<header style="padding-bottom:6px"><button class="lk" data-es="">Elegir otro set</button></header><div class="cue">${s.logo?`<div class="lgx"><img class="ph2" alt="" src="${esc(urlLogo(s.logo))}"></div>`:''}<h3 id="elit">${esc(s.n)}</h3><p>${s.k} cartas${s.f?', de '+s.f.slice(0,4):''}.${y?` Ya tienes ${y}.`:''}</p>${L?`<div id="eliv">${valeEli(L)}</div><label for="elie" style="margin-top:14px">¿En qué estado están?</label><select id="elie">${opE(edoM,1)}</select>${grupos(s).map(([k,t,x],j)=>`<button class="opc" data-ep="${k}">${CART(3-Math.min(j,1))}<span><b>${t}</b><small>${x}</small></span></button>`).join('')}<button class="opc" data-ep="">${CART(1)}<span><b>Las voy marcando</b><small>Tocas cada carta que tienes, y otro toque la saca</small></span></button>`:'<p role="status">Cargando las cartas…</p>'}</div><div class="pie"><button data-cierra>Cancelar</button></div>`;
+ if(!L)cCartas().then(()=>{if($('eli').open&&eliS==s.id)pintaEli()},()=>{const p=d.querySelector('[role=status]');if(p)p.textContent='No pude cargar las cartas. Revisa tu conexión y prueba de nuevo.'})}
+// Lo que cuesta el set entero, afuera y en Chile, en el estado elegido
+const valeEli=L=>{const v=enEdo(L,edoM),x=sumaCL(L,edoM);return `<dl class="cif"><div><dt>${GL} El set completo</dt><dd>${us0(v)}<small>${mil(v)}, en ${COND[edoM][2]}</small></dd></div>${x.n?`<div><dt>${CL} En Chile</dt><dd>${clp(Math.round(x.v/1000)*1000)}<small>${x.n} de ${L.length} a la venta</small></dd></div>`:''}</dl>`};
+// Marcar cartas. marca: la vista donde se está marcando; antesT: lo que había, para deshacer; dichoM: qué se acaba de hacer
+let marca='',antesT=null,dichoM='',finM=false,irMk=false;const marcando=()=>!!marca&&marca==view;
+function marcaV(L,si){
+ const antes=JSON.stringify(tengo);let n=0;L.forEach(c=>{const i=idT(c);if(si&&!c.own){ponT(i,0,1,edoM);n++}else if(!si&&tengo[i]){delete tengo[i];n++}});
+ antesT=n?antes:null;dichoM=n?`${si?'Agregaste':'Quitaste'} ${pl(n)}`:si?'Esas ya las tenías':'';finM=false;guardaT();cambio=true}
+// Un toque la marca y otro la saca. En la colección de ejemplo primero se empieza la propia.
+async function tocaT(i){
+ if(demo()&&!await conSesion())return false;const x=tengo[i];antesT=null;finM=false;dichoM='';
+ if(!x&&enCol.has(i)){dichoM='Está en una de tus colecciones: sácala desde ahí';return true}
+ cambio=true;if(!x)return agregaT(i,0,1,marcando()?edoM:'n');
+ if(!marcando()||x.p||x.q>1){antesT=JSON.stringify(tengo);dichoM='Quitaste '+(CA?.por[i]?.name||SE?.inv[i]?.name||'la carta')}delete tengo[i];return guardaT()}
+const gruposM=()=>{const m=new Map(),s=SE.por[marca.slice(4)];pool.forEach(c=>{const r=c.rar||'';if(r)m.set(r,[...(m.get(r)||[]),c])});return[...grupos(s).filter(g=>g[0]!='com').map(([k,,,L])=>[k,k=='todas'?'Todas':'Normales',L]),...(m.size>1?[...m].map(([r,L])=>['r:'+r,RAR[r]||r,L]):[])]};
+const RAR={Common:'Comunes',Uncommon:'Poco comunes',Rare:'Raras','Holo Rare':'Raras holo','Rare Holo':'Raras holo','Double rare':'Doble raras','Ultra Rare':'Ultra raras','Secret Rare':'Secretas','Illustration rare':'Ilustración','Special illustration rare':'Ilustración especial','Hyper rare':'Híper raras','Shiny rare':'Shiny'};
+function pintaM(){
+ const on=marcando();$('mk').hidden=!on;if(on&&irMk)setTimeout(()=>$('mk').scrollIntoView());irMk=false;if(on)$('mk').innerHTML=`<p>Toca las que tienes, o marca varias juntas:</p><div class="mkc" role="group" aria-label="Marcar varias juntas">${gruposM().map(([k,t,L])=>{const n=L.filter(c=>c.own).length;return `<button data-mg="${esc(k)}" aria-pressed="${n==L.length}">${esc(t)}<small>${n}/${L.length}</small></button>`}).join('')}</div><label>Las que marques quedan como<select id="mke">${opE(edoM,1)}</select></label>`;
+ const b=$('trq');if(view=='estados'||view?.startsWith('amigo'))return;b.classList.toggle('mkb',on||!!dichoM);b.hidden=!on&&!dichoM;if(b.hidden)return;
+ const T=pool.filter(c=>c.own),x=on&&sumaCL(T);
+ b.innerHTML=(dichoM?`<div class="dch" role="status"><span>${esc(dichoM)}</span>${antesT?'<button id="mkd">Deshacer</button>':finM?'<button data-eli>Agregar otro set</button>':''}</div>`:'')+(on?`<p><span>Tienes<b>${T.length} de ${pool.length}</b></span><span class="val">${GL} ${us0(suma(T))}<br>${CL} ${x.n||!T.length?clp(Math.round(x.v/1000)*1000):'≈ '+mil(suma(T))}</span></p><button class="pri3" id="mkl">Listo</button>`:'')}
+// Tras tocar una carta: se vuelve a pintar esa y los totales
+function pintaC(i){
+ const q=CSS.escape(i),b=document.querySelector(`#grid [data-mk="${q}"],#grid [data-mas="${q}"]`),j=shown.findIndex(c=>idT(c)==i);
+ if(b&&j>=0){const m=b.dataset.mk!=null;(m?b:b.parentNode).outerHTML=m?tileM(shown[j]):tile(shown[j],j);document.querySelector(m?`#grid [data-mk="${q}"]`:`#grid [data-mas="${q}"]`)?.focus({preventScroll:true})}
+ if(!$('tb').hidden){const o=pool.filter(c=>c.own).length;$('ts').textContent=`${T3()} ${o} de ${pool.length}`;$('tb').firstChild.style.width=o/pool.length*100+'%'}
+ cabe?cabe():NAME[view]&&pinta();const x=document.querySelector('.mkc')?.scrollLeft;pintaM();if(x)document.querySelector('.mkc').scrollLeft=x}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.eli!=null)elige();
+ if(d.es!=null){eliS=d.es;pintaEli();if(!eliS)$('eliq').focus()}
+ if(d.ep!=null){const s=SE.por[eliS],g=grupos(s).find(x=>x[0]==d.ep);$('eli').close();marca='set-'+s.id;if(g)marcaV(g[3],1);else{antesT=null;dichoM='';irMk=true}if(location.hash=='#'+marca)open(marca);else location.hash=marca}
+ if(b.id=='mkb'){if(!await conSesion())return;marca=view;irMk=true;open(view)}
+ if(b.id=='mkl'){marca='';antesT=null;finM=true;dichoM='Quedó guardado';open(view);scrollTo(0,0)}
+ if(b.id=='mkd'){tengo=JSON.parse(antesT);antesT=null;dichoM='';guardaT();cambio=true;const y=scrollY;open(view);scrollTo(0,y)}
+ if(d.mg!=null){const L=gruposM().find(x=>x[0]==d.mg)[2];marcaV(L,!L.every(c=>c.own));const x=b.parentNode.scrollLeft,y=scrollY;open(view);scrollTo(0,y);const f=document.querySelector(`[data-mg="${CSS.escape(d.mg)}"]`);f.parentNode.scrollLeft=x;f.focus({preventScroll:true})}
+ if(d.mk!=null&&await tocaT(d.mk))pintaC(d.mk);
+});
+$('eli').addEventListener('click',e=>{if(e.target==$('eli')||e.target.closest('[data-cierra],[data-esc]'))$('eli').close()});
+$('eli').addEventListener('input',e=>{if(e.target.id=='eliq'){$('elil').innerHTML=listaEli(e.target.value);$('elil').scrollTop=0}});
+document.addEventListener('change',e=>{if(e.target.id=='elie'){edoM=e.target.value;$('eliv').innerHTML=valeEli(CA.porS[eliS])}if(e.target.id=='mke')edoM=e.target.value});
 // Filtros del catalogo, con la cantidad de cada opcion como en TCGmatch
 let fl={};const ACA=[['1','Normal'],['2','Holo'],['4','Reverse holo'],['8','1ª edición']];
 const FIL={s:['Edición',c=>c.s],t:['Tipo',c=>c.type],r:['Rareza',c=>c.rar],a:['Acabado',null],i:['Ilustrador',c=>c.ilu]};
@@ -634,7 +708,7 @@ const tapaR=(x,go,o,k)=>`<button class="cov" data-go="${esc(go)}" style="--c:${e
 function gusto(){
  const yaR=new Set(mias.filter(k=>k.r).map(k=>JSON.stringify(k.r)));
  $('gus').innerHTML=`<h2>Arma colecciones a tu gusto</h2><p class="sub2">Por Pokémon, rareza, tipo o ilustrador. La página busca las cartas y te dice cuántas te faltan.</p>
- ${mias.length?`<div class="row">${mias.map(coverM).join('')}</div><h3>Ideas para seguir</h3>`:''}<div class="des"><button class="cov mas" data-arma><i>+</i><b>Armar la mía</b></button>${IDEAS.filter(x=>!yaR.has(JSON.stringify(x.r))).map(x=>{const L=CA&&ses&&porRegla(x.r);return tapaR(x,'idea-'+x.id,L?L.filter(c=>c.own).length:null,L?L.length:x.k)}).join('')}</div>`;
+ ${mias.length?`<div class="row">${mias.map(coverM).join('')}</div><h3>Ideas para seguir</h3>`:''}<div class="des"><button class="cov mas" data-arma><i>+</i><b>Armar la mía</b></button><button class="cov mas" data-nueva><i>+</i><b>Carpeta vacía</b></button>${IDEAS.filter(x=>!yaR.has(JSON.stringify(x.r))).map(x=>{const L=CA&&ses&&porRegla(x.r);return tapaR(x,'idea-'+x.id,L?L.filter(c=>c.own).length:null,L?L.length:x.k)}).join('')}</div>`;
 }
 // Amigos, sin servidor: el link lleva el nombre y que cartas tiene, un bit por carta en el orden de cartas.json. Nunca lleva costos. Con clave, va cifrado (#ver=).
 // Es una foto de ese dia: si el amigo agrega cartas, tiene que mandar uno nuevo.
@@ -716,7 +790,8 @@ async function comparte(){
 }
 // Agregar una carta suelta: pide iniciar sesion la primera vez
 let alEntrar=null;const conSesion=()=>ses?Promise.resolve(true):new Promise(ok=>{alEntrar=ok;sesion()});
-async function agregaT(i,p,n=1,e){if(!await conSesion())return false;const x=tengo[i]=tengo[i]||{q:0},u=CA?.por[i]?.usd;x.q+=n;if(p)x.p=p;if(u)x.u=u;if(e&&(e!='n'||x.q==n))x.e=e;return guardaT()}
+const ponT=(i,p,n=1,e)=>{const x=tengo[i]=tengo[i]||{q:0},u=CA?.por[i]?.usd||SE?.inv[i]?.usd;x.q+=n;if(p)x.p=p;if(u)x.u=u;if(e&&e!='n')x.e=e;else if(e&&x.q==n)delete x.e};
+async function agregaT(i,p,n=1,e){if(!await conSesion())return false;ponT(i,p,n,e);return guardaT()}
 const aCol=(k,c)=>{const i=idT(c),z=CA?.por[i]||c,y=k.cartas.find(y=>y.i==i);if(y)y.q++;else k.cartas.push({i,n:c.name,s:z.set||NAME[c.s],l:c.lab,g:z.foto||'',t:z.foto?0:z.tp||0,u:c.usd||null,q:1,p:0,e:c.own?est(c):'n',f:''});return guardaM()};
 function refrescaVista(){const y=scrollY;if(view){open(view);scrollTo(0,y)}}
 function species(){
@@ -770,7 +845,7 @@ function draw(){
  if(ord=='x')shown=[...shown].sort((a,b)=>(a.dex||9999)-(b.dex||9999));
  $('more').hidden=shown.length<=lim;$('more').textContent=`Ver más (quedan ${shown.length-lim})`;
  $('amb').hidden=!cat||view.startsWith('set-')||f=='t'||!!mias.find(k=>'mia-'+k.id==view)?.r?.m;$('amb').setAttribute('aria-pressed',!!fl.m);if(view=='buscar'&&cat&&!arma)$('ts').textContent=q||f!='a'||fl.m?`${pl(shown.length)}${f=='f'?shown.length==1?' que falta':' que faltan':''}${fl.m?' de mis sets':` en ${SE.sets.length} sets`}`:tsBus();
- $('grid').innerHTML=shown.slice(0,lim).map(view=='estados'?tileE:view=='pokedex'?spTile:tile).join('');load($('grid'));if(view=='estados')drawEst();else $('ajus').hidden=!ses||view=='pokedex'||!shown.some(mio);$('none').hidden=!!shown.length;
+ $('grid').innerHTML=shown.slice(0,marcando()?1e3:lim).map(view=='estados'?tileE:view=='pokedex'?spTile:marcando()?tileM:tile).join('');if(marcando())$('more').hidden=$('mtools2').hidden=true;pintaM();load($('grid'));if(view=='estados')drawEst();else $('ajus').hidden=!ses||view=='pokedex'||!shown.some(mio);$('none').hidden=!!shown.length;
  document.querySelectorAll('#seg button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.f==f);b.textContent={a:'Todas',t:T3(),f:F3()+'n'}[b.dataset.f]});$('ord').value=ord;$('ord').options[0].text=view=='buscar'?'Más parecidas':/^(idea|mia)/.test(view)?'Por set':'Por número';$('mgu2').hidden=!(view=='buscar'&&cat&&(q||Object.values(fl).some(Boolean)));
 }
 const ganCarta=c=>{const p=costo(c),v=Math.round(uv(c)*DOL);return!p?'Sin costo anotado':v<p?bajoP(v,p,' de lo que pagué'):`<span class="sube">${porc(v,p)}<small>${peso2(v,p)}</small></span>`};
@@ -811,7 +886,7 @@ function detail(c){
 document.addEventListener('click',async e=>{
  const m=e.target.closest('[data-mas]'),v=e.target.closest('[data-vt]');
  if(v){verT=!!v.dataset.vt;drawSets()}
- if(m){const i=m.dataset.mas;if(await agregaT(i)){const c=CA.por[i],j=shown.indexOf(c),d=m.parentNode;if(document.contains(d)){d.outerHTML=tile(c,j);document.querySelector(`#grid [data-i="${j}"]`)?.focus()}cambio=true;if(!$('tb').hidden){const o=pool.filter(c=>c.own).length;$('ts').textContent=`${T3()} ${o} de ${pool.length}`;$('tb').firstChild.style.width=o/pool.length*100+'%'}}}
+ if(m&&await tocaT(m.dataset.mas))pintaC(m.dataset.mas);
 });
 $('grid').addEventListener('change',e=>{
  const s=e.target,c=shown[s.dataset.ei];if(s.dataset.ei==null||!c)return;
@@ -884,7 +959,9 @@ function sesion(){
  :'<form id="sesf"><h3 id="sest">Empezar mi colección</h3><p>Escribe tu nombre y listo. Tus cartas quedan solo en este equipo, sin clave ni correo.</p><label for="sesn">Tu nombre</label><input id="sesn" maxlength="24" autocomplete="given-name" required><div class="fila"><button type="button" data-cierra>Seguir mirando</button><button class="si">Empezar</button></div></form>');
  if(ses)$('bkt').value=JSON.stringify({...(dueno()?pag:{}),col:mias,tengo,amigos});if(!$('ses').open)$('ses').showModal();
 }
-$('bses').onclick=()=>VIS?saleVis():sesion();$('ses').addEventListener('close',()=>setTimeout(()=>{if(!ses&&alEntrar){alEntrar(false);alEntrar=null}},0));
+// Empezar: el nombre y, si todavía no hay cartas, el menú de sets
+const empieza=async()=>{if(await conSesion()&&!misTodas().length&&!esM())elige()};
+$('bses').onclick=()=>VIS?saleVis():ses?sesion():empieza();$('ses').addEventListener('close',()=>setTimeout(()=>{if(!ses&&alEntrar){alEntrar(false);alEntrar=null}},0));
 const cambiaSes=async n=>{ses=n;VIS=null;try{sessionStorage.removeItem('visita')}catch(x){}pon('sesion',n);await abreMio();if(!conAlbum())await cDemo();leeMio();refCol();if(view?.startsWith('mia-'))location.hash='';barra();home();const a=alEntrar;alEntrar=null;a?.(!!n);if(/^(set|idea|amigo|buscar|oport)/.test(view))refrescaVista();if(location.hash=='#ganancia')route();else if(location.hash=='#estados')ses?route():location.hash=''};
 $('ses').addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='verf')return abreCon($('verc').value);const n=$('sesn').value.trim();if(!n)return;$('ses').close();cambiaSes(plano(n)=='matias'?'Matías':n)});
 $('ses').addEventListener('click',async e=>{
@@ -892,7 +969,7 @@ $('ses').addEventListener('click',async e=>{
  if(i=='abre'&&priv){const{llave,n,...r}=priv;ses='Matías';pag={...r,...(pag.e?{e:pag.e}:{})};pon('llave',llave);guarda();$('ses').close();cambiaSes(ses);scrollTo(0,0)}
  if(e.target.dataset.ir){$('ses').close();location.hash=e.target.dataset.ir}
  if(i=='sal'){$('ses').close();cambiaSes('')}
- if(i=='olv'&&confirm('¿Quitar tu colección de este equipo? Se borran de aquí lo que pagaste, los estados que cambiaste y las cartas que agregaste. Para volver a verla necesitas tu link privado.')){['tengo','colecciones','amigos','desde','sets'].map(clave).concat('llave','pagado').forEach(k=>localStorage.removeItem(k));pag={};$('ses').close();cambiaSes('')}
+ if(i=='olv'&&confirm('¿Quitar tu colección de este equipo? Se borran de aquí lo que pagaste, los estados que cambiaste y las cartas que agregaste. Para volver a verla necesitas tu link privado.')){['tengo','colecciones','amigos','desde'].map(clave).concat('llave','pagado').forEach(k=>localStorage.removeItem(k));pag={};$('ses').close();cambiaSes('')}
  if(i=='bkc'){try{await navigator.clipboard.writeText($('bkt').value);$('bkm').textContent='Copiado. Pégalo en tus notas.'}catch(x){$('bkt').select();$('bkm').textContent='No pude copiar solo. El texto quedó marcado: cópialo tú.'}}
  if(i=='bkl'){const ok=cargar($('bkt').value);$('bkm').textContent=ok?'Respaldo cargado.':'Ese texto no sirve. Pega el respaldo completo.';if(ok){home();if(view)route()}}
 });
@@ -910,7 +987,7 @@ $('mbor').onclick=()=>{const k=actual();if(confirm(k.r?`¿Borrar "${k.nombre}"? 
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const a=actualA;
  if(b.dataset.comparte!=null)comparte();
- if(b.dataset.emp!=null&&await conSesion()){verT=true;location.hash='sets'}
+ if(b.dataset.emp!=null)empieza();
  if(b.id=='salv')saleVis();
  if(b.id=='cmp1'){const h=await miA(VIS.n);await saleVis();if(await conSesion())location.hash=h}
  if(b.dataset.arma!=null){$('nue').open&&$('nue').close();$('q').value='';$('q2').value='';arma=true;$('filt').open=true;view=='buscar'?open(view):location.hash='buscar'}
