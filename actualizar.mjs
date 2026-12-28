@@ -10,6 +10,7 @@ const EN_PARALELO = 4, PAUSA = Number(process.env.PAUSA ?? 200), DIA = 864e5;
 const ESTADO = { 'near-mint': 'n', 'light-played': 'l', 'moderate-played': 'm', 'heavy-played': 'h', damaged: 'd' };
 const VALE = { n: 1, l: .65, m: .34, h: .25, d: .17 }; // para saber cuáles están en oferta; la página lo calcula fino
 const GRUPOS = [604, 635, 630, 1373, 1418, 1441, 1440, 1396, 1434, 1389, 1444, 1375, 1397, 24722, 24837, 24584, 24451, 1663]; // los sets del álbum en TCGplayer
+const JAPON = [23721, 23722, 23723, 23724, 23725, 23726, 24175, 23727, 23728, 23720, 23729, 23730, 24167, 23731, 23732, 23733]; // los mismos sets antiguos, en japonés
 const SIN_1ED = /^(base|cel|cla|cep|fp|ex|aq|promo)$/; // sets donde la 1ª edición no existe o no se sigue
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const enChile = o => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', hourCycle: 'h23', ...o }).format(new Date());
@@ -44,6 +45,13 @@ async function internacional() {
     for (const x of (await pedir(`${CSV}/tcgplayer/3/${g}/prices`)).results) if (x.marketPrice > 0) (P[x.productId] ??= {})[x.subTypeName] = x;
     await espera(PAUSA);
   }
+  // Las japonesas (tj) van en otra categoría. Si falla, quedan los precios anteriores
+  const J = {};
+  for (const g of JAPON) {
+    try { for (const x of (await pedir(`${CSV}/tcgplayer/85/${g}/prices`)).results) if (x.marketPrice > 0) J[x.productId] = Math.min(x.marketPrice, J[x.productId] || 1e9); } catch (e) { console.log('Sin precios japoneses de', g, e.message); }
+    await espera(PAUSA);
+  }
+  for (const c of cartas) if (J[c.tj]) c.j = J[c.tj];
   const H = await lee('historial.json'), H1 = await lee('historial-1ed.json');
   if (H.f.at(-1) === al) { H.f.pop(); for (const T of [H.p, H1.p]) for (const s of Object.values(T)) s.length = H.f.length; }
   const n = H.f.length, d0 = H.f.findIndex(f => dias(al, f) <= 45);
