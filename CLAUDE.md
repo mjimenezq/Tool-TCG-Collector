@@ -51,7 +51,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 - Sirven Unlimited, 1ª edición y japonesas. En los sets antiguos me sirve cualquier estado (tengo hartas MP y HP); en los modernos, buen estado.
 - El set 30 aniversario va sin las Mew RGB, pero con First Partner.
 - Mis fotos se ven naturales, sin contraste fuerte.
-- Las fotos de las que me faltan se enlazan desde TCGplayer, no se copian.
+- Las fotos de las que me faltan se enlazan desde TCGplayer, no se copian. Una mía sin foto propia muestra la oficial, sin aviso de que falta.
 - Probar en ancho de celular (390 px) antes de subir.
 
 ## Probar en el PC
