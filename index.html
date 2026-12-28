@@ -290,7 +290,7 @@ let ses=sesG();if(ses===null&&Object.keys(pag).length){ses='Matías';pon('sesion
 let MIO=null,VIS=null,DE={tengo:{},col:[],fan:[]},kMio=null,pideD;
 const plano=s=>String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),esM=()=>plano(ses)=='matias',conAlbum=()=>!!MIO,dueno=()=>!!MIO&&!VIS,demo=()=>!ses&&!VIS;
 const cDemo=()=>pideD??=fetch('demo.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{DE=d}).catch(()=>{pideD=null});
-const descifra=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},kMio,b.slice(12))};
+const descifra=async u=>{const r=await fetch(u,u=='mio.bin'?{cache:'no-cache'}:{});if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer();return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},kMio,b.slice(12))};
 async function abreMio(){
  const k=VIS?VIS.k:esM()?lee('llave',''):'';MIO=null;FO.clear();
  if(/^[0-9a-f]{32}$/.test(k))try{kMio=await crypto.subtle.importKey('raw',Uint8Array.from(k.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);MIO=JSON.parse(new TextDecoder().decode(await descifra('mio.bin')))}catch(x){console.warn('No se pudo abrir el álbum',x)}
