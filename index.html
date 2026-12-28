@@ -279,7 +279,7 @@ const cifras=(a,mas='',tit='Máster set',ten='Tengo',fal='Me falta')=>{const T=a
  <div class="eq"><span id="eql">Calidad</span><div role="group" aria-labelledby="eql">${Object.entries(COND).filter(([i])=>i!='d'||e=='d').map(([i,[n,,g]])=>`<button data-en="${i}" aria-pressed="${i==e}" aria-label="${g}, ${n.toLowerCase()}">${g}</button>`).join('')}</div></div><details class="mast"${verMast?' open':''}><summary>Más valores</summary><dl class="cif"><div><dt>${tit} en ${s}</dt><dd>${enM(t)}</dd></div>${mas}</dl></details>`};
 // Lo pagado se guarda solo en este equipo (localStorage). Nunca va al repo.
 // La nube (nube/worker.js) guarda lo mismo cifrado para verlo en todos los equipos. Vacía, todo queda solo en este equipo.
-const NUBE='';let nubT=0,nubE='';const sube=()=>{if(!NUBE||!lee('nube',0)?.k)return;clearTimeout(nubT);nubT=setTimeout(nube,1500)};
+const NUBE='https://latengo.latengo.workers.dev/';let nubT=0,nubE='';const sube=()=>{if(!NUBE||!lee('nube',0)?.k)return;clearTimeout(nubT);nubT=setTimeout(nube,1500)};
 let pag={};try{pag=JSON.parse(localStorage.getItem('pagado'))||{}}catch(e){}
 const guarda=()=>{if(!pag.d&&Object.keys(pag).some(k=>k!='e'))pag.d=HOY();try{localStorage.setItem('pagado',JSON.stringify(pag));sube();return true}catch(e){return false}};
 const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));if(/^(tengo|colecciones|amigos)_/.test(k))sube();return true}catch(e){return false}};

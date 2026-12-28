@@ -1,0 +1,10 @@
+name = "latengo"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "latengo"
+database_id = "ac54b466-6747-4999-89d4-8fc8b16809d2"
