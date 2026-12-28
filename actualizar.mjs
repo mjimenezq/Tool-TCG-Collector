@@ -10,7 +10,7 @@ const EN_PARALELO = 4, PAUSA = Number(process.env.PAUSA ?? 200), DIA = 864e5;
 const ESTADO = { 'near-mint': 'n', 'light-played': 'l', 'moderate-played': 'm', 'heavy-played': 'h', damaged: 'd' };
 const VALE = { n: 1, l: .65, m: .34, h: .25, d: .17 }; // para saber cuáles están en oferta; la página lo calcula fino
 const GRUPOS = [604, 635, 630, 1373, 1418, 1441, 1440, 1396, 1434, 1389, 1444, 1375, 1397, 24722, 24837, 24584, 24451, 1663]; // los sets del álbum en TCGplayer
-const JAPON = [23721, 23722, 23723, 23724, 23725, 23726, 24175, 23727, 23728, 23720, 23729, 23730, 24167, 23731, 23732, 23733]; // los mismos sets antiguos, en japonés
+const JAPON = [23721, 23722, 23723, 23724, 23725, 23726, 24175, 23727, 23728, 23720, 23729, 23730, 24167, 23731, 23732, 23733, 24721]; // los mismos sets antiguos y 30 aniversario, en japonés
 const SIN_1ED = /^(base|cel|cla|cep|fp|ex|aq|promo)$/; // sets donde la 1ª edición no existe o no se sigue
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const enChile = o => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', hourCycle: 'h23', ...o }).format(new Date());
