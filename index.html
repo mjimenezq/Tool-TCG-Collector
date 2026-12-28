@@ -393,7 +393,7 @@ function grafico(h,o){
  ${tk.map(x=>`<line class="rj" x1="${L}" x2="${W}" y1="${n1(Y(x))}" y2="${n1(Y(x))}"/><text x="${L-7}" y="${n1(Y(x)+4)}" text-anchor="end">${eje(x)}</text>`).join('')}
  <text x="${L}" y="${H-5}">${fx(t0)}</text><text x="${W-2}" y="${H-5}" text-anchor="end">hoy</text>
  ${p?`<path class="gz2" d="${ln}V${n1(yp)}H${L}Z"/><line class="pg" x1="${L}" x2="${W}" y1="${n1(yp)}" y2="${n1(yp)}"/>`:''}<path class="lp" d="${ln}"/>${cartita(n1(X(t1)),n1(Y(b)),'pl')}
- ${p?`<text class="pgt" x="${L+4}" y="${n1(yp+(arr?-6:16))}">${o.pt} ${clp(o.p)}</text>`:''}<g class="cu" style="display:none"><line class="cr" y1="${T-6}" y2="${H-B}"/><circle class="pt" r="6"/></g></svg>
+ ${p?`<text class="pgt" x="${L+4}" y="${n1(yp+(arr?-6:16))}">${o.marca||o.pt+' '+clp(o.p)}</text>`:''}<g class="cu" style="display:none"><line class="cr" y1="${T-6}" y2="${H-B}"/><circle class="pt" r="6"/></g></svg>
  <div class="rg" role="group" aria-label="Período">${rangos(o.s).map(([x,n])=>`<button data-rg="${x}" aria-pressed="${x==m}">${n}</button>`).join('')}</div>${o.cab?b>a*1.005?`<p class="gn">Subió ${fm(b-a)} (${Math.round((b-a)/a*100)||'menos de 1'}%) ${durante(S,m)}.</p>`:'':`<p class="gn">${mx-mn<mx*.005?'Casi no se movió':`Se movió entre ${fm(mn)} y ${fm(mx)}`} ${durante(S,m)}.</p>`}${o.pie||''}
  ${o.tabla?`<details class="gt"><summary>Ver los datos</summary>${o.nota?`<p class="gn" style="margin:0 0 10px">${o.nota}</p>`:''}<table><tbody>${[...S].reverse().map(([t,v])=>`<tr><th scope="row">${fecha(t)}</th><td>${fm(v)}</td></tr>`).join('')}</tbody></table></details>`:''}`;
  const sv=h.querySelector('svg'),gl=h.querySelector('.gl'),cu=h.querySelector('.cu');let i=-1;gl.style.minHeight=gl.offsetHeight+'px';
@@ -418,7 +418,7 @@ const dicePagado=(id,g)=>{const n=pagadas(id).length;return n<delP(id).length?`<
 function gana(h,id,tit,re){
  const g=invP(id),p=g.p,v=g.v,tot=suma(delP(id)),pie=dicePagado(id,g),gan=(x,ya)=>x>=p?`<span class="chp">${ya?(ses?'Voy':'Va')+' ganando ':'+'}${clp(ya?x-p:Math.round((x-p)/1000)*1000)} (${Math.round((x-p)/p*100).toLocaleString('es-CL')}%)</span>`:bajoP(x,p,' de lo que pagué'),cab=`<small>${tit}</small><b>${mil(tot)}</b><small>${us0(tot)}</small>${gan(v,1)}`;
  if(!HI){GRA.set(h,{re,w:h.clientWidth});h.innerHTML=`<p class="gl">${cab}</p><div style="height:268px"></div>${pie}`;return}
- grafico(h,{re,s:serie(pagadas(id),0,1),p,nota:'Es lo que valían estas mismas cartas en cada fecha. Las que aún no salían cuentan por lo que costaron.',pt:ses?'Pagué':'Costó',cab,toca:(t,x)=>`<small>${fecha(t)}</small><b>${clp(Math.round(x/1000)*1000)}</b><small>${us0(Math.round(x/DOL))}</small>${gan(x)}`,pie,alto:200,tabla:h.id=='gg'});
+ grafico(h,{re,s:serie(pagadas(id),0,1),p,nota:'Es lo que valían estas mismas cartas en cada fecha. Las que aún no salían cuentan por lo que costaron.',pt:ses?'Pagué':'Costó',marca:h.id=='pf'?ses?'Partí aquí':'Partió aquí':'',cab,toca:(t,x)=>`<small>${fecha(t)}</small><b>${clp(Math.round(x/1000)*1000)}</b><small>${us0(Math.round(x/DOL))}</small>${gan(x)}`,pie,alto:200,tabla:h.id=='gg'});
 }
 // Portada: cuánto vale y, si se sabe lo pagado, cuánto se va ganando. El vaivén del mercado se ve solo si se pide, en el portafolio.
 function portada(){

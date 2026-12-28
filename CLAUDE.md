@@ -40,7 +40,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 - No todo es dinero: cada carta muestra siempre dos precios, y no se saca ninguno: el internacional (según edición y estado, y al abrirla dice de dónde sale) y, con la bandera, el de TCGmatch. En mi equipo, también lo que me costó, en chico. La ganancia va plegada en "Precios y detalles". Las que me faltan avisan "Conviene acá" (la regla de Oportunidades) o "Dejar para un viaje" si acá son harto más caras, sin contar envío ni impuestos. Las de viaje se juntan en `#viaje`. El valor de la colección usa el internacional.
 - `actualizar.mjs` usa la API interna de TCGmatch, que pide no recorrerla: no sumarle más consultas. La oficial está en developers.tcgmatch.cl.
 - Por ahora la página es para mí: mis sets, mis cartas y mis ofertas. Cuentas para otros, más adelante.
-- El gráfico de mi colección es de línea, con semana, mes, 3 meses, 6 meses, año y todo. Lo que pagué va chico y apagado, y por set queda plegado: lo que destaca es cuánto vale y cuánto gano.
+- El gráfico de mi colección es de línea, con semana, mes, 3 meses, 6 meses, año y todo. En la portada no sale cuánto pagué: solo la línea "Partí aquí". En el portafolio va chico y apagado, y por set queda plegado: lo que destaca es cuánto vale y cuánto gano.
 - Oportunidades va grande y al centro de la portada.
 - Por ahora solo Pokémon. Magic: The Gathering viene después, con links a Card Kingdom.
 - Nunca mostrarle a otro lo que pagué: el repo es público. En mi equipo queda en localStorage `pagado`, y ningún link para amigos lo lleva.
