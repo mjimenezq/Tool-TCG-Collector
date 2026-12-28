@@ -37,7 +37,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 
 ## Reglas
 
-- No todo es dinero: cada carta muestra siempre dos precios, y no se saca ninguno: el internacional (según edición y estado, y al abrirla dice de dónde sale) y, con la bandera, el de TCGmatch. Lo que pagué y la ganancia van plegados en "Precios y detalles". Si afuera conviene harto más, avisa "Más barata afuera", sin contar envío ni impuestos. El valor de la colección usa el internacional.
+- No todo es dinero: cada carta muestra siempre dos precios, y no se saca ninguno: el internacional (según edición y estado, y al abrirla dice de dónde sale) y, con la bandera, el de TCGmatch. En mi equipo, también lo que me costó, en chico. La ganancia va plegada en "Precios y detalles". Si afuera conviene harto más, avisa "Más barata afuera", sin contar envío ni impuestos. El valor de la colección usa el internacional.
 - `actualizar.mjs` usa la API interna de TCGmatch, que pide no recorrerla: no sumarle más consultas. La oficial está en developers.tcgmatch.cl.
 - Por ahora la página es para mí: mis sets, mis cartas y mis ofertas. Cuentas para otros, más adelante.
 - El gráfico de mi colección es de línea, con semana, mes, 3 meses, 6 meses, año y todo. Lo que pagué va chico y apagado, y por set queda plegado: lo que destaca es cuánto vale y cuánto gano.
