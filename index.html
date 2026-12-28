@@ -130,6 +130,7 @@ i.im{display:block;background:#8884 0 0/500% 500% no-repeat}i.slot{display:grid;
 .cov span small{display:block;font-size:14px}
 .cov{background:radial-gradient(95% 60% at 62% 34%,color-mix(in oklab,var(--c),#fff 34%),#0000 75%),linear-gradient(165deg,color-mix(in oklab,var(--c),#fff 8%),color-mix(in oklab,var(--c),#0a0716 45%));border-radius:8px 18px 18px 8px;box-shadow:inset 0 0 0 1.5px #ffffff30,0 8px 18px #0005}.cov b{font:400 23px/1.05 'Lilita One',Cabin,sans-serif;letter-spacing:.01em;text-shadow:0 2px 0 #0005}
 .cov:not(.mas)::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.26;background:linear-gradient(115deg,#0000 30%,#ff8ad0 40%,#8fc8ff 47%,#9dffd8 53%,#ffe08a 59%,#0000 68%)}
+.cov:not(.mas) .im{z-index:1}.cov:not(.mas) b{z-index:2}
 .cov span{background:linear-gradient(180deg,#0000,#0a0716c9 34%,#0a0716f0);padding:26px 12px 12px;z-index:1}.cov span i{height:8px;border-radius:5px;background:#ffffff2e;box-shadow:inset 0 0 0 1px #ffffff26}.cov span i::after{border-radius:5px;background:linear-gradient(90deg,#ffc23d,#ff8f6b,#ff7ec2,#a98bff,#62d0ff);background-size:var(--w,100%) 100%}
 .cov em{float:right;font:400 25px/.85 'Lilita One',Cabin,sans-serif;color:#ffe27a;text-shadow:0 2px 0 #0006}
 .next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,44vw),1fr));gap:14px}
@@ -638,7 +639,7 @@ const carta=(c,i)=>`<button class="card" data-i="${i}">${pic(c)}<strong>${esc(c.
 const TK='<svg viewBox="0 0 24 24" fill="none" stroke="#1b1a20" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 6.500"/></svg>';
 const tileM=c=>`<button class="card mkt" data-mk="${esc(idT(c))}" aria-pressed="${!!c.own}" ${delPub(c)?'disabled':''}>${pic(c,2)}<i class="tk">${TK}</i><strong>${esc(c.name)}</strong><em>n.º ${esc(c.lab)}</em></button>`;
 const tileE=(c,i)=>`<div class="ct es">${carta(c,i)}<select data-ei="${i}" ${est(c)=='n'?'':'class="mal"'} aria-label="Estado de ${esc(c.name)}, ${esc(c.lab)}">${opE(est(c))}</select></div>`;
-const cover=(id,name,col,c,t,sub,p)=>`<button class="cov" data-go="${id}" style="--c:${col};--p:${p}%"><b>${esc(name)}</b>${mini(c)}<span>${sub}${p==null?'':'<i></i>'}</span></button>`;
+const cover=(id,name,col,c,t,sub,p)=>`<button class="cov" data-go="${id}" style="--c:${col};--p:${p}%"><b>${esc(name)}</b>${c.tp?`<img class="im" loading="lazy" alt="" src="${esc(urlF(0,c.tp,1))}">`:mini(c)}<span>${sub}${p==null?'':'<i></i>'}</span></button>`;
 
 const best=a=>a.filter(c=>c.own&&c.img&&!c.patch).sort((x,y)=>(y.usd||0)-(x.usd||0))[0]||a[0];
 // Según de quién es lo que se ve: el álbum del dueño, la de quien entró o la de ejemplo
