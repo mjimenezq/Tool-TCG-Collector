@@ -18,6 +18,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 **Es privado: no lo copies al repo, no lo subas a GitHub y no lo muestres en la página pública. Úsalo solo cuando yo te pregunte cuánto pagué o cuánto he ganado. Cuando te cuente una compra nueva, súmala a ese archivo.** Tampoco escribas montos en este archivo ni en los commits.
 
 - En esa carpeta también están qué cartas tengo (`mi-coleccion.json`), mis fotos originales, la llave (`llave.txt`) y mi link privado (`mi-link.txt`).
+- Una carta mía de un set que no está en el álbum va en `sueltas` de `compras.json` y viaja al final del link privado. Al abrirlo se agrega solo si falta en ese equipo.
 - `mio.bin` y `fotos/*.bin` son mi lista y mis fotos, cifradas con esa llave. Se rehacen con `node ../datos-privados-album/preparar.mjs`. Nunca llevan costos.
 - `node ../datos-privados-album/link.mjs` rehace mi link privado, que es el único que lleva los costos. Van después del `#`, así que no pasan por el servidor.
 - El link depende del orden y la cantidad de cartas de `cards.json`: no reordenar ni borrar. Si se agregan cartas, hay que rehacer el link.

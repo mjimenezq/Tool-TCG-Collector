@@ -499,11 +499,13 @@ function cargar(t){
  if(!Object.keys(r).length&&!cs.length&&!Object.keys(tg).length&&!am.length)return false;if(dueno())pag=r;mias=cs;tengo=tg;amigos=am;return (!dueno()||guarda())&guardaR()&pon(clave('amigos'),amigos);
 }
 // Link privado del dueño (#mio=): la llave de su álbum, qué cartas tiene y cuánto pagó por cada una. Queda solo en ese equipo. Lo arma datos-privados-album/link.mjs.
+// Al final puede traer cartas de sets que no están en el álbum (Legendary Collection, por ejemplo): id~costo~estado~idioma~precio.
 function leePriv(h){
  const p=h.split('_'),de=s=>[...s].flatMap(x=>{const v=B64.indexOf(x);return[0,1,2,3,4,5].map(b=>v>>b&1)}),nums=s=>{const L=[];let n=0,d=0;for(const x of s){const v=B64.indexOf(x);n+=(v&31)*2**d;d+=5;if(!(v&32)){L.push(n*10);n=d=0}}return L};
- if(p.length!=7||!/^[0-9a-f]{32}$/.test(p[0])||!/^20\d{6}$/.test(p[1])||+p[2]!=all.length)return null;
+ const sl=(p[7]||'').split(',').filter(Boolean).map(s=>s.split('~'));
+ if(p.length<7||p.length>8||sl.some(s=>s.length!=5||!/^[\w.-]+$/.test(s[0])||!COND[s[2]]||!LAN[s[3]])||!/^[0-9a-f]{32}$/.test(p[0])||!/^20\d{6}$/.test(p[1])||+p[2]!=all.length)return null;
  const M=de(p[3]).map((b,j)=>b&&all[j]).filter(Boolean),X=de(p[4]),P=nums(p[6]);if(!M.length||P.length!=M.length)return null;
- const c={},x={};M.forEach((k,j)=>{c[cid(k)]=P[j];if(X[j])x[cid(k)]=1});return{llave:p[0],d:p[1].replace(/(....)(..)(..)/,'$1-$2-$3'),c,x,o:nums(p[5])[0]||0,n:M.length}}
+ const c={},x={};M.forEach((k,j)=>{c[cid(k)]=P[j];if(X[j])x[cid(k)]=1});return{llave:p[0],d:p[1].replace(/(....)(..)(..)/,'$1-$2-$3'),c,x,o:nums(p[5])[0]||0,n:M.length+sl.length,sl}}
 const deB=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt()),aB=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 let priv=null;const huella=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('');
 async function abrePriv(h){
@@ -1039,7 +1041,7 @@ const cambiaSes=async n=>{ses=n;VIS=null;try{sessionStorage.removeItem('visita')
 $('ses').addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='verf')return abreCon($('verc').value);const n=$('sesn').value.trim();if(!n)return;$('ses').close();cambiaSes(plano(n)=='matias'?'Matías':n)});
 $('ses').addEventListener('click',async e=>{
  const i=e.target.id;if(e.target==$('ses')||e.target.closest('[data-cierra]'))$('ses').close();
- if(i=='abre'&&priv){const{llave,n,...r}=priv;ses='Matías';pag={...r,...(pag.e?{e:pag.e}:{}),...(pag.m?{m:pag.m}:{}),...(pag.l?{l:pag.l}:{})};pon('llave',llave);guarda();$('ses').close();cambiaSes(ses);scrollTo(0,0)}
+ if(i=='abre'&&priv){const{llave,n,sl,...r}=priv;ses='Matías';pag={...r,...(pag.e?{e:pag.e}:{}),...(pag.m?{m:pag.m}:{}),...(pag.l?{l:pag.l}:{})};pon('llave',llave);guarda();const T=lee(clave('tengo'),{})||{};for(const[i,p,e,l,u]of sl)if(!T[i])T[i]={q:1,p:+p,u:+u,...(e!='n'?{e}:{}),lg:LAN[l].toLowerCase()};pon(clave('tengo'),T);$('ses').close();cambiaSes(ses);scrollTo(0,0)}
  if(e.target.dataset.ir){$('ses').close();location.hash=e.target.dataset.ir}
  if(i=='sal'){$('ses').close();cambiaSes('')}
  if(i=='olv'&&confirm('¿Quitar tu colección de este equipo? Se borran de aquí lo que pagaste, los estados que cambiaste y las cartas que agregaste. Para volver a verla necesitas tu link privado.')){['tengo','colecciones','amigos','desde'].map(clave).concat('llave','pagado').forEach(k=>localStorage.removeItem(k));pag={};$('ses').close();cambiaSes('')}
