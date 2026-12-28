@@ -183,7 +183,7 @@ footer{padding-block:30px 50px;color:var(--soft);font-size:15px}footer p{max-wid
 .gf .gl{display:block;margin:0;max-width:none;font-size:16px;line-height:1.3;color:#fff}.gl b{display:block;white-space:nowrap;font-size:clamp(30px,9.500vw,46px);line-height:1.1;font-variant-numeric:proportional-nums}.gl small{display:block;font-size:15px;color:var(--soft);margin-top:3px}.gl span{display:block;font-weight:600;font-size:17px;margin-top:5px}.det .gl b{font-size:30px}
 .gz{position:relative}
 .mo{position:absolute;right:0;top:0;display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}.mo button,.rg button{border:0;background:none;color:#fff;min-height:44px;min-width:44px;padding:0 10px;font-weight:600}.mo [aria-pressed=true]{background:#ffffff26}
-.gf svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair;margin-top:12px}.gf text{font:13px Cabin,sans-serif;fill:var(--soft)}.gf .rj{stroke:var(--line)}.gf .lp{fill:none;stroke:var(--co);stroke-width:3.500;stroke-linejoin:round;stroke-linecap:round}.pgd{margin-top:28px}.pgd .gr small{display:block}.pgd summary{min-height:44px;display:flex;align-items:center;color:var(--soft);cursor:pointer}.dl .cst,.det .cst{font-size:14px}.det input[data-cst]{width:104px;min-height:44px;font-size:16px;font-weight:400;color:var(--soft);border-color:transparent;background:none;padding-right:0}.gf .pg{stroke:var(--mol);stroke-width:1;stroke-dasharray:3 5;stroke-opacity:.6}.gf .pt{fill:var(--co);stroke:#fff;stroke-width:2.500}.gf .cr{stroke:#fff9}.gf .pgt{fill:var(--soft);font-size:12px;paint-order:stroke;stroke:var(--gb);stroke-width:4px}
+.gf svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair;margin-top:12px}.gf text{font:13px Cabin,sans-serif;fill:var(--soft)}.gf .rj{stroke:var(--line)}.gf .lp{fill:none;stroke:var(--co);stroke-width:3.500;stroke-linejoin:round;stroke-linecap:round}.pgd{margin-top:28px}.pgd .gr small{display:block}.pgd summary{min-height:44px;display:flex;align-items:center;color:var(--soft);cursor:pointer}.dl .cst,.det .cst{font-size:14px}.det input[data-val]{width:104px;min-height:44px;font-size:16px;font-weight:400}.det input[data-cst]{width:104px;min-height:44px;font-size:16px;font-weight:400;color:var(--soft);border-color:transparent;background:none;padding-right:0}.gf .pg{stroke:var(--mol);stroke-width:1;stroke-dasharray:3 5;stroke-opacity:.6}.gf .pt{fill:var(--co);stroke:#fff;stroke-width:2.500}.gf .cr{stroke:#fff9}.gf .pgt{fill:var(--soft);font-size:12px;paint-order:stroke;stroke:var(--gb);stroke-width:4px}
 .rg{display:flex;margin-top:10px;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}.rg button{flex:1 1 auto;padding:0 5px;min-width:0;font-size:clamp(13px,3.900vw,16px)}.rg [aria-pressed=true]{background:#fff;color:#1b1a20}
 .gl .chp{display:inline-block;background:var(--pl);color:#1b1a20;border-radius:9px;padding:6px 12px;font-weight:700;font-size:17px;line-height:1.25;margin-top:10px}.gf .tkt{fill:none;stroke:#1b1a20;stroke-linecap:round;stroke-linejoin:round}.gf .gz2{fill:var(--pl);fill-opacity:.13}
 .gf button:focus-visible,.gf svg:focus-visible,.gf summary:focus-visible,.gf a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
@@ -321,7 +321,10 @@ const cant=c=>c.x?c.x.q:delPub(c)?1+(ses&&tengo[idT(c)]?.q||0):reg(c)?.q||1;
 // Estado: las del album del dueño lo traen en mio.bin (est) y lo que cambie va en "pagado" (e), en este equipo; el resto, en su propio registro.
 const est=c=>{const e=c.x?c.x.e:delPub(c)?dueno()&&pag.e?.[cid(c.a||c)]||(c.a||c).est:c.own&&reg(c)?.e;return COND[e]?e:'n'};
 const deFoto=c=>{const a=c.a||c;return delPub(c)&&a.est&&a.img&&!a.ref&&!(dueno()&&pag.e?.[cid(a)])};
-const uv=c=>(c.usd||0)*(c.own?fe(c,est(c)):1),enEdo=(a,e)=>Math.round(a.reduce((t,c)=>t+(c.usd||0)*fe(c,e),0));
+// Mi valor: lo que el dueño anotó a mano para esa carta, en dólares y tal como está (ya cuenta el estado). Manda sobre la estimación y queda solo en su equipo.
+const val=c=>c.x||c.own?+(delPub(c)?dueno()&&pag.m?.[cid(c.a||c)]:reg(c)?.m)||0:0,leeUS=t=>{t=t.replace(/[^\d.,]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');return Math.min(1e6,Math.round((+t||0)*100)/100)};
+function ponV(c,n){if(!delPub(c)){const x=reg(c);if(n)x.m=n;else delete x.m;return guardaR()}const m=pag.m=pag.m||{},k=cid(c.a||c);if(n)m[k]=n;else delete m[k];return guarda()}
+const uv=c=>val(c)||(c.usd||0)*(c.own?fe(c,est(c)):1),enEdo=(a,e)=>Math.round(a.reduce((t,c)=>t+(c.usd||0)*fe(c,e),0));
 function ponE(c,e){if(!delPub(c)){reg(c).e=e;return guardaR()}const m=pag.e=pag.e||{},a=c.a||c,k=cid(a);if(e==(a.est||'n'))delete m[k];else m[k]=e;return guarda()}
 function ponQ(c,d){const t=Math.max(1,cant(c)+d),i=idT(c);if(!delPub(c))reg(c).q=t;else if(t>1)tengo[i]={...tengo[i],q:t-1};else delete tengo[i];if(c.x)c.q=t;guardaR();return t}
 // Cartas de la sesion que no estan en el album: para sumar el total
@@ -372,7 +375,7 @@ const RGS=[[.23,'Semana','en una semana'],[1,'Mes','en un mes'],[3,'3 meses','en
 // Lo que valían en cada fecha las cartas de hoy, en su estado de hoy: el cambio es solo por precio. Parte cuando ya había precio para casi todas.
 // g: para la ganancia. Una carta que aún no salía, o que lleva menos de 3 semanas a la venta, cuenta por lo que costó: así no suma ni resta.
 function serie(L,e,g){
- const M=L.map(c=>{const p=hDe(c),a=p?p.findIndex(Boolean):0;return{p,k:fe(c,e||est(c))*(e?1:c.q||1),u:c.usd||0,z:g&&a>0?costo(c)*(c.q||1)/DOL:0,d:a>0?HI.t[a]+18144e5:0,a:p?p[a]/100:0}}),tot=M.reduce((t,m)=>t+m.u*m.k,0),s=[];
+ const M=L.map(c=>{const mv=!e&&val(c);if(mv)return{p:null,k:c.q||1,u:mv,z:0,d:0,a:0};const p=hDe(c),a=p?p.findIndex(Boolean):0;return{p,k:fe(c,e||est(c))*(e?1:c.q||1),u:c.usd||0,z:g&&a>0?costo(c)*(c.q||1)/DOL:0,d:a>0?HI.t[a]+18144e5:0,a:p?p[a]/100:0}}),tot=M.reduce((t,m)=>t+m.u*m.k,0),s=[];
  HI.t.forEach((t,i)=>{if(t>=HOYP)return;let con=0,v=0;M.forEach(m=>{const x=!m.p?m.u:g&&t<m.d?0:m.p[i]/100;if(x)con+=m.u*m.k;v+=x||!m.z?(x||m.a)*m.k:m.z});if(s.length||con>=tot*(g?.5:.95))s.push([t,v])});
  s.push([HOYP,tot]);return s}
 const corta=(s,m)=>{if(!m)return s;const t0=s.at(-1)[0]-m*MES;let j=0;s.forEach((x,i)=>{if(Math.abs(x[0]-t0)<Math.abs(s[j][0]-t0))j=i});return s.slice(Math.max(0,Math.min(j,s.length-2)))};
@@ -479,8 +482,9 @@ function cargar(t){
  Object.entries(o.c||{}).forEach(([k,x])=>{const c=get(...k.split('_'));if(c&&num(x))(r.c=r.c||{})[cid(c)]=num(x)});if(/^20\d\d-\d\d-\d\d$/.test(o.d))r.d=o.d;
  if(num(o.o))r.o=num(o.o);if(o.x&&typeof o.x=='object')Object.keys(o.x).forEach(k=>{if(r.c?.[k])(r.x=r.x||{})[k]=1});
  const edo=x=>COND[x]?x:'n';Object.entries(o.e||{}).forEach(([k,x])=>{const c=get(...k.split('_'));if(c&&edo(x)!=(c.est||'n'))(r.e=r.e||{})[cid(c)]=edo(x)});
- const idOk=i=>/^[\w.!?-]{3,40}$/.test(i),tg={};Object.entries(o.tengo||{}).forEach(([i,x])=>{if(idOk(i)&&x)tg[i]={q:num(x.q)||1,p:num(x.p),e:edo(x.e),u:+x.u>0?+x.u:0}});
- const txt=(x,n)=>String(x??'').slice(0,n),cs=(Array.isArray(o.col)?o.col:[]).filter(k=>k&&Array.isArray(k.cartas)).map((k,j)=>({id:/^\w{1,20}$/.test(k.id)?k.id:'r'+j,nombre:txt(k.nombre,40)||'Colección',color:/^#[0-9a-f]{6}$/i.test(k.color)?k.color:COLORES[0],...(limpiaR(k.r)?{r:limpiaR(k.r)}:{}),cartas:k.cartas.filter(x=>x&&idOk(x.i)&&(!x.g||/^en\/[^"'<>\s]+$/.test(x.g))).map(x=>({t:num(x.t),i:x.i,n:txt(x.n,80),s:txt(x.s,80),l:txt(x.l,12),g:x.g||'',u:+x.u>0?+x.u:null,q:num(x.q)||1,p:num(x.p),e:edo(x.e),f:txt(x.f,10)}))}));
+ const mv=x=>+x>0&&+x<=1e6?+x:0;Object.entries(o.m||{}).forEach(([k,x])=>{const c=get(...k.split('_'));if(c&&mv(x))(r.m=r.m||{})[cid(c)]=mv(x)});
+ const idOk=i=>/^[\w.!?-]{3,40}$/.test(i),tg={};Object.entries(o.tengo||{}).forEach(([i,x])=>{if(idOk(i)&&x)tg[i]={q:num(x.q)||1,p:num(x.p),e:edo(x.e),u:+x.u>0?+x.u:0,...(x.v?{v:1}:{}),...(mv(x.m)?{m:mv(x.m)}:{})}});
+ const txt=(x,n)=>String(x??'').slice(0,n),cs=(Array.isArray(o.col)?o.col:[]).filter(k=>k&&Array.isArray(k.cartas)).map((k,j)=>({id:/^\w{1,20}$/.test(k.id)?k.id:'r'+j,nombre:txt(k.nombre,40)||'Colección',color:/^#[0-9a-f]{6}$/i.test(k.color)?k.color:COLORES[0],...(limpiaR(k.r)?{r:limpiaR(k.r)}:{}),cartas:k.cartas.filter(x=>x&&idOk(x.i)&&(!x.g||/^en\/[^"'<>\s]+$/.test(x.g))).map(x=>({t:num(x.t),i:x.i,n:txt(x.n,80),s:txt(x.s,80),l:txt(x.l,12),g:x.g||'',u:+x.u>0?+x.u:null,q:num(x.q)||1,p:num(x.p),e:edo(x.e),f:txt(x.f,10),...(mv(x.m)?{m:mv(x.m)}:{})}))}));
  const am=(Array.isArray(o.amigos)?o.amigos:[]).filter(okA).map(a=>({n:txt(a.n,24),f:/^20\d{6}$/.test(a.f)?a.f:'',s:a.s}));
  if(!Object.keys(r).length&&!cs.length&&!Object.keys(tg).length&&!am.length)return false;if(dueno())pag=r;mias=cs;tengo=tg;amigos=am;return (!dueno()||guarda())&guardaR()&pon(clave('amigos'),amigos);
 }
@@ -875,7 +879,7 @@ const ganCarta=c=>{const p=costo(c),v=Math.round(uv(c)*DOL);return!p?'Sin costo 
 // deOp: las ofertas de la lista abierta, si se llego desde Oportunidades. mira: estado elegido solo para ver el precio.
 let deOp=null,mira={},cambio=false;
 const abreC=(L,i,o)=>{shown=L;at=i;deOp=o||null;detail(L[i])};
-const precioE=(c,e)=>c.usd?`${us(c.usd*fe(c,e))}<small>${peso(c.usd*fe(c,e))}${e=='n'?' al cambio':', estimado'}</small>`:'Sin precio';
+const precioE=(c,e)=>mio(c)&&val(c)?`${us(val(c))}<small>${peso(val(c))}, anotado por ti</small>`:c.usd?`${us(c.usd*fe(c,e))}<small>${peso(c.usd*fe(c,e))}${e=='n'?' al cambio':', estimado'}</small>`:'Sin precio';
 const busCL=c=>`https://tcgmatch.cl/cartas/busqueda/q=${encodeURIComponent(c.name)}`;
 const chileE=(c,e)=>{const L=todasCL(c),a=cartaCL(c),k=Math.max(1,RK(e));return L.length?`<span class="ofl">${L.map(o=>`<span ${RK(o.st)<=k?'':'class="gr2"'}>${clp(o.p)}<small>${what(o)}</small></span>`).join('')}</span>${a.stock>L.length?`<small class="gr2">Hay ${a.stock} a la venta</small>`:''}`:a?.id?'Nadie la vende hoy':`<a href="${esc(busCL(c))}" target="_blank" rel="noopener">Buscar en TCGmatch</a>`};
 const verE=c=>mio(c)?est(c):mira.c==c?mira.e:c.own&&delPub(c)?est(c):'n';
@@ -893,7 +897,7 @@ function detail(c){
  if(c.usd||m)r.push([(m?'Estado':'Ver en estado')+(deFoto(c)&&mira.c!=c?'<small class="gr2" id="cfo">Estimado con la foto</small>':''),`<select data-est aria-label="Estado de la carta">${opE(e,1)}</select>`,'cst']);
  if(ed)r.push(['Edición',`<select data-edi aria-label="Edición de la carta"><option value="">Normal</option><option value="1" ${ed.v?'selected':''}>1ª edición</option></select>`,'cst']);
  if(m)r.push(['Cantidad',`<span class="cant"><button data-q="-1" aria-label="Una menos">−</button><b id="cq">${cant(c)}</b><button data-q="1" aria-label="Una más">+</button></span>`,'cst']);
- if(m&&c.usd)r.push(['Ganancia',`<span id="cgan">${ganCarta(c)}</span>`],['Me costó'+(k&&delPub(c)&&pag.x&&!pag.x[cid(c.a||c)]?'<small class="gr2" id="cap">Parte estimada de un lote</small>':''),`<input data-cst aria-label="Cuánto me costó, en pesos" inputmode="numeric" autocomplete="off" placeholder="Anotar $" value="${k?clp(k):''}">`,'cst']);
+ if(m&&c.usd)r.push(['Mi valor<small class="gr2">Si viste una venta real</small>',`<input data-val aria-label="Cuánto vale esta carta, en dólares" inputmode="decimal" autocomplete="off" placeholder="US$" value="${val(c)?us(val(c)):''}">`,'cst'],['Ganancia',`<span id="cgan">${ganCarta(c)}</span>`],['Me costó'+(k&&delPub(c)&&pag.x&&!pag.x[cid(c.a||c)]?'<small class="gr2" id="cap">Parte estimada de un lote</small>':''),`<input data-cst aria-label="Cuánto me costó, en pesos" inputmode="numeric" autocomplete="off" placeholder="Anotar $" value="${k?clp(k):''}">`,'cst']);
  const d=[];if(c.lang)d.push(['Idioma',c.lang[0].toUpperCase()+c.lang.slice(1)]);
  if(c.ed1&&!ed)d.push(['Edición','1ª edición']);{const a=enAlb(c);if(a&&base1(a)&&a.lang!='inglés')d.push(['Precio','Estimado: 25% de la 1ª edición en inglés, '+us(a.ue)])}
  if(c.holo)d.push(['Acabado','Holo']);
@@ -934,7 +938,7 @@ function route(){
  const ok=h=='sets'||/^set-[\w.-]+$/.test(h)||h=='buscar'||h=='oportunidades'||h=='ganancia'||mias.some(k=>'mia-'+k.id==h)||(h.startsWith('idea')&&ideaDe(h))||/^amigo[-=]/.test(h)||(VISTAS[h]&&(h!='estados'||ses))||A&&(NAME[h]||LISTS.some(l=>l[0]==h)||h=='pokedex'||TIPOS.some(x=>'tipo-'+x[0]==h)||(h.startsWith('poke-')&&DEX[h.slice(5)]));
  if($('dlg').open)$('dlg').close();if(h!='buscar')arma=false;if(h=='estados'&&!ses)sesion();
  if(ok){if($('set').hidden)back=scrollY;if(view!=h){lim=120;f=VISTAS[h]?.[1]||'a';ord=VISTAS[h]?.[2]||(h.startsWith('idea')||mias.some(k=>k.r&&'mia-'+k.id==h)?'u':'n');fl=h=='buscar'&&lee('ambito','')?{m:'1'}:{};if(h!='buscar'){$('q2').value='';$('filt').open=false}}open(h);scrollTo(0,0)}
- else{const deG=view=='ganancia';view=null;$('set').hidden=true;$('home').hidden=false;if(cambio){cambio=false;home()}else if(deG)portada();scrollTo(0,back)}
+ else{view=null;$('set').hidden=true;$('home').hidden=false;if(cambio){cambio=false;home()}else portada();scrollTo(0,back)}
 }
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]'),k=e.target.closest('.card'),h=e.target.closest('[data-c]'),s=e.target.closest('#seg button');
@@ -952,12 +956,13 @@ document.addEventListener('click',e=>{
 $('verprox').onclick=()=>$('prox')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 const avisa=ok=>{if(!ok&&view=='ganancia')$('ts').textContent='Este navegador no deja guardar: al cerrar se borra lo que escribas.'};
 $('det').addEventListener('input',e=>{
+ if(e.target.dataset.val!=null){const c=shown[at];ponV(c,leeUS(e.target.value));$('cpr').innerHTML=precioE(c,est(c));$('cgan').innerHTML=ganCarta(c);cambio=true;pinta();pintaG();return}
  if(e.target.dataset.cst==null)return;const c=shown[at],n=+e.target.value.replace(/\D/g,'');
  if(delPub(c)){const m=pag.c=pag.c||{},k=cid(c.a||c);if(n)m[k]=n;else delete m[k];if(pag.x)pag.x[k]=1;$('cap')?.remove();guarda()}else{reg(c).p=n;guardaR()}
  $('cgan').innerHTML=ganCarta(c);cambio=true;pinta();pintaG();
 });
 $('det').addEventListener('change',async e=>{
- const t=e.target,c=shown[at];if(t.dataset.cst!=null){const v=costo(c);t.value=v?clp(v):''}
+ const t=e.target,c=shown[at];if(t.dataset.val!=null)t.value=val(c)?us(val(c)):'';if(t.dataset.cst!=null){const v=costo(c);t.value=v?clp(v):''}
  if(t.dataset.est!=null){$('cfo')?.remove();if(mio(c)){ponE(c,t.value);cambio=true;pinta()}else mira={c,e:t.value};$('cpr').innerHTML=precioE(c,t.value);$('ccl').innerHTML=chileE(c,t.value);if($('cgan'))$('cgan').innerHTML=ganCarta(c);pintaG()}
  if(t.dataset.edi!=null){const x=tengo[idT(c)];if(x){if(t.value)x.v=1;else delete x.v;guardaT();cambio=true;detail(c)}}
  if(t.id=='acol'&&t.value){const k=mias.find(k=>k.id==t.value);if(await juega()){await cCartas().catch(()=>{});aCol(k,c);cambio=true;detail(c)}}
@@ -995,7 +1000,7 @@ const cambiaSes=async n=>{ses=n;VIS=null;try{sessionStorage.removeItem('visita')
 $('ses').addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='verf')return abreCon($('verc').value);const n=$('sesn').value.trim();if(!n)return;$('ses').close();cambiaSes(plano(n)=='matias'?'Matías':n)});
 $('ses').addEventListener('click',async e=>{
  const i=e.target.id;if(e.target==$('ses')||e.target.closest('[data-cierra]'))$('ses').close();
- if(i=='abre'&&priv){const{llave,n,...r}=priv;ses='Matías';pag={...r,...(pag.e?{e:pag.e}:{})};pon('llave',llave);guarda();$('ses').close();cambiaSes(ses);scrollTo(0,0)}
+ if(i=='abre'&&priv){const{llave,n,...r}=priv;ses='Matías';pag={...r,...(pag.e?{e:pag.e}:{}),...(pag.m?{m:pag.m}:{})};pon('llave',llave);guarda();$('ses').close();cambiaSes(ses);scrollTo(0,0)}
  if(e.target.dataset.ir){$('ses').close();location.hash=e.target.dataset.ir}
  if(i=='sal'){$('ses').close();cambiaSes('')}
  if(i=='olv'&&confirm('¿Quitar tu colección de este equipo? Se borran de aquí lo que pagaste, los estados que cambiaste y las cartas que agregaste. Para volver a verla necesitas tu link privado.')){['tengo','colecciones','amigos','desde'].map(clave).concat('llave','pagado').forEach(k=>localStorage.removeItem(k));pag={};$('ses').close();cambiaSes('')}
