@@ -1,6 +1,6 @@
 # LaTengo TCG
 
-Página web para llevar colecciones de cartas Pokémon: https://mjimenezq.github.io/Tool-TCG-Collector/
+Página web para llevar colecciones de cartas Pokémon: https://mjimenezq.github.io/latengo/
 
 Háblame en español de Chile, corto y claro.
 

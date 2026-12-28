@@ -4,7 +4,7 @@ Página web para llevar una colección de cartas Pokémon. Quien entra ve una co
 
 ## Dónde se ve
 
-https://mjimenezq.github.io/Tool-TCG-Collector/
+https://mjimenezq.github.io/latengo/
 
 Se publica con GitHub Pages desde la rama `main`, carpeta raíz (Settings, Pages). Cada cambio en `main` aparece en uno o dos minutos.
 
