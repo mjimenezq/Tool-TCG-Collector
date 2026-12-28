@@ -123,7 +123,7 @@ i.im{display:block;background:#8884 0 0/500% 500% no-repeat}i.slot{display:grid;
 .cov span i{display:block;height:5px;border-radius:3px;background:#fff4;margin-top:6px;overflow:hidden}.cov span i::after{content:"";display:block;height:100%;width:var(--p);background:#ffd83a}
 .cif{display:flex;flex-wrap:wrap;gap:10px clamp(16px,5vw,44px);margin:16px 0 0}.cif dt{font-size:15px;line-height:1.2}.cif dd{margin:0;font-weight:700;font-size:clamp(20px,5.4vw,27px);line-height:1.2}.cif small{display:block;font-size:14px;font-weight:400}
 .cifn{font-size:15px;line-height:1.4;max-width:70ch;margin-top:8px}
-.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;font-size:15px}.eq div{display:flex;border:1.5px solid #ffffffb3;border-radius:10px;overflow:hidden}.eq button{border:0;background:none;color:inherit;min-width:54px;min-height:44px;font-weight:600}.eq [aria-pressed=true]{background:#fff;color:#1b1a20}.eq button:focus-visible{outline:3px solid #ffd83a;outline-offset:-3px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px;font-size:15px}.eq div{display:flex;border:1.5px solid #ffffffb3;border-radius:10px;overflow:hidden}.eq select{min-height:44px;border:1.5px solid #ffffffb3;border-radius:10px;background:#0003;color:inherit;font:inherit;font-weight:600;padding:0 12px}.eq option{color:#1b1a20;background:#fff}.eq select:focus-visible{outline:3px solid #ffd83a;outline-offset:2px}.eq button{border:0;background:none;color:inherit;min-width:54px;min-height:44px;font-weight:600}.eq [aria-pressed=true]{background:#fff;color:#1b1a20}.eq button:focus-visible{outline:3px solid #ffd83a;outline-offset:-3px}
 .tic[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tic[aria-pressed=true]::before{content:"✓ "}
 .quick .cif dt,.quick .cif small,.quick .cifn{color:var(--soft)}
 .cov img.im{object-fit:cover}.cov.mas{background:none;border:2px dashed var(--line);color:var(--ink);box-shadow:none;align-items:center;justify-content:center;padding:14px;text-align:center;gap:6px}.cov.mas::before{display:none}.cov.mas b{text-shadow:none;font-size:18px}.cov.mas i{font:400 54px/1 Cabin,sans-serif;font-style:normal}
@@ -267,8 +267,10 @@ const edoV=a=>enE||moda(a.filter(c=>c.own)),dCL=x=>x.n+' a la venta'+(x.f?`, ${x
 // El set completo se valora en el estado de la mayoría de las cartas que hay de él. Con un toque se ve en otro estado (enE).
 let enE=null,cabe=null,verMast=false;
 const moda=a=>{const n={};a.forEach(c=>{const e=est(c);n[e]=(n[e]||0)+1});return Object.keys(COND).reduce((m,k)=>(n[k]||0)>(n[m]||0)?k:m)};
+// En qué moneda se ve el resumen de cada set: p pesos, u dólares. Se recuerda en el equipo.
+const enM=u=>monS=='u'?us0(Math.round(u)):mil(u);
 const cifras=(a,mas='',tit='Máster set',ten='Tengo',fal='Me falta')=>{const T=a.filter(c=>c.own),e=edoV(a),s=COND[e][2],v=x=>enEdo(x,e),t=v(a),o=suma(T),f=v(a.filter(c=>!c.own)),ch=sumaCL(a.filter(c=>!c.own),e);
- return `<dl class="cif">${o?`<div><dt>${ten=='Tengo'?'Lo que tengo':ten=='Tienes'?'Lo que tienes':'Lo que tiene'} vale</dt><dd>≈ ${mil(o)}</dd></div>`:''}${f?`<div><dt>Completarlo en ${s}</dt><dd>≈ ${mil(f)}${ch.n?`<small>${CL} En Chile ${mil(ch.v/DOL)}</small>`:''}</dd></div>`:''}</dl><details class="mast"${verMast?' open':''}><summary>Más valores</summary><dl class="cif"><div><dt>${tit} en ${s}</dt><dd>${us0(t)}<small>${mil(t)}</small></dd></div>${mas}</dl>
+ return `<dl class="cif">${o?`<div><dt>${ten=='Tengo'?'Lo que tengo':ten=='Tienes'?'Lo que tienes':'Lo que tiene'} vale</dt><dd>≈ ${enM(o)}</dd></div>`:''}${f?`<div><dt>Completarlo en ${s}</dt><dd>≈ ${enM(f)}${ch.n?`<small>${CL} En Chile ${enM(ch.v/DOL)}</small>`:''}</dd></div>`:''}</dl><div class="eq"><label for="mons">Ver en</label><select id="mons"><option value="p">Pesos ($)</option><option value="u"${monS=='u'?' selected':''}>Dólares (US$)</option></select></div><details class="mast"${verMast?' open':''}><summary>Más valores</summary><dl class="cif"><div><dt>${tit} en ${s}</dt><dd>${enM(t)}</dd></div>${mas}</dl>
  <div class="eq"><span id="eql">Ver el valor en</span><div role="group" aria-labelledby="eql">${Object.entries(COND).filter(([i])=>i!='d'||e=='d').map(([i,[n,,g]])=>`<button data-en="${i}" aria-pressed="${i==e}" aria-label="${g}, ${n.toLowerCase()}">${g}</button>`).join('')}</div></div></details>`};
 // Lo pagado se guarda solo en este equipo (localStorage). Nunca va al repo.
 let pag={};try{pag=JSON.parse(localStorage.getItem('pagado'))||{}}catch(e){}
@@ -350,13 +352,13 @@ const porc=(v,p)=>(v<p?'-':'+')+Math.round(Math.abs(v-p)/p*100)+'%',peso2=(v,p)=
 // Lo que vale menos de lo pagado se cuenta como precio bajo, no como pérdida
 const bajoP=(v,p,que='')=>`<span class="bajo">Precio bajo<small>${Math.round((p-v)/p*100)}% menos${que}</small></span>`;
 const delta=(v,p)=>v<p?bajoP(v,p):`<span class="sube">${peso2(v,p)}<small>${porc(v,p)}</small></span>`;
-const voy=g=>g.p&&g.v>g.p?`<div><dt>${ses?'Voy ganando':'Va ganando'}</dt><dd>${delta(g.v,g.p)}</dd></div>`:'';
+const voy=(g,m)=>g.p&&g.v>g.p?`<div><dt>${ses?'Voy ganando':'Va ganando'}</dt><dd>${m=='u'?`+${us0(Math.round((g.v-g.p)/DOL))}<small>${porc(g.v,g.p)}</small>`:delta(g.v,g.p)}</dd></div>`:'';
 function pinta(){
  if($('set').hidden)portada();
- if(NAME[view])$('scif').innerHTML=cifras(pool,voy(inv(view)))+(pool.some(c=>c.own)?`<button class="anota" data-gs="${view}">${dueno()?'Gráfico y lo que pagué':'Ver gráfico'}</button>`:'');
+ if(NAME[view])$('scif').innerHTML=cifras(pool,voy(inv(view),monS))+(pool.some(c=>c.own)?`<button class="anota" data-gs="${view}">${dueno()?'Gráfico y lo que pagué':'Ver gráfico'}</button>`:'');
 }
 // Gráficos. historial.json trae el precio casi nueva de cada producto de TCGplayer, en centavos de dólar; historial-1ed.json, el de las 1ª edición, y se baja solo si hay alguna.
-let HI=null,pideH=null,HOYP=0,verG=!!lee('grafico',0),rgo=lee('rango',6),mon=lee('moneda','u'),gset='todo',gDe='';
+let HI=null,pideH=null,HOYP=0,verG=!!lee('grafico',0),rgo=lee('rango',6),mon=lee('moneda','u'),monS=lee('monedaset','p'),gset='todo',gDe='';
 const bajaJ=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status)),cHist=()=>pideH??=Promise.all([bajaJ('historial.json'),all.some(c=>c.ed1&&c.u1)?bajaJ('historial-1ed.json').catch(()=>null):null]).then(([d,q])=>{d.t=d.f.map(f=>Date.parse(f+'T12:00:00'));d.q=q?.p||{};return HI=d}).catch(x=>{pideH=null;throw x});
 // Mis Base Set de 1ª edición: ue es lo que vale en inglés. TCGplayer no tiene precio en español; en eBay las piden cerca del 30% y aquí cuentan al 25%, porque pedir no es vender. No tienen historial propio.
 const B1ES=.25,base1=c=>c.s=='base'&&c.o0&&c.e1&&c.ue;
@@ -631,7 +633,7 @@ function open(id){
  view=id;$('tt').textContent=t;$('top').style.setProperty('--c',col);
  const o=pool.filter(c=>c.own).length,isSet=!!RG||(!L&&!V&&!P&&id!='buscar');
  $('ts').textContent=P&&!RG?pl(cuenta(P))+' en este equipo':id=='estados'?'Elige cómo está cada una y su precio cambia al instante.':id=='viaje'?`${pl(pool.length)} que acá ${pool.length==1?'cuesta':'cuestan'} harto más que afuera. Se revisa con cada cambio de precios.`:V?`De ${segun('todas mis colecciones','todos tus sets',VIS?'todos sus sets':'los sets del ejemplo')}. Cambia el filtro y el orden como quieras.`:id=='pokedex'?`${T3()} al menos una carta de ${o} de ${pool.length} Pokémon`:isSet?`${T3()} ${o} de ${pool.length}${RG?.de?'. Idea de '+RG.de:''}`:id=='baratas-que-faltan'?'De US$5 o menos, de la más barata a la más cara':id=='buscar'?CA?arma?'Escribe uno o más Pokémon, o elige filtros. Cuando te guste, guárdala.':tsBus():'Cargando el catálogo completo…':`${pool.length} cartas`;
- pinta();if(id=='viaje'&&pool.length)$('scif').innerHTML='<button class="anota" data-viaje>Mandar la lista a quien viaje</button>';if(Z||RG){cabe=()=>{const g=Z&&inv(Z);$('scif').innerHTML=cifras(pool,(g?voy(g):''),RG?'Completa':'Máster set',T3(),F3())+(g&&pool.some(c=>c.own)?`<button class="anota" data-gs="${esc(Z)}">Ver gráfico</button>`:'')};cabe()}
+ pinta();if(id=='viaje'&&pool.length)$('scif').innerHTML='<button class="anota" data-viaje>Mandar la lista a quien viaje</button>';if(Z||RG){cabe=()=>{const g=Z&&inv(Z);$('scif').innerHTML=cifras(pool,(g?voy(g,monS):''),RG?'Completa':'Máster set',T3(),F3())+(g&&pool.some(c=>c.own)?`<button class="anota" data-gs="${esc(Z)}">Ver gráfico</button>`:'')};cabe()}
  if(P&&RG)gusto();
  if(P&&!RG){const g=invM(P),u=suma(pool);$('scif').innerHTML=`<dl class="cif"><div><dt>Vale hoy</dt><dd>${clp(valeDe(pool))}<small>${us0(u)}</small></dd></div>${voy(g)}</dl>`;refresca(P)}
  $('tb').hidden=!isSet;$('tb').firstChild.style.width=o/pool.length*100+'%';
@@ -918,6 +920,7 @@ function detail(c){
 }
 // Cambiar entre la foto propia y la oficial: en toda la grilla (data-foto) o solo en la carta abierta (data-fotod)
 const fotoD=c=>`<div class="fo">${pic(c,1,fofD)}<button class="lk" data-fotod>${fofD?`Ver ${dueno()?'mi':'su'} foto`:'Ver la foto oficial'}</button></div>`;
+document.addEventListener('change',e=>{if(e.target.id!='mons')return;monS=e.target.value;pon('monedaset',monS);cabe?cabe():pinta();$('mons').focus({preventScroll:true})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-viaje]');if(b)mandaViaje(b)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-foto],[data-fotod]');if(!b)return;
  if(b.dataset.fotod!=null){fofD=!fofD;b.parentNode.outerHTML=fotoD(shown[at]);load($('det'));$('det').querySelector('[data-fotod]').focus();return}
