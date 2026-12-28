@@ -1106,6 +1106,10 @@ $('dlg').addEventListener('keydown',e=>{if(e.target.matches('input,select,svg'))
 document.addEventListener('error',e=>{if(e.target.classList?.contains('ph2'))e.target.remove();if(e.target.classList?.contains('ph')){e.target.nextElementSibling?.classList.contains('fm')&&e.target.nextElementSibling.remove();e.target.remove()}},true);$('ord').onchange=e=>{ord=e.target.value;draw()};
 $('q').oninput=()=>{if($('q').value.trim().length>1){$('q2').value=$('q').value;location.hash='buscar';setTimeout(()=>{$('q2').focus()},60)}};
 addEventListener('hashchange',route);
+// Otra pestaña pudo cambiar un estado o sumar cartas: se relee lo guardado antes de seguir, para que esta no lo pise con lo viejo
+const releeG=()=>{if(!ses||VIS)return;if(sesG()!=ses)return location.reload();const j=()=>JSON.stringify([pag,mias,tengo,amigos]),a=j();pag=lee('pagado',{})||{};leeMio();if(j()==a)return;refCol();home();if($('dlg').open)$('dlg').close();if(view)refrescaVista()};
+addEventListener('storage',e=>{if(!e.key||/^(pagado|sesion|tengo_|colecciones_|amigos_)/.test(e.key))releeG()});
+document.addEventListener('visibilitychange',()=>document.hidden||releeG());addEventListener('pageshow',e=>e.persisted&&releeG());
 // GitHub Pages deja la pagina 10 minutos en la memoria del telefono: al volver a ella se revisa si hay una mas nueva y se recarga sola
 {const nacio=Date.parse(document.lastModified);let miro=0;const nuevaPag=async()=>{if(document.hidden||Date.now()-miro<3e4)return;miro=Date.now();try{const m=(await fetch(location.pathname,{method:'HEAD',cache:'no-cache'})).headers.get('last-modified'),d=Date.parse(m);if(!(d>nacio+2e3)||sessionStorage.version==m||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select'))return;await fetch(location.pathname,{cache:'reload'});sessionStorage.version=m;location.reload()}catch(e){}};
 document.addEventListener('visibilitychange',nuevaPag);addEventListener('pageshow',nuevaPag)}
