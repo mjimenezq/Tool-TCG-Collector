@@ -21,6 +21,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 - Una carta mía de un set que no está en el álbum va en `sueltas` de `compras.json` y viaja al final del link privado. Al abrirlo se agrega solo si falta en ese equipo.
 - `mio.bin` y `fotos/*.bin` son mi lista y mis fotos, cifradas con esa llave. Se rehacen con `node ../datos-privados-album/preparar.mjs`. Nunca llevan costos.
 - `node ../datos-privados-album/link.mjs` rehace mi link privado, que es el único que lleva los costos. Van después del `#`, así que no pasan por el servidor.
+- La nube: `nube/worker.js` (Cloudflare, base D1, `nube/tablas.sql`) guarda costos, estados y cartas agregadas, cifrados en mi equipo con una llave aparte. Esa llave solo viaja en mi link corto (`#mi=`), nunca en el de amigos ni en el repo. Se prende poniendo la dirección en `NUBE` de `index.html`; vacía, todo queda en cada equipo.
 - El link depende del orden y la cantidad de cartas de `cards.json`: no reordenar ni borrar. Si se agregan cartas, hay que rehacer el link.
 
 ## Cómo funciona

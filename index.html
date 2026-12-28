@@ -278,9 +278,11 @@ const cifras=(a,mas='',tit='Máster set',ten='Tengo',fal='Me falta')=>{const T=a
  return `<dl class="cif">${o?`<div><dt>${ten=='Tengo'?'Lo que tengo':ten=='Tienes'?'Lo que tienes':'Lo que tiene'} vale</dt><dd>≈ ${enM(o)}</dd></div>`:''}${f?`<div><dt>Completarlo en ${s}${con?', '+{e:'inglés',s:'español',j:'japonés'}[li]:''}</dt><dd>≈ ${enM(f)}${ch.n?`<small>${CL} En Chile${con?', cualquier idioma,':''} ${enM(ch.v/DOL)}</small>`:''}</dd></div>`:''}</dl>${con?`<div class="eq"><label for="idc">Completar en</label><select id="idc">${[['e','Inglés'],['s','Español'],['j','Japonés']].map(([k,n])=>`<option value="${k}"${k==li?' selected':''}${k=='j'&&!hj?' disabled':''}>${n}${k=='j'&&!hj?' (sin precios)':''}</option>`).join('')}</select></div>${li=='s'?'<p class="idn">Estimado: en Chile las piden cerca de 20% más baratas que en inglés.</p>':li=='j'?`<p class="idn">Precio de las japonesas en TCGplayer.${F.n?` No cuenta ${pl(F.n)} que no ${F.n==1?'salió':'salieron'} así en japonés.`:''}${F.f?` ${F.f==1?'1 es estimada':F.f+' son estimadas'}.`:''}</p>`:''}`:''}<div class="eq"><label for="mons">Ver en</label><select id="mons"><option value="p">Pesos ($)</option><option value="u"${monS=='u'?' selected':''}>Dólares (US$)</option></select></div>
  <div class="eq"><span id="eql">Calidad</span><div role="group" aria-labelledby="eql">${Object.entries(COND).filter(([i])=>i!='d'||e=='d').map(([i,[n,,g]])=>`<button data-en="${i}" aria-pressed="${i==e}" aria-label="${g}, ${n.toLowerCase()}">${g}</button>`).join('')}</div></div><details class="mast"${verMast?' open':''}><summary>Más valores</summary><dl class="cif"><div><dt>${tit} en ${s}</dt><dd>${enM(t)}</dd></div>${mas}</dl></details>`};
 // Lo pagado se guarda solo en este equipo (localStorage). Nunca va al repo.
+// La nube (nube/worker.js) guarda lo mismo cifrado para verlo en todos los equipos. Vacía, todo queda solo en este equipo.
+const NUBE='';let nubT=0,nubE='';const sube=()=>{if(!NUBE||!lee('nube',0)?.k)return;clearTimeout(nubT);nubT=setTimeout(nube,1500)};
 let pag={};try{pag=JSON.parse(localStorage.getItem('pagado'))||{}}catch(e){}
-const guarda=()=>{if(!pag.d&&Object.keys(pag).some(k=>k!='e'))pag.d=HOY();try{localStorage.setItem('pagado',JSON.stringify(pag));return true}catch(e){return false}};
-const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const guarda=()=>{if(!pag.d&&Object.keys(pag).some(k=>k!='e'))pag.d=HOY();try{localStorage.setItem('pagado',JSON.stringify(pag));sube();return true}catch(e){return false}};
+const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));if(/^(tengo|colecciones|amigos)_/.test(k))sube();return true}catch(e){return false}};
 // Sesión: solo un nombre guardado en este equipo, sin clave ni servidor. Sin nombre se ve la colección de ejemplo (demo.json).
 // ABIERTO: si cualquiera puede armar su colección. En false solo entra quien tiene la llave (link privado); el resto juega con el ejemplo, sin guardar. Lo que ya había guardado no se borra.
 const ABIERTO=false,puede=()=>ABIERTO||!!lee('llave',''),sesG=()=>puede()?lee('sesion',null):'';
@@ -972,7 +974,7 @@ $('fs').onchange=e=>{fl[e.target.dataset.fl]=e.target.value;lim=120;draw()};$('f
 const step=d=>{if(shown[at+d]){at+=d;detail(shown[at])}};
 function route(){
  const h=location.hash.slice(1),A=conAlbum();
- if(h.startsWith('mio='))return abrePriv(h.slice(4));if(h.startsWith('ver='))return abreVer(h.slice(4));
+ if(h.startsWith('mio='))return abrePriv(h.slice(4));if(h.startsWith('ver='))return abreVer(h.slice(4));if(h.startsWith('mi='))return abreMi(h.slice(3));
  // Sin el álbum del dueño, la página de uno de sus sets lleva al mismo set del catálogo
  if(NAME[h]&&!A){location.replace('#'+(SE?.deAlb[h]?'set-'+SE.deAlb[h]:'sets'));return}
  const ok=h=='sets'||/^set-[\w.-]+$/.test(h)||h=='buscar'||h=='oportunidades'||h=='ganancia'||mias.some(k=>'mia-'+k.id==h)||(h.startsWith('idea')&&ideaDe(h))||/^amigo[-=]/.test(h)||(VISTAS[h]&&(h!='estados'||ses))||A&&(NAME[h]||LISTS.some(l=>l[0]==h)||h=='pokedex'||TIPOS.some(x=>'tipo-'+x[0]==h)||(h.startsWith('poke-')&&DEX[h.slice(5)]));
@@ -1028,8 +1030,8 @@ $('tema').onclick=()=>{const v=$('tema').dataset.osc?'light':'dark';document.doc
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',barra);
 function sesion(){
  $('ses').innerHTML=(ses?`<h3 id="sest">Tu sesión</h3><div class="quien"><span class="av">${inicial(ses)}</span>${esc(ses)}</div>${dueno()?'<div class="fila"><button class="si" data-ir="ganancia">Mi portafolio</button></div>':''}
- <details class="bk"><summary>Respaldo, o pasar a otro equipo</summary><p>Tus colecciones y costos están solo en este navegador, que puede borrarlos si pasas días sin entrar. Copia este texto y guárdalo en tus notas. Para recuperarlo, pégalo aquí y toca Cargar: reemplaza lo que haya.</p><textarea id="bkt" aria-label="Texto del respaldo" autocomplete="off" spellcheck="false"></textarea><button id="bkc">Copiar</button><button id="bkl">Cargar</button><p id="bkm" role="status"></p></details>
- <div class="fila"><button id="sal">Cerrar sesión</button><button data-cierra autofocus>Volver</button></div>${dueno()?'<button class="lk" id="olv" style="margin-top:12px">Quitar mi colección de este equipo</button>':''}`
+ <details class="bk"><summary>Respaldo, o pasar a otro equipo</summary><p>${lee('nube',0)?.k?'Tus colecciones y costos se guardan solos en la nube. Si quieres otra copia, copia':'Tus colecciones y costos están solo en este navegador, que puede borrarlos si pasas días sin entrar. Copia'} este texto y guárdalo en tus notas. Para recuperarlo, pégalo aquí y toca Cargar: reemplaza lo que haya.</p><textarea id="bkt" aria-label="Texto del respaldo" autocomplete="off" spellcheck="false"></textarea><button id="bkc">Copiar</button><button id="bkl">Cargar</button><p id="bkm" role="status"></p></details>
+ ${NUBE&&dueno()&&lee('nube',0)?.k?`<p id="nubm" role="status">${nubE||'Conectando con la nube…'}</p>`:''}<div class="fila"><button id="sal">Cerrar sesión</button><button data-cierra autofocus>Volver</button></div>${dueno()?'<button class="lk" id="olv" style="margin-top:12px">Quitar mi colección de este equipo</button>':''}`
  :!puede()?'<h3 id="sest">Próximamente</h3><p>Pronto vas a poder armar tu propia colección. Mientras tanto, juega con la de ejemplo: marca cartas, cambia su estado y mira cuánto valen.</p><div class="fila"><button class="si" data-cierra>Seguir mirando</button></div><details class="pgd dueno"><summary>Soy el dueño</summary><label for="slk">Pega aquí tu link privado</label><input id="slk" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="url" placeholder="Tu link privado"><p id="slm" role="status"></p></details>'
  :'<form id="sesf"><h3 id="sest">Empezar mi colección</h3><p>Escribe tu nombre y listo. Tus cartas quedan solo en este equipo, sin clave ni correo.</p><label for="sesn">Tu nombre</label><input id="sesn" maxlength="24" autocomplete="given-name" required><div class="fila"><button type="button" data-cierra>Seguir mirando</button><button class="si">Empezar</button></div></form>');
  if(ses)$('bkt').value=JSON.stringify({...(dueno()?pag:{}),col:mias,tengo,amigos});if(!$('ses').open)$('ses').showModal();
@@ -1041,10 +1043,11 @@ const cambiaSes=async n=>{ses=n;VIS=null;try{sessionStorage.removeItem('visita')
 $('ses').addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='verf')return abreCon($('verc').value);const n=$('sesn').value.trim();if(!n)return;$('ses').close();cambiaSes(plano(n)=='matias'?'Matías':n)});
 $('ses').addEventListener('click',async e=>{
  const i=e.target.id;if(e.target==$('ses')||e.target.closest('[data-cierra]'))$('ses').close();
- if(i=='abre'&&priv){const{llave,n,sl,...r}=priv;ses='Matías';pag={...r,...(pag.e?{e:pag.e}:{}),...(pag.m?{m:pag.m}:{}),...(pag.l?{l:pag.l}:{})};pon('llave',llave);guarda();const T=lee(clave('tengo'),{})||{};for(const[i,p,e,l,u]of sl)if(!T[i])T[i]={q:1,p:+p,u:+u,...(e!='n'?{e}:{}),lg:LAN[l].toLowerCase()};pon(clave('tengo'),T);$('ses').close();cambiaSes(ses);scrollTo(0,0)}
+ if(i=='abre'&&priv){const{llave,n,sl,...r}=priv;ses='Matías';pag={...r,...(pag.e?{e:pag.e}:{}),...(pag.m?{m:pag.m}:{}),...(pag.l?{l:pag.l}:{})};pon('llave',llave);const nk=lee('nube',0)?.k;if(nk)pon('nube',{k:nk});guarda();const T=lee(clave('tengo'),{})||{};for(const[i,p,e,l,u]of sl)if(!T[i])T[i]={q:1,p:+p,u:+u,...(e!='n'?{e}:{}),lg:LAN[l].toLowerCase()};pon(clave('tengo'),T);$('ses').close();cambiaSes(ses);scrollTo(0,0)}
  if(e.target.dataset.ir){$('ses').close();location.hash=e.target.dataset.ir}
+ if(i=='abmi'&&miK){pon('llave',miK.slice(0,32));const k=miK.slice(32),n=lee('nube',{});if(n?.k!=k)pon('nube',{k});ses='Matías';$('ses').close();await cambiaSes(ses);scrollTo(0,0);await nube()}
  if(i=='sal'){$('ses').close();cambiaSes('')}
- if(i=='olv'&&confirm('¿Quitar tu colección de este equipo? Se borran de aquí lo que pagaste, los estados que cambiaste y las cartas que agregaste. Para volver a verla necesitas tu link privado.')){['tengo','colecciones','amigos','desde'].map(clave).concat('llave','pagado').forEach(k=>localStorage.removeItem(k));pag={};$('ses').close();cambiaSes('')}
+ if(i=='olv'&&confirm('¿Quitar tu colección de este equipo? Se borran de aquí lo que pagaste, los estados que cambiaste y las cartas que agregaste.'+(lee('nube',0)?.k?' En la nube no se borra nada.':'')+' Para volver a verla necesitas tu link privado.')){['tengo','colecciones','amigos','desde'].map(clave).concat('llave','pagado','nube').forEach(k=>localStorage.removeItem(k));pag={};$('ses').close();cambiaSes('')}
  if(i=='bkc'){try{await navigator.clipboard.writeText($('bkt').value);$('bkm').textContent='Copiado. Pégalo en tus notas.'}catch(x){$('bkt').select();$('bkm').textContent='No pude copiar solo. El texto quedó marcado: cópialo tú.'}}
  if(i=='bkl'){const ok=cargar($('bkt').value);$('bkm').textContent=ok?'Respaldo cargado.':'Ese texto no sirve. Pega el respaldo completo.';if(ok){home();if(view)route()}}
 });
@@ -1083,7 +1086,7 @@ $('com').addEventListener('click',async e=>{
 });
 $('com').addEventListener('input',e=>{if(e.target.id=='comk')return armaL();if(e.target.id=='comp'){clearTimeout(relojL);$('come').disabled=$('comc').disabled=true;relojL=setTimeout(armaL,400);return}const m=/#((amigo|idea|ver)=\S+)/.exec(e.target.value);if(m){$('com').close();location.hash=m[1]}});
 // En la app de la pantalla de inicio no se puede escribir la dirección: el link privado se pega aquí
-document.addEventListener('input',e=>{if(!/^(pmio|slk)$/.test(e.target.id))return;const v=e.target.value.trim(),m=/#(mio=[\w.-]+)/.exec(v);if(m){e.target.value='';location.hash=m[1]}else if(e.target.id=='slk')$('slm').textContent=v?'Ese no es tu link privado. Cópialo completo.':''});
+document.addEventListener('input',e=>{if(!/^(pmio|slk)$/.test(e.target.id))return;const v=e.target.value.trim(),m=/#(mio?=[\w.-]+)/.exec(v);if(m){e.target.value='';location.hash=m[1]}else if(e.target.id=='slk')$('slm').textContent=v?'Ese no es tu link privado. Cópialo completo.':''});
 // escaner: se carga solo al usarlo
 document.addEventListener('click',async e=>{
  if(e.target.closest('[data-nueva]'))nueva();
@@ -1106,6 +1109,39 @@ $('dlg').addEventListener('keydown',e=>{if(e.target.matches('input,select,svg'))
 document.addEventListener('error',e=>{if(e.target.classList?.contains('ph2'))e.target.remove();if(e.target.classList?.contains('ph')){e.target.nextElementSibling?.classList.contains('fm')&&e.target.nextElementSibling.remove();e.target.remove()}},true);$('ord').onchange=e=>{ord=e.target.value;draw()};
 $('q').oninput=()=>{if($('q').value.trim().length>1){$('q2').value=$('q').value;location.hash='buscar';setTimeout(()=>{$('q2').focus()},60)}};
 addEventListener('hashchange',route);
+// Orden fijo, para comparar dos copias sin que importe en qué orden se escribieron
+const enOrden=x=>Array.isArray(x)?x.map(enOrden):x&&typeof x=='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,enOrden(x[k])])):x,igual=(a,b)=>JSON.stringify(enOrden(a))==JSON.stringify(enOrden(b));
+// Junta lo de este equipo (l) con lo de la nube (r) según lo último que tenían en común (b). Si los dos cambiaron lo mismo, gana este equipo; sin nada en común, gana la nube.
+function junta(b,l,r){
+ if(igual(l,r)||igual(r,b))return l;if(igual(l,b))return r;
+ const ob=x=>x&&typeof x=='object'&&!Array.isArray(x),ll=x=>x?.id??x?.i??x?.n,li=x=>Array.isArray(x)&&x.every(y=>ob(y)&&ll(y)!=null)&&new Set(x.map(ll)).size==x.length,aM=x=>Object.fromEntries((x||[]).map(y=>['_'+ll(y),y]));
+ if(li(l)&&li(r))return Object.values(junta(li(b)?aM(b):{},aM(l),aM(r)));
+ if(ob(l)&&ob(r)){const o={},B=ob(b)?b:{};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const v=junta(B[k],l[k],r[k]);if(v!==undefined)o[k]=v}return o}
+ return b===undefined?r:l}
+const deK=async(k,t)=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k+':'+t))),flujo=(b,f)=>new Response(new Blob([b]).stream().pipeThrough(f)).arrayBuffer();
+const llaveN=async(k,u)=>crypto.subtle.importKey('raw',(await deK(k,'cifrar')).slice(0,16),'AES-GCM',false,[u]);
+async function cifraN(k,x){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await llaveN(k,'encrypt'),await flujo(JSON.stringify(x),new CompressionStream('deflate-raw')))),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);let s='';for(const y of o)s+=String.fromCharCode(y);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+async function leeN(k,d){const b=deB(d);return JSON.parse(await new Response(await flujo(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await llaveN(k,'decrypt'),b.slice(12)),new DecompressionStream('deflate-raw'))).text())}
+const nube=()=>NUBE&&(navigator.locks?navigator.locks.request('nube',nubeYa):nubeYa());
+async function nubeYa(){
+ clearTimeout(nubT);if(!lee('nube',0)?.k||!esM()||VIS||!MIO)return;
+ const di=t=>{nubE=t;const e=$('nubm');if(e)e.textContent=t};
+ try{for(let i=0;i<4;i++){
+  const n=lee('nube',{}),H={authorization:'Bearer '+[...await deK(n.k,'entrar')].map(x=>x.toString(16).padStart(2,'0')).join('')},g=await fetch(NUBE,{headers:H,cache:'no-store'});if(!g.ok)throw Error(g.status);
+  const u=await g.json(),R=u.d?await leeN(n.k,u.d):null;releeG();
+  const L=JSON.parse(JSON.stringify({pag,col:mias,tengo,amigos})),M=R?junta(n.b,L,R):L;
+  if(!igual(M,L)){if(document.querySelector('dialog[open]')){di('Hay cambios de otro equipo: se verán al cerrar esta ventana.');nubT=setTimeout(nube,4000);return}
+   localStorage.setItem('pagado',JSON.stringify(M.pag));[['colecciones',M.col],['tengo',M.tengo],['amigos',M.amigos]].forEach(([k,v])=>localStorage.setItem(clave(k),JSON.stringify(v)));releeG()}
+  if(R&&igual(M,R))pon('nube',{k:n.k,b:M});
+  else{const p=await fetch(NUBE,{method:'PUT',headers:{...H,'content-type':'application/json'},body:JSON.stringify({v:u.v,d:await cifraN(n.k,M)})});if(p.status==409)continue;if(!p.ok)throw Error(p.status);pon('nube',{k:n.k,b:M})}
+  return di('Guardado en todos tus equipos.')}throw Error('version')
+ }catch(x){console.warn('Nube',x);di(x.message=='401'?'Tu link no abre la nube. Pide uno nuevo.':'Sin conexión con la nube. Tus cambios están en este equipo y se suben solos al volver.');clearTimeout(nubT);if(x.message!='401')nubT=setTimeout(nube,6e4)}}
+if(NUBE){document.addEventListener('visibilitychange',nube);addEventListener('online',nube)}
+// Link corto del dueño (#mi=): la llave del álbum y la de la nube. Los costos no viajan en él.
+let miK=null;function abreMi(h){
+ history.replaceState(null,'',location.pathname+location.search);miK=NUBE&&/^[0-9a-f]{64}$/.test(h)?h:null;
+ $('ses').innerHTML=miK?'<h3 id="sest">Abrir tu colección</h3><p>Este link es solo tuyo. Deja este equipo conectado: lo que cambies aquí se verá en los demás.</p><p>Quien lo tenga puede ver lo que pagaste y cambiar tu colección, así que no lo compartas.</p><div class="fila"><button data-cierra>Cancelar</button><button class="si" id="abmi">Abrir mi colección</button></div>':'<h3 id="sest">Este link no sirve</h3><p>Está cortado. Cópialo completo y prueba de nuevo.</p><div class="fila"><button data-cierra>Volver</button></div>';
+ if(!$('ses').open)$('ses').showModal()}
 // Otra pestaña pudo cambiar un estado o sumar cartas: se relee lo guardado antes de seguir, para que esta no lo pise con lo viejo
 const releeG=()=>{if(!ses||VIS)return;if(sesG()!=ses)return location.reload();const j=()=>JSON.stringify([pag,mias,tengo,amigos]),a=j();pag=lee('pagado',{})||{};leeMio();if(j()==a)return;refCol();home();if($('dlg').open)$('dlg').close();if(view)refrescaVista()};
 addEventListener('storage',e=>{if(!e.key||/^(pagado|sesion|tengo_|colecciones_|amigos_)/.test(e.key))releeG()});
@@ -1120,6 +1156,7 @@ const start=async d=>{
   all=await bajaJ('cards.json');all.forEach(c=>{const u0=c.usd||null;Object.defineProperties(c,{pu:{value:u0},usd:{enumerable:true,get:()=>base1(c)&&idi(c)!='japonés'?Math.round(c.ue*(idi(c)=='inglés'?1:B1ES)*100)/100:enJap(c)?Math.min(c.j,u0||c.j):c.ed1&&c.u1&&c.s!='base'?c.u1:u0,set(){}},ed1:{get:()=>c.o0?c.e1||0:tengo[c.tid]?.v?1:0},own:{get:()=>c.o0||(c.tid&&(tengo[c.tid]||enCol.has(c.tid))?1:0)},q:{get:()=>cant(c)}})});
   await Promise.all([cSets().catch(()=>{}),abreMio()]);if(!conAlbum())await cDemo();leeMio();refCol();barra();try{const m=META=await bajaJ('meta.json');DOL=m.dolar||DOL;const[y,mo,da]=m.fecha.split('-');FECHA=new Date(y,mo-1,da).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});HOYP=+new Date(y,mo-1,da,12)}catch(e){}HOYP||=Date.now();org=d?.org||'set';home();if(d?.view&&d.view==location.hash.slice(1)){view=d.view;f=d.f;ord=d.ord;$('q2').value=d.q}route();const cerca=new IntersectionObserver(v=>{if(v.some(x=>x.isIntersecting)){cerca.disconnect();cCartas().then(()=>{amigosH();gusto()},()=>{})}},{rootMargin:'150px'});cerca.observe($('ami'))}
  catch(e){$('shelves').innerHTML='<p style="padding:40px 0">No se pudieron cargar las cartas. Recarga la página.</p>';console.error(e)}
+ nube();
 };
 hot?.ready?hot.ready(start):start(hot?.data);
 }
