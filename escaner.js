@@ -56,6 +56,7 @@ async function enciende() {
 }
 const apaga = () => { camara?.getTracks().forEach(t => t.stop()); camara = null; };
 function saca() {
+  if (!$('escv').videoWidth) return estado('La cámara está partiendo. Prueba de nuevo en un segundo.');
   const v = $('escv'), s = v.getBoundingClientRect(), m = $('escm').getBoundingClientRect(), k = Math.max(s.width / v.videoWidth, s.height / v.videoHeight), c = lienzo(v.videoWidth, v.videoHeight); c.getContext('2d').drawImage(v, 0, 0);
   procesa(c, { x: (m.left - s.left - (s.width - v.videoWidth * k) / 2) / k, y: (m.top - s.top - (s.height - v.videoHeight * k) / 2) / k, w: m.width / k, h: m.height / k });
 }

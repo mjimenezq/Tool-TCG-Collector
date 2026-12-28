@@ -457,7 +457,7 @@ function drawGan(){
  $('gsel').innerHTML=[['todo','Toda la colección'],...G.map(id=>[id,GRU[id][0]]),...S.map(id=>[id,nomP(id)])].map(([v,n])=>`<option value="${esc(v)}" ${v==gset?'selected':''}>${esc(n)}</option>`).join('');
  drawGG();if(!HI)cHist().then(()=>{if(view=='ganancia')gtab=='m'?drawGan():drawGG()},()=>{if(gtab=='m'&&$('gg'))$('gg').innerHTML='<p class="gn" style="margin:0">No pude cargar los precios. Revisa tu conexión y vuelve a entrar.</p>'});
  if(gtab=='g'){
-  topP=pagadas(gset).filter(c=>costo(c)&&c.usd&&uv(c)*DOL>costo(c)).sort((a,b)=>uv(b)*DOL-costo(b)-uv(a)*DOL+costo(a)).slice(0,8).map(conCat);
+  topP=pagadas(gset).filter(c=>costo(c)&&c.usd&&uv(c)*DOL>costo(c)).sort((a,b)=>uv(b)*DOL-costo(b)-uv(a)*DOL+costo(a)).slice(0,100).map(conCat);
   $('gab').innerHTML=(D&&(gset=='todo'||NAME[gset])?`<label class="gcs">Cuánto pagué por ${deQue(gset)}<input data-gi="${gset}" inputmode="numeric" autocomplete="off" placeholder="Anotar $" value="${pagT(gset)}"></label>`:'')
   +(topP.length?`<h3>${ses?'Mis mejores':'Mejores'} compras</h3>${topP.map((c,i)=>filaV(c,i,'Pagué '+clp(costo(c)),clp(Math.round(uv(c)*DOL/100)*100),`<span class="sube">▲ ${Math.round((uv(c)*DOL/costo(c)-1)*100).toLocaleString('es-CL')}%</span>`)).join('')}`:'')
   +(!D&&S.some(id=>inv(id).p)?`<h3>Cómo va cada set</h3>${S.map(id=>{const g=inv(id);return `<div class="gr sin"><div><button class="lk" data-gs="${esc(id)}">${esc(nomP(id))}</button><small>Vale ${mil(suma(delP(id)))}</small></div><output>${g.p?delta(g.v,g.p):'Sin costo anotado'}</output></div>`}).join('')}`:'')
