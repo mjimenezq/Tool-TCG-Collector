@@ -250,7 +250,7 @@ const SETS=[
  ['Borde amarillo grande',[['ex','Expedition','#a57a00',101],['aq','Aquapolis','#17678f',28]]],
  ['30 aniversario',[['cel','30 aniversario','#c78a00',149],['cla','Classic Collection','#8c6d1f',1],['cep','Promos 30 años','#4b6fb5',106],['fp','First Partner','#b5462f',37]]]];
 const LISTS=[['valiosas','Las más valiosas','#1b1a20',c=>c.own&&c.usd,'u'],['primera-edicion','1ª edición','#6d2230',c=>c.ed1,'u'],['baratas-que-faltan','Baratas que faltan','#21633f',c=>!c.own&&c.usd&&c.usd<=5,'d']];
-const PROX=[['Foto a una página completa','Una sola foto a tu carpeta y se agregan las 9 cartas.'],['Cuentas con correo','Entra desde cualquier equipo y encuentra tus cartas.'],['Red social completa','Muro, seguidores y avisos cuando un amigo consigue una carta.'],['Magic: The Gathering','Lo mismo para tus cartas de Magic, con links a Card Kingdom.']];
+const PROX=[['Foto a una página completa','Una sola foto a tu carpeta y se agregan las 9 cartas.'],['Tu propia colección','Arma la tuya y encuéntrala desde cualquier equipo.'],['Red social completa','Muro, seguidores y avisos cuando un amigo consigue una carta.'],['Magic: The Gathering','Lo mismo para tus cartas de Magic, con links a Card Kingdom.']];
 const TIPOS=[['psiquico','Psíquico','#7a4596'],['fuego','Fuego','#b9401c'],['agua','Agua','#22699f'],['planta','Planta','#3b7d32'],['rayo','Rayo','#a67c00'],['lucha','Lucha','#94502a'],['incoloro','Incoloro','#6b6a70'],['oscuridad','Oscuridad','#33323d'],['metal','Metal','#55707c'],['dragon','Dragón','#7c6a1c'],['hada','Hada','#b04a84'],['entrenador','Entrenador','#3b4f86'],['energia','Energía','#4b6b52']];
 const VISTAS={'mias-caras':['Las más caras','t','u'],'faltan-caras':['Cartas que faltan','f','u'],'faltan-baratas':['Cartas que faltan','f','d'],estados:['Estado de mis cartas','t','u']};
 const DEX={"1": "Bulbasaur", "2": "Ivysaur", "3": "Venusaur", "4": "Charmander", "5": "Charmeleon", "6": "Charizard", "7": "Squirtle", "8": "Wartortle", "9": "Blastoise", "10": "Caterpie", "11": "Metapod", "12": "Butterfree", "13": "Weedle", "14": "Kakuna", "15": "Beedrill", "16": "Pidgey", "17": "Pidgeotto", "18": "Pidgeot", "19": "Rattata", "20": "Raticate", "21": "Spearow", "22": "Fearow", "23": "Ekans", "24": "Arbok", "25": "Pikachu", "26": "Raichu", "27": "Sandshrew", "28": "Sandslash", "29": "Nidoran♀", "30": "Nidorina", "31": "Nidoqueen", "32": "Nidoran♂", "33": "Nidorino", "34": "Nidoking", "35": "Clefairy", "36": "Clefable", "37": "Vulpix", "38": "Ninetales", "39": "Jigglypuff", "40": "Wigglytuff", "41": "Zubat", "42": "Golbat", "43": "Oddish", "44": "Gloom", "45": "Vileplume", "46": "Paras", "47": "Parasect", "48": "Venonat", "49": "Venomoth", "50": "Diglett", "51": "Dugtrio", "52": "Meowth", "53": "Persian", "54": "Psyduck", "55": "Golduck", "56": "Mankey", "57": "Primeape", "58": "Growlithe", "59": "Arcanine", "60": "Poliwag", "61": "Poliwhirl", "62": "Poliwrath", "63": "Abra", "64": "Kadabra", "65": "Alakazam", "66": "Machop", "67": "Machoke", "68": "Machamp", "69": "Bellsprout", "70": "Weepinbell", "71": "Victreebel", "72": "Tentacool", "73": "Tentacruel", "74": "Geodude", "75": "Graveler", "76": "Golem", "77": "Ponyta", "78": "Rapidash", "79": "Slowpoke", "80": "Slowbro", "81": "Magnemite", "82": "Magneton", "83": "Farfetch'd", "84": "Doduo", "85": "Dodrio", "86": "Seel", "87": "Dewgong", "88": "Grimer", "89": "Muk", "90": "Shellder", "91": "Cloyster", "92": "Gastly", "93": "Haunter", "94": "Gengar", "95": "Onix", "96": "Drowzee", "97": "Hypno", "98": "Krabby", "99": "Kingler", "100": "Voltorb", "101": "Electrode", "102": "Exeggcute", "103": "Exeggutor", "104": "Cubone", "105": "Marowak", "106": "Hitmonlee", "107": "Hitmonchan", "108": "Lickitung", "109": "Koffing", "110": "Weezing", "111": "Rhyhorn", "112": "Rhydon", "113": "Chansey", "114": "Tangela", "115": "Kangaskhan", "116": "Horsea", "117": "Seadra", "118": "Goldeen", "119": "Seaking", "120": "Staryu", "121": "Starmie", "122": "Mr. Mime", "123": "Scyther", "124": "Jynx", "125": "Electabuzz", "126": "Magmar", "127": "Pinsir", "128": "Tauros", "129": "Magikarp", "130": "Gyarados", "131": "Lapras", "132": "Ditto", "133": "Eevee", "134": "Vaporeon", "135": "Jolteon", "136": "Flareon", "137": "Porygon", "138": "Omanyte", "139": "Omastar", "140": "Kabuto", "141": "Kabutops", "142": "Aerodactyl", "143": "Snorlax", "144": "Articuno", "145": "Zapdos", "146": "Moltres", "147": "Dratini", "148": "Dragonair", "149": "Dragonite", "150": "Mewtwo", "151": "Mew", "152": "Chikorita", "153": "Bayleef", "154": "Meganium", "155": "Cyndaquil", "156": "Quilava", "157": "Typhlosion", "158": "Totodile", "159": "Croconaw", "160": "Feraligatr", "161": "Sentret", "162": "Furret", "163": "Hoothoot", "164": "Noctowl", "165": "Ledyba", "166": "Ledian", "167": "Spinarak", "168": "Ariados", "169": "Crobat", "170": "Chinchou", "171": "Lanturn", "172": "Pichu", "173": "Cleffa", "174": "Igglybuff", "175": "Togepi", "176": "Togetic", "177": "Natu", "178": "Xatu", "179": "Mareep", "180": "Flaaffy", "181": "Ampharos", "182": "Bellossom", "183": "Marill", "184": "Azumarill", "185": "Sudowoodo", "186": "Politoed", "187": "Hoppip", "188": "Skiploom", "189": "Jumpluff", "190": "Aipom", "191": "Sunkern", "192": "Sunflora", "193": "Yanma", "194": "Wooper", "195": "Quagsire", "196": "Espeon", "197": "Umbreon", "198": "Murkrow", "199": "Slowking", "200": "Misdreavus", "201": "Unown", "202": "Wobbuffet", "203": "Girafarig", "204": "Pineco", "205": "Forretress", "206": "Dunsparce", "207": "Gligar", "208": "Steelix", "209": "Snubbull", "210": "Granbull", "211": "Qwilfish", "212": "Scizor", "213": "Shuckle", "214": "Heracross", "215": "Sneasel", "216": "Teddiursa", "217": "Ursaring", "218": "Slugma", "219": "Magcargo", "220": "Swinub", "221": "Piloswine", "222": "Corsola", "223": "Remoraid", "224": "Octillery", "225": "Delibird", "226": "Mantine", "227": "Skarmory", "228": "Houndour", "229": "Houndoom", "230": "Kingdra", "231": "Phanpy", "232": "Donphan", "233": "Porygon2", "234": "Stantler", "235": "Smeargle", "236": "Tyrogue", "237": "Hitmontop", "238": "Smoochum", "239": "Elekid", "240": "Magby", "241": "Miltank", "242": "Blissey", "243": "Raikou", "244": "Entei", "245": "Suicune", "246": "Larvitar", "247": "Pupitar", "248": "Tyranitar", "249": "Lugia", "250": "Ho-Oh", "251": "Celebi", "252": "Treecko", "255": "Torchic", "258": "Mudkip", "282": "Gardevoir", "301": "Delcatty", "313": "Volbeat", "314": "Illumise", "357": "Tropius", "373": "Salamence", "376": "Metagross", "382": "Kyogre", "383": "Groudon", "384": "Rayquaza", "385": "Jirachi", "387": "Turtwig", "390": "Chimchar", "393": "Piplup", "420": "Cherubi", "421": "Cherrim", "425": "Drifloon", "448": "Lucario", "480": "Uxie", "483": "Dialga", "484": "Palkia", "488": "Cresselia", "493": "Arceus", "494": "Victini", "495": "Snivy", "498": "Tepig", "501": "Oshawott", "537": "Seismitoad", "559": "Scraggy", "570": "Zorua", "571": "Zoroark", "598": "Ferrothorn", "609": "Chandelure", "633": "Deino", "634": "Zweilous", "635": "Hydreigon", "643": "Reshiram", "644": "Zekrom", "649": "Genesect", "650": "Chespin", "653": "Fennekin", "656": "Froakie", "658": "Greninja", "666": "Vivillon", "700": "Sylveon", "716": "Xerneas", "717": "Yveltal", "722": "Rowlet", "725": "Litten", "728": "Popplio", "745": "Lycanroc", "746": "Wishiwashi", "764": "Comfey", "774": "Minior", "782": "Jangmo-o", "783": "Hakamo-o", "784": "Kommo-o", "789": "Cosmog", "790": "Cosmoem", "791": "Solgaleo", "792": "Lunala", "794": "Buzzwole", "807": "Zeraora", "810": "Grookey", "813": "Scorbunny", "816": "Sobble", "848": "Toxel", "849": "Toxtricity", "877": "Morpeko", "888": "Zacian", "889": "Zamazenta", "906": "Sprigatito", "909": "Fuecoco", "912": "Quaxly", "925": "Maushold", "999": "Gimmighoul", "1000": "Gholdengo", "1007": "Koraidon", "1008": "Miraidon"};
@@ -285,7 +285,9 @@ let pag={};try{pag=JSON.parse(localStorage.getItem('pagado'))||{}}catch(e){}
 const guarda=()=>{if(!pag.d&&Object.keys(pag).some(k=>k!='e'))pag.d=HOY();try{localStorage.setItem('pagado',JSON.stringify(pag));return true}catch(e){return false}};
 const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 // Sesión: solo un nombre guardado en este equipo, sin clave ni servidor. Sin nombre se ve la colección de ejemplo (demo.json).
-let ses=lee('sesion',null);if(ses===null&&Object.keys(pag).length){ses='Matías';pon('sesion',ses)}
+// ABIERTO: si cualquiera puede armar su colección. En false solo entra quien tiene la llave (link privado); el resto juega con el ejemplo, sin guardar. Lo que ya había guardado no se borra.
+const ABIERTO=false,puede=()=>ABIERTO||!!lee('llave',''),sesG=()=>puede()?lee('sesion',null):'';
+let ses=sesG();if(ses===null&&Object.keys(pag).length){ses='Matías';pon('sesion',ses)}
 // El álbum del dueño va cifrado en mio.bin y fotos/. Lo abre su link privado (#mio=), que deja la llave en su equipo, o un link con clave (#ver=), que lo muestra sin costos.
 // MIO: el álbum ya abierto. VIS: de quién es, cuando se mira con clave; mientras tanto ses queda vacía.
 let MIO=null,VIS=null,DE={tengo:{},col:[],fan:[]},kMio=null,pideD;
@@ -508,7 +510,7 @@ async function abreCon(cl){
  if(!v.k){$('ses').close();location.hash=v.s;return}
  const a=[VIS,ses];VIS={n:String(v.n).slice(0,24),k:v.k};ses='';if(!await abreMio()){[VIS,ses]=a;await abreMio();$('verm').textContent='No pude cargar las cartas. Revisa tu conexión y prueba de nuevo.';return}
  try{sessionStorage.visita=JSON.stringify(VIS)}catch(x){}$('ses').close();leeMio();refCol();barra();home();location.hash?location.hash='':route();scrollTo(0,0)}
-const saleVis=async()=>{VIS=null;try{sessionStorage.removeItem('visita')}catch(x){}ses=lee('sesion','')||'';await abreMio();if(!conAlbum())await cDemo();leeMio();refCol();barra();home();location.hash='';scrollTo(0,0)};
+const saleVis=async()=>{VIS=null;try{sessionStorage.removeItem('visita')}catch(x){}ses=sesG()||'';await abreMio();if(!conAlbum())await cDemo();leeMio();refCol();barra();home();location.hash='';scrollTo(0,0)};
 const at5=p=>`background-position:${p%5*25}% ${Math.floor(p/5)*25}%`;
 const face=(c,now)=>`<i class="im" role="img" aria-label="Foto de ${esc(c.name)}" ${now?'data-now':''} data-bg="${esc(c.img[0])}" style="${at5(+c.img[1])}"></i>`;
 const mini=c=>{const p=MIO?MIO.cov.indexOf(cid(c)):-1;return p>=0?`<i class="im" data-bg="covers" style="${at5(p)}"></i>`:fotoV(c)};
@@ -559,7 +561,7 @@ const opE=(e,sig)=>Object.entries(COND).map(([v,[n,,s]])=>`<option value="${v}" 
 const sigla=c=>c.own&&!/^(estados|pokedex|amigo)/.test(view||'')?`<span class="edo" title="${COND[est(c)][0]}">${COND[est(c)][2]}</span>`:'';
 const px=c=>`<span class="px">${c.cat?`<em class="nn">n.º ${esc(c.lab)}</em>`:''}${c.usd?`<em>${GL} ${us(uv(c))}</em>`:'<em class="nn">Sin precio</em>'}${linCL(c)}</span>`;
 // + la agrega y ✓ la saca. Las del álbum del dueño no se sacan desde aquí.
-const tic=c=>{const i=idT(c);return !i||c.x||VIS||delPub(c)||demo()&&c.own?'':`<button class="mas1${c.own?' si':''}" data-mas="${esc(i)}" aria-pressed="${!!c.own}" aria-label="La tengo: ${esc(c.name)}, ${esc(c.lab)}">${c.own?'✓':'+'}</button>`};
+const tic=c=>{const i=idT(c);return !i||c.x||VIS||delPub(c)||demo()&&c.own&&puede()?'':`<button class="mas1${c.own?' si':''}" data-mas="${esc(i)}" aria-pressed="${!!c.own}" aria-label="La tengo: ${esc(c.name)}, ${esc(c.lab)}">${c.own?'✓':'+'}</button>`};
 const carta=(c,i)=>`<button class="card" data-i="${i}">${pic(c)}<strong>${esc(c.name)}</strong>${c.cat&&/^(buscar|idea|mia|mias|faltan)/.test(view)?`<em class="st2">${esc(c.set)}</em>`:''}${px(c)}</button>`,tile=(c,i)=>`<div class="ct">${carta(c,i)}${tic(c)}</div>`;
 // Para marcar rápido: toda la carta es el botón
 const TK='<svg viewBox="0 0 24 24" fill="none" stroke="#1b1a20" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 12.500l5 5L19.500 6.500"/></svg>';
@@ -571,14 +573,14 @@ const best=a=>a.filter(c=>c.own&&c.img&&!c.patch).sort((x,y)=>(y.usd||0)-(x.usd|
 // Según de quién es lo que se ve: el álbum del dueño, la de quien entró o la de ejemplo
 const segun=(a,b,c)=>dueno()?a:ses?b:c,T3=()=>segun('Tengo','Tienes','Tiene'),F3=()=>segun('Me falta','Te falta','Le falta'),dice=c=>demo()?c.own?'Está en el ejemplo':'No está en el ejemplo':c.own?segun('La tengo','La tienes','La tiene'):F3();
 const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.600"/></svg>';
-const botones=()=>VIS?'<button class="pri" id="cmp1">Compararla con la mía</button><button id="salv">Salir</button>':demo()?`<button class="pri" data-emp>Empezar mi colección</button><button data-go="sets">Ver todos los sets</button><button data-esc>${CAM}Sacar foto</button>`:`<button class="pri" data-eli>Agregar cartas de un set</button><button data-esc>${CAM}Sacar foto</button><button data-go="sets">Mis sets</button>${dueno()?'<button data-nueva>Agregar colección</button>':''}`;
+const botones=()=>VIS?(puede()?'<button class="pri" id="cmp1">Compararla con la mía</button>':'')+'<button id="salv">Salir</button>':demo()?`${puede()?'<button class="pri" data-emp>Empezar mi colección</button>':'<button class="pri" data-eli>Marcar cartas de un set</button>'}<button data-go="sets">Ver todos los sets</button><button data-esc>${CAM}Sacar foto</button>`:`<button class="pri" data-eli>Agregar cartas de un set</button><button data-esc>${CAM}Sacar foto</button><button data-go="sets">Mis sets</button>${dueno()?'<button data-nueva>Agregar colección</button>':''}`;
 // Abanico de quien no tiene fotos propias: sus cinco cartas más valiosas, o las del ejemplo
 const fotoId=i=>{const s=SE?.por[setDe(i)];return s?`en/${SE.ser[s.ser][0]}/${s.id}/${i.slice(s.id.length+1)}`:''};
 const fanO=()=>{const v=new Set(),L=[...misTodas()].sort((a,b)=>uv(b)-uv(a)).map(idT).filter(i=>i&&!v.has(i)&&v.add(i));return(demo()||L.length<5?DE.fan||[]:L.slice(0,5)).map((i,j)=>`<button data-ci="${esc(i)}" style="--r:${(j-2)*13}deg" aria-label="${esc(SE?.inv[i]?.name||'Ver la carta')}"><img class="im ph2" alt="" src="${esc(urlF(fotoId(i),0,1))}"></button>`).join('')};
 function home(){
  document.querySelectorAll('#org [data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o==org));
  const own=misTodas(),nc=own.reduce((t,c)=>t+(c.q||1),0),alb=conAlbum();
- $('sum').textContent=demo()?'Así se ve una colección: cuánto vale, cuánto va ganando y qué le falta. Arma la tuya cuando quieras.':nc?`${pl(nc.toLocaleString('es-CL'))}, cada una con el precio de su estado.`:'Aún no tienes cartas. Elige un set y marca las que tienes.';
+ $('sum').textContent=demo()?'Así se ve una colección: cuánto vale, cuánto va ganando y qué le falta. '+(puede()?'Arma la tuya cuando quieras.':'Juega con ella: lo que cambies no se guarda.'):nc?`${pl(nc.toLocaleString('es-CL'))}, cada una con el precio de su estado.`:'Aún no tienes cartas. Elige un set y marca las que tienes.';
  $('avm').hidden=!esM()||alb;$('bot').innerHTML=botones();$('qmis').hidden=!alb;$('ami').hidden=$('gus').hidden=!!VIS;
  $('fan2').innerHTML='';$('fan').innerHTML=!alb?fanO():$('fan2').innerHTML=FANM.map(([s,n],i)=>{const c=get(s,n);return `<button data-c="${s}_${n}" style="--r:${(i-2)*13}deg" aria-label="${esc(c.name)}">${mini(c)}</button>`}).join('');
  $('due').textContent=demo()?'Colección de ejemplo':'Colección de '+(VIS?.n||ses);$('qcol').textContent=VIS?'Sus sets':'Mis Colecciones';$('qest').hidden=!ses;
@@ -649,7 +651,7 @@ const grupos=s=>{const L=CA.porS[s.id]||[],N=numeradas(L,s),C=comunes(L),r=[['to
  if(N.length&&N.length<L.length)r.push(['num','Tengo las normales, sin las especiales',`${N.length} cartas, de la 1 a la ${s.of}`,N]);
  if(C.length&&C.length<(N.length||L.length))r.push(['com',N.length?'Tengo solo las comunes':'Tengo las normales, sin las raras',`${C.length} cartas, comunes y poco comunes`,C]);return r};
 async function elige(id=''){
- if(!await conSesion())return;eliS=id;const d=$('eli');if(!SE)try{await cSets()}catch(x){alert('No pude cargar los sets. Revisa tu conexión y prueba de nuevo.');return}
+ if(!await juega())return;eliS=id;const d=$('eli');if(!SE)try{await cSets()}catch(x){alert('No pude cargar los sets. Revisa tu conexión y prueba de nuevo.');return}
  Object.entries(SE.deAlb).forEach(([a,i])=>ALB0[i]=a);pintaEli();if(!d.open)d.showModal()}
 const listaEli=q=>{const m=cuentaSets(),p=plano(q).split(/\s+/).filter(Boolean),n=s=>m[s.id]||0,L=SE.sets.filter(s=>{s.b??=plano([s.n,s.ab,SE.ser[s.ser][1],NAME[ALB0[s.id]]].join(' '));return p.every(x=>s.b.includes(x))}),g=(t,a)=>a.length?`<h4>${esc(t)}</h4><div class="lst">${a.map(s=>filaS(s,n(s),`data-es="${esc(s.id)}"`)).join('')}</div>`:'';
  return(p.length?'':g('Los que ya empezaste',L.filter(n)))+SE.ser.map(([,t],j)=>g(t,L.filter(s=>s.ser==j&&(p.length||!n(s))))).join('')||'<p style="padding-top:10px">No encontré ese set. Prueba con el nombre en inglés.</p>'};
@@ -668,7 +670,7 @@ function marcaV(L,si){
  antesT=n?antes:null;dichoM=n?`${si?'Agregaste':'Quitaste'} ${pl(n)}`:si?'Esas ya las tenías':'';finM=false;guardaT();cambio=true}
 // Un toque la marca y otro la saca. En la colección de ejemplo primero se empieza la propia.
 async function tocaT(i){
- if(demo()&&!await conSesion())return false;const x=tengo[i];antesT=null;finM=false;dichoM='';
+ if(demo()&&!await juega())return false;const x=tengo[i];antesT=null;finM=false;dichoM='';
  if(!x&&enCol.has(i)){dichoM='Está en una de tus colecciones: sácala desde ahí';return true}
  cambio=true;if(!x)return agregaT(i,0,1,marcando()?edoM:'n');
  if(!marcando()||x.p||x.q>1){antesT=JSON.stringify(tengo);dichoM='Quitaste '+(CA?.por[i]?.name||SE?.inv[i]?.name||'la carta')}delete tengo[i];return guardaT()}
@@ -690,7 +692,7 @@ document.addEventListener('click',async e=>{
  if(d.eli!=null)elige();
  if(d.es!=null){eliS=d.es;pintaEli();if(!eliS)$('eliq').focus()}
  if(d.ep!=null){const s=SE.por[eliS],g=grupos(s).find(x=>x[0]==d.ep);$('eli').close();marca='set-'+s.id;if(g)marcaV(g[3],1);else{antesT=null;dichoM='';irMk=true}if(location.hash=='#'+marca)open(marca);else location.hash=marca}
- if(b.id=='mkb'){if(!await conSesion())return;marca=view;irMk=true;open(view)}
+ if(b.id=='mkb'){if(!await juega())return;marca=view;irMk=true;open(view)}
  if(b.id=='mkl'){marca='';antesT=null;finM=true;dichoM='Quedó guardado';open(view);scrollTo(0,0)}
  if(b.id=='mkd'){tengo=JSON.parse(antesT);antesT=null;dichoM='';guardaT();cambio=true;const y=scrollY;open(view);scrollTo(0,y)}
  if(d.mg!=null){const L=gruposM().find(x=>x[0]==d.mg)[2];marcaV(L,!L.every(c=>c.own));const x=b.parentNode.scrollLeft,y=scrollY;open(view);scrollTo(0,y);const f=document.querySelector(`[data-mg="${CSS.escape(d.mg)}"]`);f.parentNode.scrollLeft=x;f.focus({preventScroll:true})}
@@ -773,7 +775,7 @@ function drawAmigo(){
  const a=actualA,k=compara(a),yo=!!ses&&!a.ej&&claveA(a.n)==claveA(ses),mio=amigos.find(x=>claveA(x.n)==claveA(a.n)),n=new Set([...k.su.keys()].map(setDe)).size;
  $('ts').textContent=`${pl(cuantasA(a,k).toLocaleString('es-CL'))} en ${n} ${n==1?'set':'sets'}${a.f?', al '+fechaA(a.f):''}.${yo?' Así ve tu colección un amigo.':a.ej?' Es un ejemplo, para que veas cómo se compara.':''}`;
  const T=!ses||yo?[['t','Todas sus cartas',k.t]]:[['p','Tiene y te faltan',k.p],['d','Tienes y le faltan',k.d],['c','En común',k.c]];if(!T.some(x=>x[0]==tabA))tabA=T[0][0];
- $('atools').hidden=false;$('atools').innerHTML=`${!ses?'<button class="anota pri2" id="acmp">Comparar con mis cartas</button>':''}${ses&&!yo&&!a.ej&&(!mio||mio.s!=a.s)?`<button class="anota pri2" id="agu">${mio?'Actualizar sus cartas':'Agregar a mis amigos'}</button>`:''}<button class="anota" data-comparte>${yo||a.ej?'Compartir mi colección':'Mandarle la mía'}</button>${mio&&mio.s==a.s?'<button class="anota" id="aqu">Quitar de mis amigos</button>':''}`;
+ $('atools').hidden=false;$('atools').innerHTML=`${!ses&&puede()?'<button class="anota pri2" id="acmp">Comparar con mis cartas</button>':''}${ses&&!yo&&!a.ej&&(!mio||mio.s!=a.s)?`<button class="anota pri2" id="agu">${mio?'Actualizar sus cartas':'Agregar a mis amigos'}</button>`:''}<button class="anota" data-comparte>${yo||a.ej?'Compartir mi colección':'Mandarle la mía'}</button>${mio&&mio.s==a.s?'<button class="anota" id="aqu">Quitar de mis amigos</button>':''}`;
  $('atab').hidden=T.length<2;$('atab').innerHTML=T.map(([t,x,L])=>`<button data-ta="${t}" aria-pressed="${t==tabA}"><b>${L.length.toLocaleString('es-CL')}</b>${x}</button>`).join('');
  shown=T.find(x=>x[0]==tabA)[2];$('grid').innerHTML=shown.slice(0,lim).map((c,i)=>tileA(c,i,k)).join('');
  $('more').hidden=shown.length<=lim;$('more').textContent=`Ver más (quedan ${shown.length-lim})`;$('none').hidden=!!shown.length;$('none').textContent=tabA=='d'?'No tienes ninguna que le falte.':tabA=='p'?'No tiene ninguna que te falte.':'Todavía no tienen cartas en común.';
@@ -806,9 +808,9 @@ async function comparte(){
  if(!d.open)d.showModal();if(n)armaL();
 }
 // Agregar una carta suelta: pide iniciar sesion la primera vez
-let alEntrar=null;const conSesion=()=>ses?Promise.resolve(true):new Promise(ok=>{alEntrar=ok;sesion()});
+let alEntrar=null;const conSesion=()=>ses?Promise.resolve(true):new Promise(ok=>{alEntrar=ok;sesion()}),juega=()=>demo()&&!puede()?Promise.resolve(true):conSesion();
 const ponT=(i,p,n=1,e)=>{const x=tengo[i]=tengo[i]||{q:0},u=CA?.por[i]?.usd||SE?.inv[i]?.usd;x.q+=n;if(p)x.p=p;if(u)x.u=u;if(e&&e!='n')x.e=e;else if(e&&x.q==n)delete x.e};
-async function agregaT(i,p,n=1,e){if(!await conSesion())return false;ponT(i,p,n,e);return guardaT()}
+async function agregaT(i,p,n=1,e){if(!await juega())return false;ponT(i,p,n,e);return guardaT()}
 const aCol=(k,c)=>{const i=idT(c),z=CA?.por[i]||c,y=k.cartas.find(y=>y.i==i);if(y)y.q++;else k.cartas.push({i,n:c.name,s:z.set||NAME[c.s],l:c.lab,g:z.foto||'',t:z.foto?0:z.tp||0,u:c.usd||null,q:1,p:0,e:c.own?est(c):'n',f:''});return guardaM()};
 function refrescaVista(){const y=scrollY;if(view){open(view);scrollTo(0,y)}}
 function species(){
@@ -955,7 +957,7 @@ $('det').addEventListener('change',async e=>{
  const t=e.target,c=shown[at];if(t.dataset.cst!=null){const v=costo(c);t.value=v?clp(v):''}
  if(t.dataset.est!=null){$('cfo')?.remove();if(mio(c)){ponE(c,t.value);cambio=true;pinta()}else mira={c,e:t.value};$('cpr').innerHTML=precioE(c,t.value);$('ccl').innerHTML=chileE(c,t.value);if($('cgan'))$('cgan').innerHTML=ganCarta(c);pintaG()}
  if(t.dataset.edi!=null){const x=tengo[idT(c)];if(x){if(t.value)x.v=1;else delete x.v;guardaT();cambio=true;detail(c)}}
- if(t.id=='acol'&&t.value){const k=mias.find(k=>k.id==t.value);if(await conSesion()){await cCartas().catch(()=>{});aCol(k,c);cambio=true;detail(c)}}
+ if(t.id=='acol'&&t.value){const k=mias.find(k=>k.id==t.value);if(await juega()){await cCartas().catch(()=>{});aCol(k,c);cambio=true;detail(c)}}
 });
 $('det').addEventListener('click',e=>{
  const c=shown[at],b=e.target.closest('[data-q]');if(!c)return;
@@ -969,7 +971,7 @@ $('dlg').addEventListener('close',()=>{if(cambio){cambio=false;home();refrescaVi
 // sesion
 const inicial=s=>esc([...String(s).trim()][0]?.toUpperCase()||'?');
 function barra(){
- $('bses').innerHTML=ses?`<span class="av">${inicial(ses)}</span>${esc(ses)}`:VIS?'Salir':'Empezar';$('bses').setAttribute('aria-label',ses?'Sesión de '+ses:VIS?'Salir de la colección de '+VIS.n:'Empezar mi colección');
+ $('bses').innerHTML=ses?`<span class="av">${inicial(ses)}</span>${esc(ses)}`:VIS?'Salir':puede()?'Empezar':'Próximamente';$('bses').setAttribute('aria-label',ses?'Sesión de '+ses:VIS?'Salir de la colección de '+VIS.n:puede()?'Empezar mi colección':'Tu propia colección, próximamente');
  const osc=(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'))=='dark',r=osc?'Cambiar a modo claro':'Cambiar a modo oscuro';
  $('tema').innerHTML=osc?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19"/></svg>':'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.500 14.500A8.800 8.800 0 0 1 9.500 3.500a8.800 8.800 0 1 0 11 11z"/></svg>';$('tema').setAttribute('aria-label',r);$('tema').title=r;$('tema').dataset.osc=osc?1:'';
 }
@@ -979,6 +981,7 @@ function sesion(){
  $('ses').innerHTML=(ses?`<h3 id="sest">Tu sesión</h3><div class="quien"><span class="av">${inicial(ses)}</span>${esc(ses)}</div>${dueno()?'<div class="fila"><button class="si" data-ir="ganancia">Mi portafolio</button></div>':''}
  <details class="bk"><summary>Respaldo, o pasar a otro equipo</summary><p>Tus colecciones y costos están solo en este navegador, que puede borrarlos si pasas días sin entrar. Copia este texto y guárdalo en tus notas. Para recuperarlo, pégalo aquí y toca Cargar: reemplaza lo que haya.</p><textarea id="bkt" aria-label="Texto del respaldo" autocomplete="off" spellcheck="false"></textarea><button id="bkc">Copiar</button><button id="bkl">Cargar</button><p id="bkm" role="status"></p></details>
  <div class="fila"><button id="sal">Cerrar sesión</button><button data-cierra autofocus>Volver</button></div>${dueno()?'<button class="lk" id="olv" style="margin-top:12px">Quitar mi colección de este equipo</button>':''}`
+ :!puede()?'<h3 id="sest">Próximamente</h3><p>Pronto vas a poder armar tu propia colección. Mientras tanto, juega con la de ejemplo: marca cartas, cambia su estado y mira cuánto valen.</p><div class="fila"><button class="si" data-cierra>Seguir mirando</button></div>'
  :'<form id="sesf"><h3 id="sest">Empezar mi colección</h3><p>Escribe tu nombre y listo. Tus cartas quedan solo en este equipo, sin clave ni correo.</p><label for="sesn">Tu nombre</label><input id="sesn" maxlength="24" autocomplete="given-name" required><div class="fila"><button type="button" data-cierra>Seguir mirando</button><button class="si">Empezar</button></div></form>');
  if(ses)$('bkt').value=JSON.stringify({...(dueno()?pag:{}),col:mias,tengo,amigos});if(!$('ses').open)$('ses').showModal();
 }
@@ -1002,7 +1005,7 @@ $('nuec').innerHTML=COLORES.map((c,j)=>`<label style="--k:${c}"><input type="rad
 function nueva(k,r){edita=k||null;reglaN=r||null;$('nuet').textContent=k?'Cambiar nombre':r?'Guardar como colección':'Agregar colección';$('nuep').hidden=!!k;$('nuep').textContent=r?'Se arma sola con estas cartas y te muestra cuántas te faltan.':'Sirve para una carpeta, un mazo o lo que quieras. Después le agregas cartas con fotos.';$('nuea').hidden=!!(k||r);$('nuef').querySelector('.si').textContent=k||r?'Guardar':'Crear';$('nuen').value=k?.nombre||(r?nomR(r):'');const c=k?.color||COLORES[mias.length%COLORES.length];$('nuec').querySelectorAll('input').forEach(i=>i.checked=i.value==c);$('nue').showModal()}
 const crea=(nombre,color,r)=>{const k={id:Date.now().toString(36),nombre,color:color||COLORES[mias.length%COLORES.length],...(r?{r}:{}),cartas:[]};mias.push(k);guardaM();return k};
 $('nuex').onclick=()=>$('nue').close();
-$('nuef').addEventListener('submit',async()=>{const n=$('nuen').value.trim()||'Mi colección',c=$('nuec').querySelector(':checked')?.value;let k=edita;if(k){k.nombre=n;k.color=c;guardaM()}else{if(!await conSesion())return;k=crea(n,c,reglaN)}home();if(location.hash=='#mia-'+k.id)open('mia-'+k.id);else location.hash='mia-'+k.id});
+$('nuef').addEventListener('submit',async()=>{const n=$('nuen').value.trim()||'Mi colección',c=$('nuec').querySelector(':checked')?.value;let k=edita;if(k){k.nombre=n;k.color=c;guardaM()}else{if(!await juega())return;k=crea(n,c,reglaN)}home();if(location.hash=='#mia-'+k.id)open('mia-'+k.id);else location.hash='mia-'+k.id});
 const actual=()=>mias.find(k=>'mia-'+k.id==view);
 $('mren').onclick=()=>nueva(actual());
 $('mbor').onclick=()=>{const k=actual();if(confirm(k.r?`¿Borrar "${k.nombre}"? Tus cartas no se tocan.`:`¿Borrar "${k.nombre}" con ${pl(cuenta(k))}? No se puede deshacer.`)){mias=mias.filter(x=>x!=k);guardaM();home();location.hash=''}};
@@ -1021,7 +1024,7 @@ document.addEventListener('click',async e=>{
  if(b.id=='agu'&&await conSesion()){amigos=[{n:a.n,f:a.f,s:a.s},...amigos.filter(x=>claveA(x.n)!=claveA(a.n))];pon(clave('amigos'),amigos);amigosH();location.hash='amigo-'+claveA(a.n)}
  if(b.id=='aqu'&&confirm(`¿Quitar a ${a.n} de tus amigos?`)){amigos=amigos.filter(x=>claveA(x.n)!=claveA(a.n));pon(clave('amigos'),amigos);amigosH();location.hash=''}
  if(b.id=='mgu2')nueva(null,limpiaR({q:$('q2').value,...fl}));
- if(b.id=='mgua'){const x=ideaDe(view);if(await conSesion()){const k=crea(x.nombre,x.color,x.r);home();location.hash='mia-'+k.id}}
+ if(b.id=='mgua'){const x=ideaDe(view);if(await juega()){const k=crea(x.nombre,x.color,x.r);home();location.hash='mia-'+k.id}}
  if(b.id=='mcom'){const x=actual()||ideaDe(view);manda(`Mira esta colección de cartas: ${x.nombre}`,linkIdea(x))}
 });
 $('com').addEventListener('click',async e=>{
@@ -1037,7 +1040,7 @@ document.addEventListener('click',async e=>{
  if(!e.target.closest('[data-esc]'))return;
  try{const m=await import('./escaner.js');$('dlg').open&&$('dlg').close();m.abrir({esc,urlF,precioT,plano,estados:COND,vale:(i,e)=>fe({cat:1,i,s:setDe(i)},e),us,catalogo:cCartas,buscar:q=>busca(CA.L,plano(q)),colecciones:()=>mias.filter(k=>!k.r),destino:actual()?.r?'':actual()?.id,tiene,dice:c=>ses?(c.own?'Ya la ':'')+(conAlbum()?c.own?'tengo':'Me falta':c.own?'tienes':'Te falta'):'',
   set:i=>{const s=SE.por[setDe(i)];return{...s,o:cuentaSets()[s.id]||0}},abrirSet:i=>{const h='set-'+setDe(i);if(location.hash=='#'+h)refrescaVista();else location.hash=h},
-  agrega:async(id,c,u,p,e)=>{if(!await conSesion())return false;const k=mias.find(k=>k.id==id);if(u)c.usd=u;let ok;if(k){ok=aCol(k,c);const y=k.cartas.find(y=>y.i==c.i);if(p)y.p=p;if(e&&(e!='n'||y.q==1))y.e=e;if(u){y.u=u;y.f=HOY()}ok=guardaM()}else ok=await agregaT(c.i,p,1,e);home();if(view)refrescaVista();return ok}})}
+  agrega:async(id,c,u,p,e)=>{if(!await juega())return false;const k=mias.find(k=>k.id==id);if(u)c.usd=u;let ok;if(k){ok=aCol(k,c);const y=k.cartas.find(y=>y.i==c.i);if(p)y.p=p;if(e&&(e!='n'||y.q==1))y.e=e;if(u){y.u=u;y.f=HOY()}ok=guardaM()}else ok=await agregaT(c.i,p,1,e);home();if(view)refrescaVista();return ok}})}
  catch(x){alert('No pude abrir el escáner. Revisa tu conexión y prueba de nuevo.')}
 });
 barra();

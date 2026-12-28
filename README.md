@@ -1,6 +1,6 @@
 # LaTengo TCG
 
-Página web para llevar una colección de cartas Pokémon. Quien entra ve una colección de ejemplo y puede armar la suya. La mía es privada: va cifrada y se abre solo con mi link.
+Página web para llevar una colección de cartas Pokémon. Quien entra ve una colección de ejemplo y puede jugar con ella; armar la propia dice "Próximamente". La mía es privada: va cifrada y se abre solo con mi link.
 
 ## Dónde se ve
 
