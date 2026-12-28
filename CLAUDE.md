@@ -46,7 +46,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 - La portada dice cuánto voy ganando desde el comienzo y, debajo, cuánto cambió el último día. Si baja va en gris, nunca en rojo. En el portafolio está el día a día (7 días) y qué cartas lo movieron. `historial.json` guarda un precio por día del último mes.
 - En el gráfico, hoy lo marca una carta: parte con mi Lugia de 30 aniversario y en la ficha de cualquier carta se cambia con "Usar en mi gráfico". Con Magic, que también se pueda elegir una de goblins.
 - Oportunidades va grande y al centro de la portada.
-- Por ahora solo Pokémon. Magic: The Gathering viene después, con links a Card Kingdom.
+- Magic, solo Premodern (`#magic`, solo para mí): los 29 sets de premodernmagic.com y todas las reimpresiones legales en torneo, también las modernas. `magic.mjs` arma `magic/cartas.json` con Scryfall (cada 3 días, en la misma tarea de precios) y `magic.js` es la vista. Mis cartas van en `pagado.mg`, que viaja cifrado a la nube. Scry no se lee: solo un botón que copia el nombre. TCGmatch, solo el link de búsqueda.
 - Nunca mostrarle a otro lo que pagué: el repo es público. En mi equipo queda en localStorage `pagado`, y ningún link para amigos lo lleva.
 - Una baja de precio se muestra como "Precio bajo, oportunidad de compra", nunca en rojo ni como pérdida, y sin prometer que va a subir.
 - Lo que un vendedor marca HP se considera MP, en mis compras y al valorar ofertas (la etiqueta HP se sigue viendo). Las que quedaron HP por mi propia foto no cambian.
