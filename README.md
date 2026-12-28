@@ -1,0 +1,65 @@
+# LaTengo TCG
+
+Página web para llevar una colección de cartas Pokémon. Quien entra ve una colección de ejemplo y puede armar la suya. La mía es privada: va cifrada y se abre solo con mi link.
+
+## Dónde se ve
+
+https://mjimenezq.github.io/Tool-TCG-Collector/
+
+Se publica con GitHub Pages desde la rama `main`, carpeta raíz (Settings, Pages). Cada cambio en `main` aparece en uno o dos minutos.
+
+## Actualizar los precios
+
+- **Solo:** GitHub corre `actualizar.mjs` todos los días en la mañana (`.github/workflows/precios.yml`).
+- **Cuando quiera:** en GitHub, pestaña Actions, "Actualizar precios", botón "Run workflow".
+- **Desde el PC:** `git pull`, luego `node actualizar.mjs`, y subir los cambios. Necesita Node 18 o superior.
+
+Si TCGmatch bloquea a GitHub, la tarea falla, no cambia nada y queda la opción del PC.
+
+## Los dos precios
+
+- **Internacional:** el de TCGplayer, casi nueva y en inglés.
+- **En Chile (con la bandera):** la más barata a la venta en TCGmatch, en el mismo estado o mejor. Solo lo tienen las cartas del álbum. Si nadie la vende, sale con ≈ el internacional pasado a pesos.
+
+Ojo: TCGmatch pide no recorrer su API interna, que es la que usa `actualizar.mjs`, y ofrece una oficial en https://developers.tcgmatch.cl. La gratis alcanza para unos 330 precios al mes. Antes de crecer hay que pedirles permiso o pasarse a esa.
+
+## Precio según el estado
+
+TCGplayer da un solo precio por carta: el de una casi nueva y en inglés. Para los otros estados la página estima: poco jugada 85%, jugada 65%, muy jugada 45%, dañada 30%. Se cambian en `COND` dentro de `index.html`.
+
+El de mis cartas va en `mio.bin`, cifrado. Lo que yo cambie al abrir una carta, o en `#estados` para muchas seguidas, queda guardado solo en ese equipo y manda sobre lo publicado.
+
+Las siglas de la foto son las que usan las tiendas: NM casi nueva, LP poco jugada, MP jugada, HP muy jugada, DMG dañada.
+
+Cómo se puso el de las mías el 28 de diciembre de 2026: 30 aniversario casi nuevas (del sobre al protector), Base y Jungle jugadas, Rocket casi nuevas y el resto poco jugadas. Después Claude miró las fotos una por una y cambió las que se veían claramente mejor o peor. Son solo del frente, así que no se ve el reverso.
+
+De dónde salen: el 28 de diciembre de 2026 comparé 29.448 publicaciones de TCGmatch de 685 cartas, siempre dentro de la misma carta e idioma. Lo típico es que pidan 88%, 74%, 50% y 40% de lo que piden por una casi nueva, pero varía mucho de una carta a otra. Las guías publicadas dan menos para las más gastadas, así que quedó un punto intermedio.
+
+Precio real por estado hay en JustTCG (1.000 consultas gratis al mes, sin uso comercial). Necesita una cuenta y una clave, y la clave tendría que ir en GitHub Actions, nunca en la página.
+
+## Ranking de oportunidades
+
+Compara lo que piden en TCGmatch con el valor internacional, rebajado según el estado y a 70% si no está en inglés.
+
+Las 1ª edición solo se comparan con ofertas de 1ª edición, porque su precio es otro.
+
+## Amigos y colecciones a tu gusto
+
+- **Amigos:** no hay servidor. "Compartir mi colección" arma un link con el nombre y qué cartas hay, sin costos. Es una foto de ese día: si agrego cartas, mando otro. Guarda un bit por carta en el orden de `cartas/cartas.json`, así que las cartas publicadas no pueden cambiar de lugar.
+- **Colecciones a tu gusto:** se arman solas con una regla (Pokémon, rareza, tipo o ilustrador). Las ideas de la portada están en `IDEAS`, dentro de `index.html`.
+
+## Verla en el PC antes de subirla
+
+`python -m http.server` y abrir http://localhost:8000. Con doble clic en `index.html` no cargan las cartas.
+
+## Archivos
+
+- `cards.json`: una carta por línea, de los 17 sets que sigo. `usd` es TCGplayer en su versión normal, `u1` el de la 1ª edición, `min` es lo más barato en TCGmatch y `best` son las más baratas de cada estado (precio, estado, idioma y un 1 si es 1ª edición).
+- `demo.json`: la colección de ejemplo, con cartas al azar y costos inventados. La arma `herramientas/demo.mjs`.
+- `mio.bin` y `fotos/`: mi lista de cartas y mis fotos, cifradas. Sin la llave no se pueden abrir.
+- `meta.json`: fecha de los precios y valor del dólar.
+- `dex` es el número de Pokédex y `tp` el producto de TCGplayer, para enlazar la foto de las que faltan.
+- `logo.svg`: el logo y el ícono de la pestaña: un abanico de tres cartas, la de adelante con un visto. `icono.png` es el del celular y `preview.jpg` la imagen al compartir el link.
+- `cartas/`: el catálogo completo en inglés, de TCGdex. Se rehace con `herramientas/` cuando sale un set nuevo.
+- `escaner.js` y `vision.js`: reconocen la carta de una foto, dentro del teléfono.
+- `historial.json` y `historial-1ed.json`: precios anteriores de TCGplayer, para los gráficos.

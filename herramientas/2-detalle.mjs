@@ -1,0 +1,8 @@
+import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+const poc = new Set(); for (const s of JSON.parse(readFileSync('sets.json'))) if (/^(A\d|B\d|P-A|P-B)/.test(s.id)) poc.add(s.id);
+const c = JSON.parse(readFileSync('en.json')).filter(x => ![...poc].some(p => x.id.startsWith(p + '-')));
+const ya = new Set(existsSync('det.jsonl') ? readFileSync('det.jsonl', 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).id) : []);
+const q = c.filter(x => !ya.has(x.id)); let i = 0, n = 0, mal = []; console.log('total', c.length, 'faltan', q.length);
+await Promise.all(Array.from({ length: 14 }, async () => { while (i < q.length) { const x = q[i++]; for (let k = 0; ; k++) try { const r = await fetch('https://api.tcgdex.net/v2/en/cards/' + encodeURIComponent(x.id), { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw r.status; const d = await r.json();
+  appendFileSync('det.jsonl', JSON.stringify({ id: d.id, l: d.localId, n: d.name, s: d.set.id, r: d.rarity, c: d.category, t: d.types, d: d.dexId, g: d.image, st: d.stage, sx: d.suffix, tt: d.trainerType, a: d.illustrator, v: (d.variants_detailed || []).map(v => [v.type, v.subtype, v.stamp, v.thirdParty?.tcgplayer, Object.fromEntries(Object.entries(v.pricing?.tcgplayer || {}).filter(([, y]) => y?.marketPrice).map(([k, y]) => [k, y.marketPrice]))]) }) + '\n'); break; } catch (e) { if (k > 2 || e === 404) { mal.push(x.id + ' ' + e); break; } await new Promise(r => setTimeout(r, 1200)); } if (++n % 3000 == 0) console.log(n, new Date().toISOString().slice(11, 19)); } }));
+console.log('listo', n, 'fallas', mal.length, mal.slice(0, 8));

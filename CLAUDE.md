@@ -1,0 +1,54 @@
+# LaTengo TCG
+
+Página web para llevar colecciones de cartas Pokémon: https://mjimenezq.github.io/Tool-TCG-Collector/
+
+Háblame en español de Chile, corto y claro.
+
+## Qué ve cada uno
+
+- Sin sesión: una colección de ejemplo con cartas y costos inventados (`demo.json`, la arma `herramientas/demo.mjs`). No usa mis cartas.
+- Con cualquier nombre: su propia colección, guardada solo en ese equipo.
+- Yo: mi álbum con mis fotos y lo que pagué. Se abre una vez por equipo con mi link privado (`#mio=`).
+- Con un link con clave (`#ver=`): mi álbum sin costos, o la lista de cartas de un amigo.
+
+## Lo privado
+
+Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (carpeta IA y Desarrollo, al lado del repo). `cartas` trae lo pagado por carta y se cruza con `cards.json` usando `s` y `n`; `exacto` true es el precio real y false una parte estimada de un lote. `compras` trae el total de cada compra.
+
+**Es privado: no lo copies al repo, no lo subas a GitHub y no lo muestres en la página pública. Úsalo solo cuando yo te pregunte cuánto pagué o cuánto he ganado. Cuando te cuente una compra nueva, súmala a ese archivo.** Tampoco escribas montos en este archivo ni en los commits.
+
+- En esa carpeta también están qué cartas tengo (`mi-coleccion.json`), mis fotos originales, la llave (`llave.txt`) y mi link privado (`mi-link.txt`).
+- `mio.bin` y `fotos/*.bin` son mi lista y mis fotos, cifradas con esa llave. Se rehacen con `node ../datos-privados-album/preparar.mjs`. Nunca llevan costos.
+- `node ../datos-privados-album/link.mjs` rehace mi link privado, que es el único que lleva los costos. Van después del `#`, así que no pasan por el servidor.
+- El link depende del orden y la cantidad de cartas de `cards.json`: no reordenar ni borrar. Si se agregan cartas, hay que rehacer el link.
+
+## Cómo funciona
+
+- HTML, CSS y JS puro en `index.html`, sin frameworks ni build.
+- `cards.json`: una carta por línea. `s`=set, `n` y `lab`=número, `usd`=TCGplayer versión normal, `u1`=TCGplayer 1ª edición, `min` y `best`=TCGmatch (la más barata de cada estado), `dex`=Pokédex, `tp`=producto TCGplayer. No dice cuáles tengo.
+- `historial.json` y `historial-1ed.json`: el precio de cada producto de TCGplayer en el tiempo, en centavos de dólar, para los gráficos.
+- `actualizar.mjs` refresca precios. GitHub Actions lo corre cada mañana y hace commit: siempre `git pull` antes de editar.
+- `cartas/`: catálogo de TCGdex en inglés (21 mil cartas). `sets.json` trae los sets y qué carta del álbum es cada una, `cartas.json` las cartas y `indice.bin` los vectores para reconocer fotos. El índice sigue el orden de `cartas.json`: si cambia uno, se rehacen los dos. Las cartas ya publicadas no cambian de lugar, porque los links de amigos dependen de ese orden. Un logo `sx:` viene de Scrydex.
+- `escaner.js` y `vision.js`: reconocen la carta dentro del teléfono, la foto no se sube.
+- Sesión: por ahora es solo un nombre en localStorage, sin clave. Las cartas y colecciones agregadas quedan en `tengo_<nombre>` y `colecciones_<nombre>`; una colección con `r` se arma sola por regla.
+- Estado: `COND` tiene cuánto vale cada uno. El de mis cartas viene en `mio.bin`; lo que cambio en mi equipo va en `pagado.e` y manda. El de las agregadas va en su propio registro. `#estados` sirve para cambiar muchas.
+- Amigos: `#amigo=...` lleva qué cartas tiene cada uno, sin servidor y nunca con costos. Los guardados quedan en `amigos_<nombre>`.
+- La página no puede leer TCGmatch directo (CORS), por eso existe el script.
+
+## Reglas
+
+- Cada carta muestra dos precios: el internacional (TCGplayer) y, con la bandera, a cuánto se vende en Chile (TCGmatch). El valor de la colección usa el internacional.
+- `actualizar.mjs` usa la API interna de TCGmatch, que pide no recorrerla: no sumarle más consultas. La oficial está en developers.tcgmatch.cl.
+- Oportunidades va grande y al centro de la portada.
+- Por ahora solo Pokémon. Magic: The Gathering viene después, con links a Card Kingdom.
+- Nunca mostrarle a otro lo que pagué: el repo es público. En mi equipo queda en localStorage `pagado`, y ningún link para amigos lo lleva.
+- Una baja de precio se muestra como "Precio bajo, oportunidad de compra", nunca en rojo ni como pérdida, y sin prometer que va a subir.
+- Sirven Unlimited, 1ª edición y japonesas. Busco lo más barato en buen estado.
+- El set 30 aniversario va sin las Mew RGB, pero con First Partner.
+- Mis fotos se ven naturales, sin contraste fuerte.
+- Las fotos de las que me faltan se enlazan desde TCGplayer, no se copian.
+- Probar en ancho de celular (390 px) antes de subir.
+
+## Probar en el PC
+
+`python -m http.server` y abrir http://localhost:8000. Con doble clic en `index.html` no cargan las cartas.
