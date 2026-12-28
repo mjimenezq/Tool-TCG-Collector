@@ -198,7 +198,8 @@ footer{padding-block:30px 50px;color:var(--soft);font-size:15px}footer p{max-wid
 .det input{width:128px;height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px;font-weight:600;text-align:right}.det dd small{display:block;font-weight:600}.det dd .gr2{font-weight:400;color:var(--soft)}.det dd a{color:inherit}.ofl{display:grid;gap:7px}.ofl .gr2{color:var(--soft)}.det .ofl small{font-weight:400}.det dl .cst{align-items:center;padding:5px 0}.det dl .cst dd{flex:none}.det dt small{display:block;font-size:14px;line-height:1.3}
 .sube{color:var(--ok)}.bajo{color:light-dark(#7d5200,#ffd83a)}.gf .bajo{color:#ffd83a}.gf .tr.bajo{color:#fff}
 </style>
-<header class="top" id="top"><div class="w"><button class="back" id="back">Volver</button><div id="tl"></div><h2 id="tt"></h2><p id="ts"></p><div class="bar" id="tb"><div></div></div><div id="scif"></div></div></header>
+<style>#tp{display:flex;align-items:baseline;gap:9px;font-size:20px;font-weight:600;margin-top:10px;opacity:1}#tp b{font-size:clamp(54px,15vw,76px);line-height:1;font-weight:700;color:#ffd83a;letter-spacing:-.02em}#tb .bar{margin-top:8px}</style>
+<header class="top" id="top"><div class="w"><button class="back" id="back">Volver</button><div id="tl"></div><h2 id="tt"></h2><p id="ts"></p><div id="tb"><p id="tp"></p><div class="bar"><div></div></div></div><div id="scif"></div></div></header>
 <main class="w">
 <div class="tools" id="tools"><div class="seg" id="seg"><button data-f="a">Todas</button><button data-f="t">Tengo</button><button data-f="f">Me faltan</button></div>
 <select id="ord" aria-label="Orden"><option value="n">Por número</option><option value="u">Más caras</option><option value="d">Más baratas</option><option value="x">Orden Pokédex</option></select>
@@ -633,6 +634,8 @@ function home(){
  +`<section class="shelf" id="prox"><h3>Próximamente</h3><ul class="next">${PROX.map(([t,d])=>`<li><b>${t}</b><p>${d}</p></li>`).join('')}</ul></section>
  <footer><p>${alb?'Las fotos son de mis cartas, con el color corregido. Las que dicen «Referencia» muestran otra copia de la misma carta, y «Parche» es otra edición puesta en ese lugar. Las fotos de las que me faltan vienen enlazadas desde TCGplayer.':'Las fotos de las cartas vienen enlazadas desde TCGdex y TCGplayer. LaTengo no es un sitio oficial de Pokémon.'}</p><p>${GL} es el precio internacional de TCGplayer, según el estado de la carta. ${CL} es a cuánto se vende en Chile, en TCGmatch: la más barata hoy. Los pesos con ≈ usan el dólar a ${clp(DOL)}. «Dejar para un viaje» no cuenta envío ni impuestos. Las letras sobre la foto son el estado: ${Object.values(COND).map(([n,,s])=>s+' '+n.toLowerCase()).join(', ')}. Según el estado, el precio internacional baja con una estimación (${COT}). Las ofertas marcadas HP se comparan como MP. Una japonesa usa su propio precio en TCGplayer; en los demás idiomas no hay precio publicado y se usa el de la inglesa. Precios al ${FECHA}.${dueno()?' <a href="https://github.com/mjimenezq/latengo/actions/workflows/precios.yml">Actualizar precios</a> (solo el dueño).':''}</p></footer>`;['shelves','fan','fan2'].forEach(i=>load($(i)));
 }
+// El porcentaje va hacia abajo: 100% sale solo con el set completo
+const avance=(o,n)=>{const p=n?Math.floor(o/n*100):0;$('tp').innerHTML=`<b>${o&&!p?'<1':p}%</b> ${o&&o==n?'¡Completo!':'completo'}`;$('tb').querySelector('.bar div').style.width=(n?o/n*100:0)+'%'};
 function open(id){
  const L=LISTS.find(l=>l[0]==id);let t,col;
  const isOp=id=='oportunidades';$('tools').hidden=isOp;$('optools').hidden=!isOp;$('onote').hidden=!isOp;$('grid').className=isOp?'ofs':'grid';
@@ -669,7 +672,7 @@ function open(id){
  pinta();if(id=='viaje'&&pool.length)$('scif').innerHTML='<button class="anota" data-viaje>Mandar la lista a quien viaje</button>';if(Z||RG){cabe=()=>{const g=Z&&inv(Z);$('scif').innerHTML=cifras(pool,(g?voy(g,monS):''),RG?'Completa':'Máster set',T3(),F3())+(g&&pool.some(c=>c.own)?`<button class="anota" data-gs="${esc(Z)}">Ver gráfico</button>`:'')};cabe()}
  if(P&&RG)gusto();
  if(P&&!RG){const g=invM(P),u=suma(pool);$('scif').innerHTML=`<dl class="cif"><div><dt>Vale hoy</dt><dd>${clp(valeDe(pool))}<small>${us0(u)}</small></dd></div>${voy(g)}</dl>`;refresca(P)}
- $('tb').hidden=!isSet;$('tb').firstChild.style.width=o/pool.length*100+'%';
+ $('tb').hidden=!isSet;if(isSet)avance(o,pool.length);
  $('home').hidden=true;$('set').hidden=false;draw();
 }
 const filaS=(s,n,at)=>`<button class="st" ${at||`data-go="set-${esc(s.id)}"`}><span class="lg">${s.logo?`<img class="ph2" loading="lazy" alt="" src="${esc(urlLogo(s.logo))}">`:''}<s>${esc(s.ab||s.n)}</s></span><span><b>${esc(s.n)}</b><small>${n} de ${s.k}</small></span>${anillo(n,s.k)}</button>`;
@@ -731,7 +734,7 @@ function pintaM(){
 function pintaC(i){
  const q=CSS.escape(i),b=document.querySelector(`#grid [data-mk="${q}"],#grid [data-mas="${q}"]`),j=shown.findIndex(c=>idT(c)==i);
  if(b&&j>=0){const m=b.dataset.mk!=null;(m?b:b.parentNode).outerHTML=m?tileM(shown[j]):tile(shown[j],j);document.querySelector(m?`#grid [data-mk="${q}"]`:`#grid [data-mas="${q}"]`)?.focus({preventScroll:true})}
- if(!$('tb').hidden){const o=pool.filter(c=>c.own).length;$('ts').textContent=`${T3()} ${o} de ${pool.length}`;$('tb').firstChild.style.width=o/pool.length*100+'%'}
+ if(!$('tb').hidden){const o=pool.filter(c=>c.own).length;$('ts').textContent=`${T3()} ${o} de ${pool.length}`;avance(o,pool.length)}
  cabe?cabe():NAME[view]&&pinta();const x=document.querySelector('.mkc')?.scrollLeft;pintaM();if(x)document.querySelector('.mkc').scrollLeft=x}
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
