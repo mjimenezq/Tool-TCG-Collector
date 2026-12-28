@@ -433,7 +433,7 @@ const diaH=(L,k)=>{const D=diasD(L);if(!D.length)return'';const M=cambioD(L,D[0]
 function gana(h,id,tit,re){
  const g=invP(id),p=g.p,v=g.v,tot=suma(delP(id)),pie=dicePagado(id,g),gan=(x,ya)=>x>=p?`<span class="chp">${ya?(ses?'Voy':'Va')+' ganando ':'+'}${clp(ya?x-p:Math.round((x-p)/1000)*1000)} (${Math.round((x-p)/p*100).toLocaleString('es-CL')}%)</span>`:bajoP(x,p,' de lo que pagué'),cab=`<small>${tit}</small><b>${mil(tot)}</b><small>${us0(tot)}</small>${gan(v,1)}${diaT(delP(id))}`;
  if(!HI){GRA.set(h,{re,w:h.clientWidth});h.innerHTML=`<p class="gl">${cab}</p><div style="height:268px"></div>${pie}`;return}
- grafico(h,{re,s:serie(pagadas(id),0,1),p,nota:'Es lo que valían estas mismas cartas en cada fecha. Las que aún no salían cuentan por lo que costaron.',pt:ses?'Pagué':'Costó',marca:h.id=='pf'?ses?'Partí aquí':'Partió aquí':'',cab,toca:(t,x)=>`<small>${fecha(t)}</small><b>${clp(Math.round(x/1000)*1000)}</b><small>${us0(Math.round(x/DOL))}</small>${gan(x)}`,pie,alto:200,tabla:h.id=='gg'});
+ grafico(h,{re,s:serie(pagadas(id),0,1),p,nota:'Es lo que valían estas mismas cartas en cada fecha. Las que aún no salían cuentan por lo que costaron.',pt:ses?'Pagué':'Costó',marca:h.id=='pf'?(p/1e6).toLocaleString('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2})+' M invertido':'',cab,toca:(t,x)=>`<small>${fecha(t)}</small><b>${clp(Math.round(x/1000)*1000)}</b><small>${us0(Math.round(x/DOL))}</small>${gan(x)}`,pie,alto:200,tabla:h.id=='gg'});
 }
 // Portada: cuánto vale y, si se sabe lo pagado, cuánto se va ganando desde el comienzo y cuánto cambió el último día. El detalle por día va en el portafolio.
 function portada(){
