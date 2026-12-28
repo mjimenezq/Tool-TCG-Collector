@@ -828,10 +828,10 @@ const precioT=async i=>precioDe(await fichaT(i));
 const tiendaDe=d=>{const v=(d.variants_detailed||[]).filter(v=>v.thirdParty).sort((a,b)=>rango(a)-rango(b)),t=v.find(x=>x.thirdParty.tcgplayer),m=v.find(x=>x.thirdParty.cardmarket);return{tp:t?.thirdParty.tcgplayer,cm:m?.thirdParty.cardmarket,eur:m?.pricing?.cardmarket?.trend}};
 // Links a tiendas: al producto exacto cuando se sabe su numero, si no a la busqueda
 function tiendas(c,t={}){
- const a=c.a||c,u=encodeURIComponent,s=SE?.por[setDe(idT(c)||'')]?.n||c.set||NAME[c.s],tp=a.tp||t.tp,q=u(`pokemon ${c.name} ${c.lab} ${s}`);
+ const a=c.a||c,u=encodeURIComponent,s=SE?.por[setDe(idT(c)||'')]?.n||c.set||NAME[c.s],tp=a.tp||t.tp,q=u(`pokemon ${c.name} ${c.lab} ${s}`),ve=[a.ed1||a.e1?'1st edition':'',{español:'spanish',japonés:'japanese'}[a.lang]||''].filter(Boolean).join(' ');
  return[['TCGplayer','Estados Unidos',tp?'https://www.tcgplayer.com/product/'+ +tp:`https://www.tcgplayer.com/search/pokemon/product?productLineName=pokemon&q=${u(c.name+' '+s)}&view=grid`],
  ['Cardmarket',t.eur?'Europa, €'+t.eur.toLocaleString('es-CL',{maximumFractionDigits:2}):'Europa',t.cm?'https://www.cardmarket.com/es/Pokemon/Products?idProduct='+ +t.cm:'https://www.cardmarket.com/es/Pokemon/Products/Search?searchString='+u(c.name)],
- ['eBay','Todo el mundo','https://www.ebay.com/sch/i.html?_nkw='+q],['PriceCharting','Historial y graduadas','https://www.pricecharting.com/search-products?type=prices&q='+q],
+ ['Vendidas en eBay',a.ed1||a.e1||a.lang&&a.lang!='inglés'?[a.ed1||a.e1?'1ª ed.':'',a.lang].filter(Boolean).join(', '):'Lo que se pagó','https://www.ebay.com/sch/i.html?LH_Sold=1&LH_Complete=1&_nkw='+q+(ve?u(' '+ve):'')],['PriceCharting','Historial y graduadas','https://www.pricecharting.com/search-products?type=prices&q='+q],
  a.id&&['TCGmatch','Chile','https://tcgmatch.cl/producto/catalogo/'+u(a.id)]].filter(Boolean).map(([n,d,l])=>`<a href="${esc(l)}" target="_blank" rel="noopener"><b>${n}</b><small>${d}</small></a>`).join('');
 }
 let refr='';
