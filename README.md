@@ -10,7 +10,8 @@ Se publica con GitHub Pages desde la rama `main`, carpeta raíz (Settings, Pages
 
 ## Actualizar los precios
 
-- **Solo:** GitHub corre `actualizar.mjs` todos los días en la mañana (`.github/workflows/precios.yml`).
+- **Solo:** GitHub corre `actualizar.mjs` tres veces al día, cerca de las 12:07, 17:07 y 21:07 de Chile (`.github/workflows/precios.yml`). No necesita el PC encendido. La primera pasada del día revisa todas las cartas; las otras dos, la mitad: las que están en oferta y las de más valor.
+- **El botón Actualizar** de la página trae los últimos precios publicados. No le pregunta a TCGmatch en el momento.
 - **Cuando quiera:** en GitHub, pestaña Actions, "Actualizar precios", botón "Run workflow".
 - **Desde el PC:** `git pull`, luego `node actualizar.mjs`, y subir los cambios. Necesita Node 18 o superior.
 
@@ -25,7 +26,16 @@ Ojo: TCGmatch pide no recorrer su API interna, que es la que usa `actualizar.mjs
 
 ## Precio según el estado
 
-TCGplayer da un solo precio por carta: el de una casi nueva y en inglés. Para los otros estados la página estima: poco jugada 85%, jugada 65%, muy jugada 45%, dañada 30%. Se cambian en `COND` dentro de `index.html`.
+TCGplayer da un solo precio por carta: el de una casi nueva y en inglés. Para los otros estados la página estima un porcentaje de ese precio, según la época de la carta. Se cambian en `COND` dentro de `index.html`.
+
+| Estado | Antes de 2003 | Desde 2003 |
+|---|---|---|
+| Poco jugada (LP) | 65% | 82% |
+| Jugada (MP) | 34% | 65% |
+| Muy jugada (HP) | 25% | 45% |
+| Dañada (DMG) | 17% | 30% |
+
+"Completarlo en Chile" usa el estado elegido: la más barata a la venta en ese estado o mejor y, si nadie la vende, el valor internacional de ese estado (sale como estimada).
 
 El de mis cartas va en `mio.bin`, cifrado. Lo que yo cambie al abrir una carta, o en `#estados` para muchas seguidas, queda guardado solo en ese equipo y manda sobre lo publicado.
 
@@ -33,13 +43,15 @@ Las siglas de la foto son las que usan las tiendas: NM casi nueva, LP poco jugad
 
 Cómo se puso el de las mías el 28 de diciembre de 2026: 30 aniversario casi nuevas (del sobre al protector), Base y Jungle jugadas, Rocket casi nuevas y el resto poco jugadas. Después Claude miró las fotos una por una y cambió las que se veían claramente mejor o peor. Son solo del frente, así que no se ve el reverso.
 
-De dónde salen: el 28 de diciembre de 2026 comparé 29.448 publicaciones de TCGmatch de 685 cartas, siempre dentro de la misma carta e idioma. Lo típico es que pidan 88%, 74%, 50% y 40% de lo que piden por una casi nueva, pero varía mucho de una carta a otra. Las guías publicadas dan menos para las más gastadas, así que quedó un punto intermedio.
+De dónde salen: el 28 de diciembre de 2026 comparé 29.448 publicaciones de TCGmatch de 685 cartas, siempre dentro de la misma carta e idioma. Lo típico es que pidan 88%, 74%, 50% y 40% de lo que piden por una casi nueva, pero varía mucho de una carta a otra. Los porcentajes de la tabla son una estimación.
 
 Precio real por estado hay en JustTCG (1.000 consultas gratis al mes, sin uso comercial). Necesita una cuenta y una clave, y la clave tendría que ir en GitHub Actions, nunca en la página.
 
 ## Ranking de oportunidades
 
 Compara lo que piden en TCGmatch con el valor internacional, rebajado según el estado y a 70% si no está en inglés.
+
+Con una colección armada salen primero las ofertas de los sets que se están juntando (desde un 10% del set). "Todos los sets" muestra el resto. Solo hay ofertas de los 17 sets de `cards.json`. "Nueva" es la que apareció o bajó de precio el último día revisado.
 
 Las 1ª edición solo se comparan con ofertas de 1ª edición, porque su precio es otro.
 
@@ -54,12 +66,12 @@ Las 1ª edición solo se comparan con ofertas de 1ª edición, porque su precio 
 
 ## Archivos
 
-- `cards.json`: una carta por línea, de los 17 sets que sigo. `usd` es TCGplayer en su versión normal, `u1` el de la 1ª edición, `min` es lo más barato en TCGmatch y `best` son las más baratas de cada estado (precio, estado, idioma y un 1 si es 1ª edición).
+- `cards.json`: una carta por línea, de los 17 sets que sigo. `usd` es TCGplayer en su versión normal, `u1` el de la 1ª edición, `min` es lo más barato en TCGmatch y `best` son las más baratas de cada estado (precio, estado, idioma, un 1 si es 1ª edición y el día en que apareció o bajó).
 - `demo.json`: la colección de ejemplo, con cartas al azar y costos inventados. La arma `herramientas/demo.mjs`.
 - `mio.bin` y `fotos/`: mi lista de cartas y mis fotos, cifradas. Sin la llave no se pueden abrir.
-- `meta.json`: fecha de los precios y valor del dólar.
+- `meta.json`: fecha y hora de los precios, valor del dólar y el último día en que se revisaron todas las cartas.
 - `dex` es el número de Pokédex y `tp` el producto de TCGplayer, para enlazar la foto de las que faltan.
 - `logo.svg`: el logo y el ícono de la pestaña: un abanico de tres cartas, la de adelante con un visto. `icono.png` es el del celular y `preview.jpg` la imagen al compartir el link.
 - `cartas/`: el catálogo completo en inglés, de TCGdex. Se rehace con `herramientas/` cuando sale un set nuevo.
 - `escaner.js` y `vision.js`: reconocen la carta de una foto, dentro del teléfono.
-- `historial.json` y `historial-1ed.json`: precios anteriores de TCGplayer, para los gráficos.
+- `historial.json` y `historial-1ed.json`: precios anteriores de TCGplayer, para los gráficos. Crecen solos: un punto por día el último mes, uno por semana hasta un año y uno por mes hacia atrás.

@@ -1,19 +1,24 @@
 # Plan
 
-## Hoy (27 de diciembre de 2026)
+## Hoy (28 de diciembre de 2026)
 
-- La página está publicada en GitHub Pages (rama `main`, carpeta raíz).
-- Revisada a 390 px: inicio, Base Set, Oportunidades y Pokédex abren sin errores.
-- Los precios se actualizan solos cada mañana con GitHub Actions.
+La página es para mí primero: mis sets, mis cartas y mis ofertas. Si funciona bien, después se ofrece a otros.
 
-## Lo que quiero después
+Ya está:
 
-- Escanear cartas con el celular, de a una o fotografiando una página completa de carpeta. Tengo miles más, entre mazos y otras carpetas.
-- Que otras personas puedan subir sus propias cartas, de manera simple.
-- Una comunidad con colecciones públicas. La mía es "Colección de Matías".
-- Que cada uno arme master sets o colecciones por criterio: color, tipo, full art, SIR, etc.
+- Mi colección con lo que vale, lo que pagué (solo en mi equipo) y la ganancia en el tiempo.
+- Escáner de cartas con el celular, menú para elegir set y marcar cartas.
+- Oportunidades de los sets que junto, con precios tres veces al día.
 
-## Por decidir
+## Lo que sigue
 
-- Las cuentas y las cartas de otras personas necesitan un servidor con base de datos: GitHub Pages solo muestra archivos.
-- Propuesta de Claude, sin confirmar: partir por el escáner solo para mí y abrirlo a los demás cuando reconozca bien las cartas.
+1. Más sets con precio en Chile, de a poco: solo los que de verdad junto. El límite es cuánto se le puede consultar a TCGmatch al día.
+2. Estimar el estado de una carta con fotos de frente y reverso.
+
+## Más adelante
+
+- **Magic: The Gathering.** Selector de juego, con las mismas colecciones, estados y amigos. Necesita su propio catálogo de cartas, el precio de Card Kingdom y TCGplayer, separar foil y normal, y otro índice para el escáner. Por investigar: de dónde sacar catálogo y precios gratis, y si TCGmatch permite consultar Magic.
+- **Cuentas con Google**, si se ofrece a otros. Hoy cada colección vive solo en el equipo de cada uno. Idea: Firebase, con una dirección tipo latengo.web.app.
+- **Importar listas** de otras apps.
+- Fotografiar una página completa de carpeta.
+- Comunidad con colecciones públicas.

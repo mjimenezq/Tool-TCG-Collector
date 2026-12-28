@@ -27,7 +27,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 - HTML, CSS y JS puro en `index.html`, sin frameworks ni build.
 - `cards.json`: una carta por línea. `s`=set, `n` y `lab`=número, `usd`=TCGplayer versión normal, `u1`=TCGplayer 1ª edición, `min` y `best`=TCGmatch (la más barata de cada estado), `dex`=Pokédex, `tp`=producto TCGplayer. No dice cuáles tengo.
 - `historial.json` y `historial-1ed.json`: el precio de cada producto de TCGplayer en el tiempo, en centavos de dólar, para los gráficos.
-- `actualizar.mjs` refresca precios. GitHub Actions lo corre cada mañana y hace commit: siempre `git pull` antes de editar.
+- `actualizar.mjs` refresca precios. GitHub Actions lo corre tres veces al día (12:07, 17:07 y 21:07 de Chile) y hace commit: siempre `git pull` antes de editar.
 - `cartas/`: catálogo de TCGdex en inglés (21 mil cartas). `sets.json` trae los sets y qué carta del álbum es cada una, `cartas.json` las cartas y `indice.bin` los vectores para reconocer fotos. El índice sigue el orden de `cartas.json`: si cambia uno, se rehacen los dos. Las cartas ya publicadas no cambian de lugar, porque los links de amigos dependen de ese orden. Un logo `sx:` viene de Scrydex.
 - `escaner.js` y `vision.js`: reconocen la carta dentro del teléfono, la foto no se sube.
 - Sesión: por ahora es solo un nombre en localStorage, sin clave. Las cartas y colecciones agregadas quedan en `tengo_<nombre>` y `colecciones_<nombre>`; una colección con `r` se arma sola por regla.
@@ -39,6 +39,8 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 
 - Cada carta muestra dos precios: el internacional (TCGplayer) y, con la bandera, a cuánto se vende en Chile (TCGmatch). El valor de la colección usa el internacional.
 - `actualizar.mjs` usa la API interna de TCGmatch, que pide no recorrerla: no sumarle más consultas. La oficial está en developers.tcgmatch.cl.
+- Por ahora la página es para mí: mis sets, mis cartas y mis ofertas. Cuentas para otros, más adelante.
+- El gráfico de mi colección es de línea, con semana, mes, 3 meses, 6 meses, año y todo.
 - Oportunidades va grande y al centro de la portada.
 - Por ahora solo Pokémon. Magic: The Gathering viene después, con links a Card Kingdom.
 - Nunca mostrarle a otro lo que pagué: el repo es público. En mi equipo queda en localStorage `pagado`, y ningún link para amigos lo lleva.
