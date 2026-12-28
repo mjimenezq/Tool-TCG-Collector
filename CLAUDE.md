@@ -47,6 +47,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 - Por ahora solo Pokémon. Magic: The Gathering viene después, con links a Card Kingdom.
 - Nunca mostrarle a otro lo que pagué: el repo es público. En mi equipo queda en localStorage `pagado`, y ningún link para amigos lo lleva.
 - Una baja de precio se muestra como "Precio bajo, oportunidad de compra", nunca en rojo ni como pérdida, y sin prometer que va a subir.
+- Lo que un vendedor marca HP se considera MP, en mis compras y al valorar ofertas (la etiqueta HP se sigue viendo). Las que quedaron HP por mi propia foto no cambian.
 - Idiomas: cada carta mía lleva la bandera de su idioma (español España, portugués Portugal). Una japonesa usa su propio precio de TCGplayer (`j`, producto `tj`, unidos con `herramientas/japonesas.mjs`), sin pasar de la inglesa; las en español siguen con el precio de la inglesa. Todos los sets muestran siempre los menús de idioma, moneda y calidad. Cada set dice cuánto falta en inglés, español (80%, según lo que piden en Chile) o japonés; First Partner y las promos no tienen precio japonés.
 - Sirven Unlimited, 1ª edición y japonesas. En los sets antiguos me sirve cualquier estado (tengo hartas MP y HP); en los modernos, buen estado.
 - El set 30 aniversario va sin las Mew RGB, pero con First Partner.
