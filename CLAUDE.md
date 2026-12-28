@@ -40,7 +40,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 - Cada carta muestra dos precios: el internacional (TCGplayer) y, con la bandera, a cuánto se vende en Chile (TCGmatch). El valor de la colección usa el internacional.
 - `actualizar.mjs` usa la API interna de TCGmatch, que pide no recorrerla: no sumarle más consultas. La oficial está en developers.tcgmatch.cl.
 - Por ahora la página es para mí: mis sets, mis cartas y mis ofertas. Cuentas para otros, más adelante.
-- El gráfico de mi colección es de línea, con semana, mes, 3 meses, 6 meses, año y todo.
+- El gráfico de mi colección es de línea, con semana, mes, 3 meses, 6 meses, año y todo. Lo que pagué va chico y apagado, y por set queda plegado: lo que destaca es cuánto vale y cuánto gano.
 - Oportunidades va grande y al centro de la portada.
 - Por ahora solo Pokémon. Magic: The Gathering viene después, con links a Card Kingdom.
 - Nunca mostrarle a otro lo que pagué: el repo es público. En mi equipo queda en localStorage `pagado`, y ningún link para amigos lo lleva.
