@@ -53,7 +53,7 @@ Mis Base Set de 1ª edición en español: TCGplayer no tiene ese precio. `ue` es
 
 Compara lo que piden en TCGmatch con el valor internacional, rebajado según el estado y a 70% si no está en inglés.
 
-Con una colección armada salen primero las ofertas de los sets que se están juntando (desde un 10% del set). "Todos los sets" muestra el resto. Solo hay ofertas de los 17 sets de `cards.json`. "Nueva" es la que apareció o bajó de precio el último día revisado.
+Con una colección armada salen las ofertas bajo su valor de los sets donde ya hay cartas, en cualquier estado. Van primero las de buen estado con 15% o más de descuento. "Todos los sets" muestra el resto. Solo hay ofertas de los 17 sets de `cards.json`. "Nueva" es la que apareció o bajó de precio el último día revisado.
 
 Las 1ª edición solo se comparan con ofertas de 1ª edición, porque su precio es otro.
 
