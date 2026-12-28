@@ -11,7 +11,6 @@ Se publica con GitHub Pages desde la rama `main`, carpeta raíz (Settings, Pages
 ## Actualizar los precios
 
 - **Solo:** GitHub corre `actualizar.mjs` tres veces al día, cerca de las 12:07, 17:07 y 21:07 de Chile (`.github/workflows/precios.yml`). No necesita el PC encendido. La primera pasada del día revisa todas las cartas; las otras dos, la mitad: las que están en oferta y las de más valor.
-- **El botón Actualizar** de la página trae los últimos precios publicados. No le pregunta a TCGmatch en el momento.
 - **Cuando quiera:** en GitHub, pestaña Actions, "Actualizar precios", botón "Run workflow".
 - **Desde el PC:** `git pull`, luego `node actualizar.mjs`, y subir los cambios. Necesita Node 18 o superior.
 
