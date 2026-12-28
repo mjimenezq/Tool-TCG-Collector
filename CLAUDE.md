@@ -42,6 +42,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 - Por ahora la página es para mí: mis sets, mis cartas y mis ofertas. Cuentas para otros, más adelante.
 - El gráfico de mi colección es de línea, con semana, mes, 3 meses, 6 meses, año y todo. En la portada no sale cuánto pagué: solo la línea "Partí aquí". En el portafolio va chico y apagado, y por set queda plegado: lo que destaca es cuánto vale y cuánto gano.
 - La portada dice cuánto voy ganando desde el comienzo y, debajo, cuánto cambió el último día. Si baja va en gris, nunca en rojo. En el portafolio está el día a día (7 días) y qué cartas lo movieron. `historial.json` guarda un precio por día del último mes.
+- En el gráfico, hoy lo marca una carta: parte con mi Lugia de 30 aniversario y en la ficha de cualquier carta se cambia con "Usar en mi gráfico". Con Magic, que también se pueda elegir una de goblins.
 - Oportunidades va grande y al centro de la portada.
 - Por ahora solo Pokémon. Magic: The Gathering viene después, con links a Card Kingdom.
 - Nunca mostrarle a otro lo que pagué: el repo es público. En mi equipo queda en localStorage `pagado`, y ningún link para amigos lo lleva.
