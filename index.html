@@ -365,7 +365,9 @@ function pinta(){
 // Gráficos. historial.json trae el precio casi nueva de cada producto de TCGplayer, en centavos de dólar; historial-1ed.json, el de las 1ª edición, y se baja solo si hay alguna.
 let HI=null,pideH=null,HOYP=0,verG=!!lee('grafico',0),rgo=lee('rango',6),mon=lee('moneda','u'),gset='todo',gDe='';
 const bajaJ=u=>fetch(u).then(r=>r.ok?r.json():Promise.reject(r.status)),cHist=()=>pideH??=Promise.all([bajaJ('historial.json'),all.some(c=>c.ed1&&c.u1)?bajaJ('historial-1ed.json').catch(()=>null):null]).then(([d,q])=>{d.t=d.f.map(f=>Date.parse(f+'T12:00:00'));d.q=q?.p||{};return HI=d}).catch(x=>{pideH=null;throw x});
-const enAlb=c=>c.a||(c.x?SE?.inv[c.x.i]:c.cat?null:c),tpDe=c=>enAlb(c)?.tp,hDe=c=>{const a=enAlb(c);return a&&HI?(a.ed1&&a.u1&&a.s!='base'&&HI.q[a.tp])||HI.p[a.tp]:null},conH=c=>!!hDe(c);
+// Mis Base Set de 1ª edición: ue es lo que vale en inglés. TCGplayer no tiene precio en español; en eBay las piden cerca del 30% y aquí cuentan al 25%, porque pedir no es vender. No tienen historial propio.
+const B1ES=.25,base1=c=>c.s=='base'&&c.o0&&c.e1&&c.ue;
+const enAlb=c=>c.a||(c.x?SE?.inv[c.x.i]:c.cat?null:c),tpDe=c=>enAlb(c)?.tp,hDe=c=>{const a=enAlb(c);return a&&HI&&!base1(a)?(a.ed1&&a.u1&&a.s!='base'&&HI.q[a.tp])||HI.p[a.tp]:null},conH=c=>!!hDe(c);
 const RGS=[[.23,'Semana','en una semana'],[1,'Mes','en un mes'],[3,'3 meses','en 3 meses'],[6,'6 meses','en 6 meses'],[12,'Año','en un año'],[0,'Todo','']],MES=2629800000;
 // Lo que valían en cada fecha las cartas de hoy, en su estado de hoy: el cambio es solo por precio. Parte cuando ya había precio para casi todas.
 // g: para la ganancia. Una carta que aún no salía, o que lleva menos de 3 semanas a la venta, cuenta por lo que costó: así no suma ni resta.
@@ -523,7 +525,7 @@ let all=[],view=null,pool=[],shown=[],at=0,f='a',ord='n',back=0,org='set',lim=12
 // Cuánto vale cada estado contra el precio internacional: [nombre, antiguas, sigla, modernas]. Son antiguas las de antes de Ruby & Sapphire (2003). Medido en TCGplayer: ver "Precio según el estado" en README.md.
 const COND={n:['Casi nueva',1,'NM',1],l:['Poco jugada',.65,'LP',.82],m:['Jugada',.34,'MP',.65],h:['Muy jugada',.25,'HP',.45],d:['Dañada',.17,'DMG',.3]},ci=x=>Math.round(x*100)+'%',COT='en las antiguas, '+Object.values(COND).slice(1).map(([n,x])=>n.toLowerCase()+' '+ci(x)).join(', ')+'; en las modernas, '+Object.values(COND).slice(1).map(x=>ci(x[3])).join(', '),LAN={e:'Inglés',s:'Español',j:'Japonés',i:'Italiano',p:'Portugués',k:'Coreano',c:'Chino',f:'Francés',g:'Alemán'};
 const VIEJO=/^(base\d|basep|gym\d|neo\d|ecard\d|lc|si1|bog|miscp)$/,vieja=c=>NAME[c.s]&&!c.cat?!/^(cel|cla|cep|fp)$/.test(c.s):VIEJO.test(setDe(idT(c)||'')),fe=(c,e)=>COND[e][vieja(c)?1:3];
-const offers=c=>(c.best||[]).map(([p,st,l,e1,d])=>{const int=c.usd*DOL,val=int*fe(c,COND[st]?st:'m')*(l=='e'?1:.7);return{c,p,st,l,e1,d,int,val,raw:1-p/int,adj:1-p/val,save:int-p}}).filter(o=>o.p>o.int*.05&&(o.e1||!c.ed1||c.s=='base'));
+const offers=c=>(c.best||[]).map(([p,st,l,e1,d])=>{const int=c.usd*DOL,val=int*fe(c,COND[st]?st:'m')*(l=='e'?1:.7);return{c,p,st,l,e1,d,int,val,raw:1-p/int,adj:1-p/val,save:int-p}}).filter(o=>o.p>o.int*.05&&(o.e1||!c.ed1||c.s=='base'&&!base1(c)));
 const lead=(c,how,good)=>{const L=offers(c).filter(o=>!good||o.st=='n'||o.st=='l');return L.sort((a,b)=>how=='r'?b.adj-a.adj:b.raw-a.raw)[0]};
 const what=o=>`${(COND[o.st]||['Sin dato'])[0]}, ${(LAN[o.l]||'otro idioma').toLowerCase()}${o.e1?', 1ª edición':''}`;
 const suya=c=>!!ses&&!!c.own;
@@ -892,7 +894,7 @@ function detail(c){
  if(m)r.push(['Cantidad',`<span class="cant"><button data-q="-1" aria-label="Una menos">−</button><b id="cq">${cant(c)}</b><button data-q="1" aria-label="Una más">+</button></span>`,'cst']);
  if(m&&c.usd)r.push(['Me costó'+(k&&delPub(c)&&pag.x&&!pag.x[cid(c.a||c)]?'<small class="gr2" id="cap">Parte estimada de un lote</small>':''),`<input data-cst aria-label="Cuánto me costó, en pesos" inputmode="numeric" autocomplete="off" placeholder="Anotar $" value="${k?clp(k):''}">`,'cst'],['Ganancia',`<span id="cgan">${ganCarta(c)}</span>`]);
  const d=[];if(c.lang)d.push(['Idioma',c.lang[0].toUpperCase()+c.lang.slice(1)]);
- if(c.ed1&&!ed)d.push(['Edición','1ª edición']);
+ if(c.ed1&&!ed)d.push(['Edición','1ª edición']);{const a=enAlb(c);if(a&&base1(a)&&a.lang!='inglés')d.push(['Precio','Estimado: 25% de la 1ª edición en inglés, '+us(a.ue)])}
  if(c.holo)d.push(['Acabado','Holo']);
  if(c.patch)d.push(['En su lugar',esc(c.patch)]);
  if(c.rar)d.push(['Rareza',esc(c.rar)]);if(c.fin)d.push(['Acabado',ACA.filter(x=>c.fin&x[0]).map(x=>x[1]).join(', ')]);if(c.ilu)d.push(['Ilustrador',esc(c.ilu)]);
@@ -1063,7 +1065,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({f,ord,org,q:$('q2').value,vie
 const start=async d=>{
  try{try{const v=JSON.parse(sessionStorage.visita||'null');if(v?.k){VIS=v;ses=''}}catch(x){}
   // usd es el precio de la versión normal y u1 el de la 1ª edición
-  all=await bajaJ('cards.json');all.forEach(c=>{const u0=c.usd||null;Object.defineProperties(c,{usd:{enumerable:true,get:()=>c.ed1&&c.u1&&c.s!='base'?c.u1:u0,set(){}},ed1:{get:()=>c.o0?c.e1||0:tengo[c.tid]?.v?1:0},own:{get:()=>c.o0||(c.tid&&(tengo[c.tid]||enCol.has(c.tid))?1:0)},q:{get:()=>cant(c)}})});
+  all=await bajaJ('cards.json');all.forEach(c=>{const u0=c.usd||null;Object.defineProperties(c,{usd:{enumerable:true,get:()=>base1(c)?Math.round(c.ue*(c.lang=='inglés'?1:B1ES)*100)/100:c.ed1&&c.u1&&c.s!='base'?c.u1:u0,set(){}},ed1:{get:()=>c.o0?c.e1||0:tengo[c.tid]?.v?1:0},own:{get:()=>c.o0||(c.tid&&(tengo[c.tid]||enCol.has(c.tid))?1:0)},q:{get:()=>cant(c)}})});
   await Promise.all([cSets().catch(()=>{}),abreMio()]);if(!conAlbum())await cDemo();leeMio();refCol();barra();try{const m=META=await bajaJ('meta.json');DOL=m.dolar||DOL;const[y,mo,da]=m.fecha.split('-');FECHA=new Date(y,mo-1,da).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});HOYP=+new Date(y,mo-1,da,12)}catch(e){}HOYP||=Date.now();const rec=sessionStorage.precios;if(rec){delete sessionStorage.precios;dichoP=`Listo, precios ${cuando()}.`}org=d?.org||'set';home();if(d?.view&&d.view==location.hash.slice(1)){view=d.view;f=d.f;ord=d.ord;$('q2').value=d.q}route();if(rec&&!view)$('opo').scrollIntoView();const cerca=new IntersectionObserver(v=>{if(v.some(x=>x.isIntersecting)){cerca.disconnect();cCartas().then(()=>{amigosH();gusto()},()=>{})}},{rootMargin:'150px'});cerca.observe($('ami'))}
  catch(e){$('shelves').innerHTML='<p style="padding:40px 0">No se pudieron cargar las cartas. Recarga la página.</p>';console.error(e)}
 };

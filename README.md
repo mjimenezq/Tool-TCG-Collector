@@ -47,6 +47,8 @@ De dónde salen: el 28 de diciembre de 2026 comparé 29.448 publicaciones de TCG
 
 Precio real por estado hay en JustTCG (1.000 consultas gratis al mes, sin uso comercial). Necesita una cuenta y una clave, y la clave tendría que ir en GitHub Actions, nunca en la página.
 
+Mis Base Set de 1ª edición en español: TCGplayer no tiene ese precio. `ue` es el de la 1ª edición en inglés (producto `t1`) y la página cuenta el 25% (`B1ES`), más el ajuste por estado. El 28 de diciembre de 2026, en eBay las comunes casi nuevas se pedían cerca del 30% de la inglesa. Es lo que piden, no lo vendido.
+
 ## Ranking de oportunidades
 
 Compara lo que piden en TCGmatch con el valor internacional, rebajado según el estado y a 70% si no está en inglés.

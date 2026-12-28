@@ -9,7 +9,7 @@ const CSV = process.env.API_TCGCSV || 'https://tcgcsv.com';
 const EN_PARALELO = 4, PAUSA = Number(process.env.PAUSA ?? 200), DIA = 864e5;
 const ESTADO = { 'near-mint': 'n', 'light-played': 'l', 'moderate-played': 'm', 'heavy-played': 'h', damaged: 'd' };
 const VALE = { n: 1, l: .65, m: .34, h: .25, d: .17 }; // para saber cuáles están en oferta; la página lo calcula fino
-const GRUPOS = [604, 635, 630, 1373, 1418, 1441, 1440, 1396, 1434, 1389, 1444, 1375, 1397, 24722, 24837, 24584, 24451]; // los sets del álbum en TCGplayer
+const GRUPOS = [604, 635, 630, 1373, 1418, 1441, 1440, 1396, 1434, 1389, 1444, 1375, 1397, 24722, 24837, 24584, 24451, 1663]; // los sets del álbum en TCGplayer
 const SIN_1ED = /^(base|cel|cla|cep|fp|ex|aq|promo)$/; // sets donde la 1ª edición no existe o no se sigue
 const espera = ms => new Promise(r => setTimeout(r, ms));
 const enChile = o => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Santiago', hourCycle: 'h23', ...o }).format(new Date());
@@ -59,6 +59,8 @@ async function internacional() {
     s[n] = v; return v / 100;
   };
   for (const c of cartas) {
+    // Base Set 1ª edición en inglés es otro producto (t1). Un valor suelto muy sobre lo que se pide no cuenta
+    const b1 = c.t1 && P[c.t1] && mayor(P[c.t1], /^1st/); if (b1) c.ue = Math.round(Math.min(b1.marketPrice, (b1.lowPrice || 1e9) * 2) * 100) / 100;
     const p = P[c.tp]; if (!p) continue;
     c.usd = anota(H.p, c.tp, mayor(p, c.s === 'ex' || c.s === 'aq' ? /^(Normal|Holofoil)$/ : /^(Unlimited|Normal|Holofoil)/) || mayor(p, /./)) || c.usd;
     const u1 = !SIN_1ED.test(c.s) && anota(H1.p, c.tp, mayor(p, /^1st/)); if (u1) c.u1 = u1;
