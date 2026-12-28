@@ -45,7 +45,7 @@ Lo que pagué por mis cartas está en `../datos-privados-album/compras.json` (ca
 - Por ahora solo Pokémon. Magic: The Gathering viene después, con links a Card Kingdom.
 - Nunca mostrarle a otro lo que pagué: el repo es público. En mi equipo queda en localStorage `pagado`, y ningún link para amigos lo lleva.
 - Una baja de precio se muestra como "Precio bajo, oportunidad de compra", nunca en rojo ni como pérdida, y sin prometer que va a subir.
-- Sirven Unlimited, 1ª edición y japonesas. Busco lo más barato en buen estado.
+- Sirven Unlimited, 1ª edición y japonesas. En los sets antiguos me sirve cualquier estado (tengo hartas MP y HP); en los modernos, buen estado.
 - El set 30 aniversario va sin las Mew RGB, pero con First Partner.
 - Mis fotos se ven naturales, sin contraste fuerte.
 - Las fotos de las que me faltan se enlazan desde TCGplayer, no se copian.

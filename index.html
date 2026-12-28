@@ -527,9 +527,9 @@ const what=o=>`${(COND[o.st]||['Sin dato'])[0]}, ${(LAN[o.l]||'otro idioma').toL
 const suya=c=>!!ses&&!!c.own;
 // Por defecto (ambO: 'm'), las ofertas son de los sets que se están juntando: los que ya tienen al menos un 10%. Con 't' se ven las de todos.
 let ambO=lee('ofertas','m');const misS=todos=>{if(!ses)return null;const t={},m={};all.forEach(c=>{t[c.s]=(t[c.s]||0)+1;if(c.own)m[c.s]=(m[c.s]||0)+1});const T=Object.keys(m),J=T.filter(s=>m[s]>=t[s]*.1);return T.length?new Set(J.length&&!todos?J:T):null};
-// Oportunidades: todo lo que se vende bajo su valor en los sets donde ya hay cartas. Primero las de buen estado con 15% o más (buena), después el resto por descuento.
-const buena=o=>/[nl]/.test(o.st)&&o.adj>=.15;
-const rank=(how,max,good,M=ambO=='m'&&misS(1))=>all.filter(c=>!suya(c)&&c.usd&&c.best&&(!M||M.has(c.s))).map(c=>{const b=how=='r'&&!good&&lead(c,how,true);return b&&buena(b)?b:lead(c,how,good)}).filter(o=>o&&(!max||o.p<=max)&&(how=='r'?o.adj>=.01:o.raw>=.15)).sort((a,b)=>how=='r'?buena(b)-buena(a)||(b.adj>=.4&&b.val-b.p>=5000)-(a.adj>=.4&&a.val-a.p>=5000)||b.adj-a.adj:how=='p'?b.raw-a.raw:b.save-a.save);
+// Oportunidades: todo lo que se vende bajo su valor en los sets donde ya hay cartas. Primero las de 15% o más en un estado que sirve (buena): en los sets antiguos también jugadas y muy jugadas, como la colección; en los modernos, solo en buen estado. Después, el resto por descuento.
+const buena=o=>(vieja(o.c)?/[nlmh]/:/[nl]/).test(o.st)&&o.adj>=.15,mejorB=c=>offers(c).filter(buena).sort((a,b)=>b.adj-a.adj)[0];
+const rank=(how,max,good,M=ambO=='m'&&misS(1))=>all.filter(c=>!suya(c)&&c.usd&&c.best&&(!M||M.has(c.s))).map(c=>{return how=='r'&&!good&&mejorB(c)||lead(c,how,good)}).filter(o=>o&&(!max||o.p<=max)&&(how=='r'?o.adj>=.01:o.raw>=.15)).sort((a,b)=>how=='r'?buena(b)-buena(a)||(b.adj>=.4&&b.val-b.p>=5000)-(a.adj>=.4&&a.val-a.p>=5000)||b.adj-a.adj:how=='p'?b.raw-a.raw:b.save-a.save);
 // Nueva: apareció o bajó de precio en el último día revisado
 const esNueva=o=>!!o.d&&o.d==META.fecha;
 const opT=(o,i,how)=>`<button class="opt" data-op="${i}">${fotoO(o.c,0,esNueva(o))}<i class="pe">-${Math.round((how=='r'?o.adj:o.raw)*100)}%</i><b>${esc(o.c.name)}</b><small>${esc(NAME[o.c.s])}</small><strong>${clp(o.p)}</strong><small>${how=='r'?'Vale cerca de '+cien(o.val):'Casi nueva: '+cien(o.int)}</small><small>${what(o)}</small>${how=='s'?`<em>Ahorras ${cien(o.save)}</em>`:''}</button>`;
@@ -559,7 +559,7 @@ const todasCL=c=>{const a=cartaCL(c);return a?offers(a).sort((x,y)=>x.p-y.p):[]}
 // Dejar para un viaje: todas las que se venden en Chile piden harto más que el valor internacional en su mismo estado e idioma. Una 1ª edición se compara con el precio de la 1ª edición, y si no se sabe no se cuenta; las muy jugadas o dañadas tampoco. Pide una diferencia mínima, porque el envío y los impuestos no se saben.
 const AFUERA=15000,afuera=c=>{if(c.own)return null;const L=todasCL(c).filter(o=>/[nlm]/.test(o.st)&&(!o.e1||o.c.u1&&o.c.s!='base')).map(o=>o.e1?{...o,val:o.val/(o.int/DOL)*o.c.u1}:o);return L.length&&L.every(o=>o.p-o.val>=AFUERA&&o.p>=o.val*1.15)?L.reduce((a,o)=>o.p-o.val<a.p-a.val?o:a):null};
 // Conviene acá: la misma regla de Oportunidades. Los dos avisos se calculan con los precios del día, así que cambian solos.
-const conviene=c=>{const a=!c.own&&cartaCL(c),o=a&&a.usd&&a.best&&lead(a,'r',true);return o&&o.adj>=.15?o:null};
+const conviene=c=>{const a=!c.own&&cartaCL(c),o=a&&a.usd&&a.best&&mejorB(a);return o||null};
 const paraViaje=()=>{const M=misS();return all.filter(c=>(!M||M.has(c.s))&&afuera(c)).map(c=>({c,o:afuera(c)})).sort((a,b)=>b.o.p-b.o.val-a.o.p+a.o.val)};
 // La lista para mandársela a quien viaje: solo nombre, set y valor afuera. Nunca lleva costos.
 async function mandaViaje(b){const text='Cartas Pokémon que busco, con su precio aproximado casi nuevas:\n'+paraViaje().map(({c})=>`- ${c.name}, ${NAME[c.s]}, n.º ${c.lab}: ${us(c.usd)}`).join('\n');
@@ -863,7 +863,7 @@ function drawEst(){
 function drawOps(){
  const pri=$('osort').value=='h',how=pri?'r':$('osort').value;ops=rank(how,+$('omax').value,$('ocond').value=='g');if(pri)ops.sort((a,b)=>esNueva(b)-esNueva(a));ops=ops.slice(0,150);
  $('ts').textContent=`${pl(ops.length)}${ses?' que te '+(ops.length==1?'falta':'faltan'):''}, a la venta en TCGmatch.`;$('scif').innerHTML=barraP();const mio1=misS();$('oamb').hidden=!mio1;$('oamb').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.oa==ambO));$('none').textContent=mio1&&ambO=='m'?'Hoy no hay ofertas así en tus sets. Prueba con todos los sets.':'No hay cartas con ese filtro.';
- $('onotes').textContent='Cómo se calcula';$('onotep').textContent=how=='r'?`El valor internacional es de una carta casi nueva y en inglés. Aquí lo rebajo según el estado (${COT}) y a 70% si no está en inglés. Primero van las de buen estado con 15% o más de descuento; después, el resto. Son estimaciones, sobre todo en las muy jugadas y dañadas: conviene mirar las fotos antes de comprar.`:'Compara directo contra una carta casi nueva y en inglés. Las dañadas siempre van a parecer más baratas de lo que son.';
+ $('onotes').textContent='Cómo se calcula';$('onotep').textContent=how=='r'?`El valor internacional es de una carta casi nueva y en inglés. Aquí lo rebajo según el estado (${COT}) y a 70% si no está en inglés. Primero van las de 15% o más de descuento, también jugadas y muy jugadas si el set es antiguo; después, el resto. Son estimaciones, sobre todo en las muy jugadas y dañadas: conviene mirar las fotos antes de comprar.`:'Compara directo contra una carta casi nueva y en inglés. Las dañadas siempre van a parecer más baratas de lo que son.';
  $('grid').innerHTML=ops.map((o,i)=>opT(o,i,how)).join('');$('none').hidden=!!ops.length;
 }
 function draw(){
