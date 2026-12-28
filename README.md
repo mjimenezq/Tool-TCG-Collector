@@ -17,10 +17,11 @@ Se publica con GitHub Pages desde la rama `main`, carpeta raíz (Settings, Pages
 
 Si TCGmatch bloquea a GitHub, la tarea falla, no cambia nada y queda la opción del PC.
 
-## Los dos precios
+## Los precios
 
-- **Internacional:** el de TCGplayer, casi nueva y en inglés.
-- **En Chile (con la bandera):** la más barata a la venta en TCGmatch, en el mismo estado o mejor. Solo lo tienen las cartas del álbum. Si nadie la vende, sale con ≈ el internacional pasado a pesos.
+- **Valor aproximado (≈):** el internacional de TCGplayer en pesos, según edición y estado. Es el único que se ve en la grilla.
+- **En Chile (con la bandera):** lo más barato a la venta en TCGmatch. Está en "Precios y detalles" y en Oportunidades. Solo lo tienen las cartas del álbum.
+- **Más barata afuera:** sale si todas las ofertas de Chile piden al menos 15% y $15.000 más que su valor internacional. No cuenta envío ni impuestos.
 
 Ojo: TCGmatch pide no recorrer su API interna, que es la que usa `actualizar.mjs`, y ofrece una oficial en https://developers.tcgmatch.cl. La gratis alcanza para unos 330 precios al mes. Antes de crecer hay que pedirles permiso o pasarse a esa.
 
