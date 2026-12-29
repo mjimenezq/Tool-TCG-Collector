@@ -409,7 +409,7 @@ const porc=(v,p)=>(v<p?'-':'+')+Math.round(Math.abs(v-p)/p*100)+'%',peso2=(v,p)=
 // Lo que vale menos de lo pagado se cuenta como precio bajo, no como pérdida
 const bajoP=(v,p,que='')=>`<span class="bajo">Precio bajo<small>${Math.round((p-v)/p*100)}% menos${que}</small></span>`;
 const delta=(v,p)=>v<p?bajoP(v,p):`<span class="sube">${peso2(v,p)}<small>${porc(v,p)}</small></span>`;
-const voy=(g,m)=>g.p&&g.v>g.p?`<div><dt>Retorno de la inversión</dt><dd>${m=='u'?`+${us0(Math.round((g.v-g.p)/DOL))}<small>${porc(g.v,g.p)}</small>`:delta(g.v,g.p)}</dd></div>`:'';
+const voy=(g,m)=>g.p&&g.v>g.p?`<div><dt>ROI</dt><dd>${m=='u'?`+${us0(Math.round((g.v-g.p)/DOL))}<small>${porc(g.v,g.p)}</small>`:delta(g.v,g.p)}</dd></div>`:'';
 function pinta(){
  if($('set').hidden)portada();
  if(NAME[view])$('scif').innerHTML=cifras(pool,voy(inv(view),monS))+(pool.some(c=>c.own)?`<button class="anota" data-gs="${view}">${'Ver gráfico'}</button>`:'');
@@ -485,7 +485,7 @@ const OJO=v=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const ojos=(h,i)=>{const o=h.id=='pf';if(o||i)h.insertAdjacentHTML('beforeend',`<div class="ojs">${i?`<button data-ojo="i" aria-pressed="${verI}" aria-label="Lo invertido">${INF}</button>`:''}${o?`<button data-ojo="v" aria-pressed="${verV}" aria-label="Ver cuánto vale">${OJO(verV)}</button>`:''}</div>`)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ojo]');if(!b)return;const k=b.dataset.ojo,h=b.closest('.gf').id;if(k=='v')verV=!verV;else verI=!verI;if(h=='pf')portada();else drawGan();document.querySelector(`#${h} [data-ojo="${k}"]`)?.focus({preventScroll:true})});
 function gana(h,id,tit,re){
- const g=invP(id),p=g.p,v=g.v,tot=suma(delP(id)),tapa=h.id=='pf'&&!verV,pie=!verI?'':`<p class="gn invt">${ses?'Invertí':'Invirtió'} ${clp(p)}</p>${tapa?'':dicePagado(id,g)}`,pct=x=>Math.round((x-p)/p*100).toLocaleString('es-CL')+'%',gan=(x,ya)=>x>=p?`<span class="chp">${ya?tapa?'Retorno de la inversión: ':'Retorno: +':'+'}${tapa?pct(x):`${clp(ya?x-p:Math.round((x-p)/1000)*1000)} (${pct(x)})`}</span>`:bajoP(x,p,' de lo que pagué'),cab=`<small>${tit}</small>${tapa?TAPA:`<b>${mil(tot)}</b><small>${us0(tot)}</small>`}${gan(v,1)}${diaT(delP(id),tapa)}`;
+ const g=invP(id),p=g.p,v=g.v,tot=suma(delP(id)),tapa=h.id=='pf'&&!verV,pie=!verI?'':`<p class="gn invt">${ses?'Invertí':'Invirtió'} ${clp(p)}</p>${tapa?'':dicePagado(id,g)}`,pct=x=>Math.round((x-p)/p*100).toLocaleString('es-CL')+'%',gan=(x,ya)=>x>=p?`<span class="chp">${ya?tapa?'ROI: ':'ROI: +':'+'}${tapa?pct(x):`${clp(ya?x-p:Math.round((x-p)/1000)*1000)} (${pct(x)})`}</span>`:bajoP(x,p,' de lo que pagué'),cab=`<small>${tit}</small>${tapa?TAPA:`<b>${mil(tot)}</b><small>${us0(tot)}</small>`}${gan(v,1)}${diaT(delP(id),tapa)}`;
  if(!HI){GRA.set(h,{re,w:h.clientWidth});h.innerHTML=`<p class="gl">${cab}</p><div style="height:268px"></div>${pie}`;ojos(h,1);return}
  grafico(h,{re,tapa,s:serie(pagadas(id),0,1),p:verI?p:0,nota:'Es lo que valían estas mismas cartas en cada fecha. Las que aún no salían cuentan por lo que costaron.',pt:ses?'Pagué':'Costó',marca:h.id=='pf'?(p/1e6).toLocaleString('es-CL',{minimumFractionDigits:2,maximumFractionDigits:2})+' M invertido':'',cab,toca:(t,x)=>`<small>${fecha(t)}</small>${tapa?TAPA:`<b>${clp(Math.round(x/1000)*1000)}</b><small>${us0(Math.round(x/DOL))}</small>`}${gan(x)}`,pie,alto:200,tabla:h.id=='gg'});ojos(h,1);
 }
