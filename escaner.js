@@ -1,6 +1,6 @@
 // Escaner: reconoce una carta por su foto, dentro del mismo telefono. No sube la foto a ningun lado.
 // Modelo DINOv2 small (Apache 2.0) contra cartas/indice.bin, armado con las fotos de TCGdex por herramientas/.
-import { LADO, tensor, vector, cercanas, recortes, afinar } from './vision.js';
+import { LADO, tensor, vector, cercanas, etapas, encuadra, afinar } from './vision.js';
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/', MODELO = 'https://huggingface.co/Xenova/dinov2-small/resolve/main/onnx/model_quantized.onnx';
 const $ = i => document.getElementById(i);
 let X, D, listo, camara, elegida, cand = [];
@@ -28,12 +28,13 @@ const imagen = url => new Promise((ok, mal) => { const i = new Image(); i.crossO
 
 // c: lienzo con la foto; r: donde esta la carta. libre: la foto no venia encuadrada
 async function reconoce(c, r, libre) {
-  const d = await prepara(), R = recortes(r, libre), v = [];
-  for (const k of R) { const o = await d.ses.run({ [d.ses.inputNames[0]]: new d.ort.Tensor('float32', tensor(pixeles(c, k.x, k.y, k.w, k.h, LADO, LADO), 4), [1, 3, LADO, LADO]) }); v.push(vector(o[d.ses.outputNames[0]].data)); }
-  const L = cercanas(v, d.idx, 384, 24);
+  const d = await prepara(), A = await encuadra(etapas(r, libre, c.width, c.height), async k => {
+    const o = await d.ses.run({ [d.ses.inputNames[0]]: new d.ort.Tensor('float32', tensor(pixeles(c, k.x, k.y, k.w, k.h, LADO, LADO), 4), [1, 3, LADO, LADO]) }), v = vector(o[d.ses.outputNames[0]].data);
+    return { v, p: cercanas([v], d.idx, 384, 1)[0].p / 127 }; }, p => estado(`Buscando la carta en la foto: ${Math.round(p * 100)}%`));
+  const R = A.slice(0, 2).map(x => x.r), L = cercanas(A.slice(0, 2).map(x => x.v), d.idx, 384, 24);
   const fotos = await Promise.all(L.map(x => imagen(X.urlF(d.v[x.j].foto)).then(i => pixeles(i, 0, 0, i.naturalWidth, i.naturalHeight, 126, 176), () => null)));
-  const k = R[L[0].r], m = .06, mia = pixeles(c, k.x - k.w * m, k.y - k.h * m, k.w * (1 + 2 * m), k.h * (1 + 2 * m), Math.round(126 * (1 + 2 * m)), Math.round(176 * (1 + 2 * m)));
-  return afinar(L, fotos, mia).map(x => d.v[x.j]);
+  const k = R[0], m = .06, mia = pixeles(c, k.x - k.w * m, k.y - k.h * m, k.w * (1 + 2 * m), k.h * (1 + 2 * m), Math.round(126 * (1 + 2 * m)), Math.round(176 * (1 + 2 * m)));
+  return { k, L: afinar(L, fotos, mia).map(x => d.v[x.j]) };
 }
 
 const estado = t => { const e = $('esce'); if (e) e.textContent = t; };
@@ -43,9 +44,10 @@ function pinta() {
    <label for="escq">Estado</label><select id="escq">${Object.entries(X.estados).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('')}</select>
    <label for="escp">Me costó, en pesos (opcional)</label><input id="escp" inputmode="numeric" autocomplete="off" placeholder="$"></div><button class="grande" id="esca">Agregar carta</button>` : '';
 }
+const mini = (c, r) => { const k = lienzo(252, 352); k.getContext('2d').drawImage(c, r.x, r.y, r.w, r.h, 0, 0, 252, 352); $('escf').src = k.toDataURL('image/jpeg', .8); };
 async function procesa(c, r, libre) {
-  $('esct').disabled = true; cand = []; pinta(); estado('Reconociendo…'); $('escf').src = (() => { const k = lienzo(252, 352); k.getContext('2d').drawImage(c, r.x, r.y, r.w, r.h, 0, 0, 252, 352); return k.toDataURL('image/jpeg', .8); })(); $('escf').hidden = false;
-  try { cand = (await reconoce(c, r, libre)).slice(0, 6); elegida = 0; estado('Revisa que el set y el número calcen con tu carta.'); }
+  $('esct').disabled = true; cand = []; pinta(); estado('Reconociendo…'); mini(c, r); $('escf').hidden = false;
+  try { const o = await reconoce(c, r, libre); mini(c, o.k); cand = o.L.slice(0, 6); elegida = 0; estado('Revisa que el set y el número calcen con tu carta.'); }
   catch (e) { console.error(e); estado('No pude reconocerla. Revisa tu conexión, o búscala por nombre más abajo.'); }
   $('esct').disabled = false; pinta(); if (cand.length) $('escr').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }

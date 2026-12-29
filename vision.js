@@ -11,8 +11,20 @@ export function tensor(px, n) {
 // el primer vector de la salida resume la imagen
 export function vector(o) { const v = o.slice(0, 384); let s = 0; for (const x of v) s += x * x; s = Math.sqrt(s); return v.map(x => x / s); }
 
-// varios recortes, por si la carta no calzo justo en el marco
-export const recortes = (r, libre) => (libre ? [1, .9, .8, .7] : [1, .93, 1.08]).map(z => ({ x: r.x + r.w * (1 - z) / 2, y: r.y + r.h * (1 - z) / 2, w: r.w * z, h: r.h * z }));
+// Donde puede estar la carta. Con la camara (libre falso) va en el marco; en una foto guardada se busca primero al centro y despues por toda la foto, en dos tamanos.
+const corridas = (T, t) => { const k = T - t < t * .12 ? 1 : Math.ceil((T - t) / (t * .42)) + 1; return Array.from({ length: k }, (_, i) => k == 1 ? (T - t) / 2 : (T - t) * i / (k - 1)); };
+const zoom = (r, z) => ({ x: r.x + r.w * (1 - z) / 2, y: r.y + r.h * (1 - z) / 2, w: r.w * z, h: r.h * z });
+export const etapas = (r, libre, W, H) => libre ? [[1, .9, .8, .7].map(z => zoom(r, z)), ...[.72, .48].map(z => { const w = r.w * z, h = r.h * z; return corridas(H, h).flatMap(y => corridas(W, w).map(x => ({ x, y, w, h }))); })] : [[1, .93, 1.08].map(z => zoom(r, z))];
+// nota(r) dice cuanto se parece ese recorte a su mejor carta, de 0 a 1. Para apenas encuentra una clara; si no, corre y agranda el recorte de a poco. Devuelve los recortes, el mejor primero.
+export async function encuadra(E, nota, avance) {
+  const tot = E.reduce((t, x) => t + x.length, 18); let A = [], n = 0;
+  const ve = async r => { A.push({ r, ...await nota(r) }); avance?.(++n / tot); }, orden = () => A.sort((a, b) => b.p - a.p);
+  for (const x of E) { for (const r of x) { await ve(r); if (A.at(-1).p >= .82) break; } orden(); if (A[0].p >= .82) break; }
+  for (const d of [.14, .07]) { if (A[0].p >= .9) break;
+    for (const { r } of A.slice(0, d > .1 ? 2 : 1)) for (const [dx, dy, z] of [[d, 0, 1], [-d, 0, 1], [0, d, 1], [0, -d, 1], [0, 0, 1 + d], [0, 0, 1 - d]]) await ve(zoom({ ...r, x: r.x + r.w * dx, y: r.y + r.h * dy }, z));
+    orden(); }
+  return A;
+}
 
 export function cercanas(vs, idx, D, n) {
   const N = idx.length / D, L = [];
