@@ -596,6 +596,7 @@ const at5=p=>`background-position:${p%5*25}% ${Math.floor(p/5)*25}%`;
 const face=(c,now)=>`<i class="im" role="img" aria-label="Foto de ${esc(c.name)}" ${now?'data-now':''} data-bg="${esc(c.img[0])}" style="${at5(+c.img[1])}"></i>`;
 const mini=c=>{const p=MIO?MIO.cov.indexOf(cid(c)):-1;return p>=0?`<i class="im" data-bg="covers" style="${at5(p)}"></i>`:fotoV(c)};
 // Las fotos del dueño se descifran en el equipo. Cada una es una grilla de 5x5 cartas.
+// toBlob espera a que el navegador esté desocupado (hasta 1 s por carta): por eso toDataURL.
 // Abierta, una grilla pesa unos 16 MB: se recorta solo la carta pedida y se guardan abiertas a lo más dos. Sin esto, una lista que mezcla sets deja pegado el teléfono.
 const FO=new Map(),fotoM=n=>{if(!FO.has(n))FO.set(n,descifra(`fotos/${String(MIO.p.indexOf(n)).padStart(2,'0')}.bin`).then(b=>new Blob([b],{type:'image/webp'}),x=>{FO.delete(n);throw x}));return FO.get(n)};
 const REC=new Map(),ABI=new Map(),porR=[];let recT=0;
@@ -603,7 +604,7 @@ const pone=(e,u)=>{e.style.backgroundSize='100% 100%';e.style.backgroundPosition
 async function abreH(n){let b=ABI.get(n);ABI.delete(n);b??=await createImageBitmap(await fotoM(n));ABI.set(n,b);while(ABI.size>2){const[k,v]=ABI.entries().next().value;ABI.delete(k);v.close()}return b}
 async function recorta(){if(recT)return;recT=1;const lz=document.createElement('canvas');
  while(porR.length){let i=porR.findIndex(x=>ABI.has(x.n));if(i<0)i=0;const{e,n,x,y,k}=porR.splice(i,1)[0];if(!e.isConnected)continue;
-  try{if(!REC.has(k)){const b=await abreH(n),w=b.width/5,t=b.height/5;lz.width=w;lz.height=t;lz.getContext('2d').drawImage(b,x*w,y*t,w,t,0,0,w,t);const s=await new Promise(r=>lz.toBlob(r,'image/jpeg',.9));if(!s)throw 0;REC.set(k,URL.createObjectURL(s))}pone(e,REC.get(k))}
+  try{if(!REC.has(k)){const b=await abreH(n),w=b.width/5,t=b.height/5;lz.width=w;lz.height=t;lz.getContext('2d').drawImage(b,x*w,y*t,w,t,0,0,w,t);const s=atob(lz.toDataURL('image/jpeg',.9).split(',')[1]);if(!s)throw 0;REC.set(k,URL.createObjectURL(new Blob([Uint8Array.from(s,z=>z.charCodeAt(0))],{type:'image/jpeg'})));if(porR.length%3==0)await new Promise(r=>setTimeout(r))}pone(e,REC.get(k))}
   catch(z){fotoM(n).then(b=>{e.style.backgroundImage=`url(${b.u??=URL.createObjectURL(b)})`},()=>{})}}
  lz.width=0;recT=0}
 const paint=e=>{if(!MIO||e.dataset.ok)return;e.dataset.ok=1;const n=e.dataset.bg,[x,y]=e.style.backgroundPosition.split(' ').map(v=>Math.round((parseFloat(v)||0)/25)),k=n+'|'+x+'|'+(y||0);if(REC.has(k))return pone(e,REC.get(k));porR.push({e,n,x,y:y||0,k});recorta()};
