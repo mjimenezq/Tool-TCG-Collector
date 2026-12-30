@@ -42,7 +42,7 @@ function pinta() {
   $('escr').innerHTML = cand.length ? `<h4>${cand.busca ? 'Elige tu carta' : '¿Es esta?'}</h4><div class="cands" role="radiogroup" aria-label="Cartas parecidas">${cand.map((x, j) => { return `<label><input type="radio" name="cand" value="${j}" ${j == elegida ? 'checked' : ''}><img alt="" loading="lazy" src="${X.esc(X.urlF(x.foto, x.tp))}"><span><b>${X.esc(x.name)}</b>${X.esc(x.set)}, n.º ${X.esc(x.lab)}${x.usd ? `, US$${x.usd.toLocaleString('es-CL')}` : ''}<em class="${x.own ? 'sube' : 'fal'}">${X.dice(x)}</em></span></label>`; }).join('')}</div>
    <div class="dest"><label for="escd">Guardar en</label><select id="escd"><option value="">Mis cartas, en su set</option>${X.colecciones().map(k => `<option value="${X.esc(k.id)}" ${k.id == X.destino ? 'selected' : ''}>${X.esc(k.nombre)}</option>`).join('') }</select>
    <label for="escq">Estado</label><select id="escq">${Object.entries(X.estados).map(([k, [n]]) => `<option value="${k}">${n}</option>`).join('')}</select>
-   <label for="escp">Me costó, en pesos (opcional)</label><input id="escp" inputmode="numeric" autocomplete="off" placeholder="$"></div><button class="grande" id="esca">Agregar carta</button>` : '';
+   <label for="escp">Me costó, en ${X.MOn()} (opcional)</label><input id="escp" inputmode="decimal" autocomplete="off" placeholder="${X.MO()}"></div><button class="grande" id="esca">Agregar carta</button>` : '';
 }
 const mini = (c, r) => { const k = lienzo(252, 352); k.getContext('2d').drawImage(c, r.x, r.y, r.w, r.h, 0, 0, 252, 352); $('escf').src = k.toDataURL('image/jpeg', .8); };
 async function procesa(c, r, libre) {
@@ -93,11 +93,11 @@ function arma() {
   $('escx').onclick = () => d.close(); d.addEventListener('close', () => { apaga(); $('escv').srcObject = null; }); $('esct').onclick = saca;
   $('escg').onchange = e => { archivo(e.target.files[0]); e.target.value = ''; };
   $('escb').oninput = e => { clearTimeout(espera); espera = setTimeout(() => busca(e.target.value).catch(() => estado('No pude cargar la lista de cartas. Revisa tu conexión.')), 250); };
-  d.addEventListener('change', e => { if (e.target.name == 'cand') elegida = +e.target.value; if (e.target.id == 'escd') X.destino = e.target.value; if (e.target.id == 'escp') { const n = +e.target.value.replace(/\D/g, ''); e.target.value = n ? '$' + n.toLocaleString('es-CL') : ''; } });
+  d.addEventListener('change', e => { if (e.target.name == 'cand') elegida = +e.target.value; if (e.target.id == 'escd') X.destino = e.target.value; if (e.target.id == 'escp') X.ponP(e.target, X.plata(e.target)); });
   d.addEventListener('click', async e => {
     if (e.target.id == 'escs') { d.close(); X.abrirSet(e.target.dataset.i); return; }
     if (e.target.id != 'esca') return; const x = cand[elegida], a = e.target; a.disabled = true; a.textContent = 'Buscando el precio…';
-    const p = +$('escp').value.replace(/\D/g, ''), dest = $('escd').value, es = $('escq').value; let u = null; try { u = await X.precioT(x.i); } catch (e) {}
+    const p = X.plata($('escp')), dest = $('escd').value, es = $('escq').value; let u = null; try { u = await X.precioT(x.i); } catch (e) {}
     const ok = await X.agrega(dest, x, u, p, es); if (!ok) { a.disabled = false; a.textContent = 'Agregar carta'; return estado('No se guardó. Escribe tu nombre para empezar, o revisa que el navegador deje guardar.'); }
     cand = []; $('escf').hidden = true; $('escb').value = ''; const s = X.set(x.i); estado(`${x.name} quedó guardada${u ? `. ${es == 'n' ? 'Vale' : X.estados[es][0] + ', vale cerca de'} ${X.us(u * X.vale(x.i, es))}` : ', sin precio por ahora'}.`);
     $('escr').innerHTML = `<button class="grande" id="escs" data-i="${X.esc(x.i)}">Abrir ${X.esc(s.n)}, ${s.o} de ${s.k}</button><p style="margin-top:10px;color:var(--soft)">O sigue con otra foto.</p>`;
