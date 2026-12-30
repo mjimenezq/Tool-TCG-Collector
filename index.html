@@ -1048,8 +1048,8 @@ const HOJAS=[['armonia','En armonía','Los dibujos combinan por color, con una h
 ['historia','Como salieron','Set por set, cada uno con sus holo adelante',L=>[...new Set(L.map(c=>c.s))].map(s=>[setN(L.find(c=>c.s==s)),L.filter(c=>c.s==s).sort((a,b)=>rzDe(b)-rzDe(a))])]];
 // Solo las que tengo (soloC): sin huecos, un grupo sigue al otro. En armonía parte así; el resto, con el espacio de las que faltan.
 let soloC=lee('hojat',null);const muchas=()=>pool.length>400;const soloH=()=>f=='a'&&(soloC??(hoja=='armonia'||muchas()))&&pool.some(c=>c.own);
-// 9 bolsillos por página (carpeta de 360) o 12 (de 480). Lo elegido se guarda por colección; de entrada, 12 si son muchas.
-let tamH=lee('hojab',{});const porH=()=>tamH[view]||(muchas()?12:9);
+// 9 bolsillos por página (carpeta de 360) o 12 (de 480). Lo elegido se guarda por colección; de entrada, 12 si no caben en 360.
+let tamH=lee('hojab',{});const porH=()=>tamH[view]||((soloH()?pool.filter(c=>c.own).length:pool.length)>364?12:9);
 const paginas=L=>{const H=HOJAS.find(x=>x[0]==hoja);if(!H)return null;const P=[],B=porH(),ix=new Map(pool.map((c,i)=>[c,i])),so=soloH(),G=H[3]((so?L.filter(c=>c.own):[...L]).sort((a,b)=>ix.get(a)-ix.get(b))).filter(g=>g[1].length),de=p=>p[0].name==p.at(-1).name?p[0].name:p[0].name+' a '+p.at(-1).name;
  if(so){const T=G.flatMap(([t,a,x])=>a.map((c,i)=>[c,t||'Pokémon',i,x]));for(let i=0;i<T.length;i+=B){const p=T.slice(i,i+B),g=[...new Set(p.map(y=>y[1]))];P.push([g.map(t=>{const q=p.filter(y=>y[1]==t);return q[0][3]&&g.length==1?(t=='Pokémon'?'':t+': ')+de(q.map(y=>y[0])):t}).join(' · '),p.map(y=>y[0]),p.filter(y=>!y[2]).map(y=>y[1])])}return P}
  G.forEach(([t,a,x])=>{for(let i=0;i<a.length;i+=B){const p=a.slice(i,i+B);P.push([x?(t?t+': ':'')+de(p):t,p,i?[]:[t||'Pokémon']])}});return P};
