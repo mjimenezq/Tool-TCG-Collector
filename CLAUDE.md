@@ -9,7 +9,7 @@ Háblame en español de Chile, corto y claro.
 - Sin sesión: una colección de ejemplo con cartas y costos inventados (`demo.json`, la arma `herramientas/demo.mjs`). No usa mis cartas.
 - Por ahora nadie más puede crear su colección: sale "Próximamente" y se juega con el ejemplo, sin guardar. Se abre con `ABIERTO` en `index.html`.
 - Yo: mi álbum con mis fotos y lo que pagué. Se abre una vez por equipo con mi link privado (`#mio=`).
-- Con un link con clave (`#ver=`): mi álbum sin costos, o la lista de cartas de un amigo.
+- Con un link con clave (`#ver=`): mi álbum sin costos, o la lista de cartas de un amigo. Lleva también mis carpetas y su orden (`carpV`), y abre en la carpeta desde donde lo compartí.
 
 ## Lo privado
 

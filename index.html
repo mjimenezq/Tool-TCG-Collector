@@ -369,7 +369,7 @@ async function abreMio(){
 // Colecciones agregadas en este equipo. Carta: i=id TCGdex, n=nombre, s=set, l=numero, g=foto, u=US$, q=cantidad, p=costo, f=fecha del precio.
 // Cada nombre tiene lo suyo, aunque compartan equipo.
 const clave=k=>k+'_'+plano(ses);let mias=[],tengo={},amigos=[];
-const leeMio=()=>{mias=ses?lee(clave('colecciones'),[]):demo()?DE.col.map(k=>({...k})):[];if(!Array.isArray(mias))mias=[];tengo=ses?lee(clave('tengo'),{}):demo()?JSON.parse(JSON.stringify(DE.tengo)):{};if(!tengo||typeof tengo!='object'||Array.isArray(tengo))tengo={};amigos=ses?lee(clave('amigos'),[]):[];amigos=Array.isArray(amigos)?amigos.filter(a=>a&&typeof a.n=='string'&&typeof a.s=='string'):[]};leeMio();
+const leeMio=()=>{mias=VIS?(VIS.f||[]).map(k=>({...k,cartas:[]})):ses?lee(clave('colecciones'),[]):demo()?DE.col.map(k=>({...k})):[];if(!Array.isArray(mias))mias=[];tengo=ses?lee(clave('tengo'),{}):demo()?JSON.parse(JSON.stringify(DE.tengo)):{};if(!tengo||typeof tengo!='object'||Array.isArray(tengo))tengo={};amigos=ses?lee(clave('amigos'),[]):[];amigos=Array.isArray(amigos)?amigos.filter(a=>a&&typeof a.n=='string'&&typeof a.s=='string'):[]};leeMio();
 const COLORES=['#2f56a8','#9c1f2e','#2c7a45','#5b4a9e','#c2571a','#1f6f86','#3b3f63'];
 // Cartas sueltas agregadas en este equipo: id TCGdex -> {q: cantidad, p: costo, e: estado, u: precio, v: 1 si es 1ª edición}. En el ejemplo nada se guarda.
 const guardaT=()=>{marcaD();return!ses||pon(clave('tengo'),tengo)};
@@ -594,6 +594,8 @@ async function abrePriv(h){
 const llaveDe=async(cl,sal)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:sal,iterations:6e5},await crypto.subtle.importKey('raw',new TextEncoder().encode(plano(cl)),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 const cierra=async(o,cl)=>{const r=crypto.getRandomValues(new Uint8Array(28)),x=await crypto.subtle.encrypt({name:'AES-GCM',iv:r.slice(16)},await llaveDe(cl,r.slice(0,16)),new TextEncoder().encode(JSON.stringify(o)));return aB([...r,...new Uint8Array(x)])};
 const abreCl=async(t,cl)=>{const b=deB(t);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},await llaveDe(cl,b.slice(0,16)),b.slice(28))))};
+// Las carpetas viajan en el link con clave: solo nombre, color y sets. Vienen de afuera, así que se revisan
+const carpV=f=>(Array.isArray(f)?f:[]).slice(0,30).filter(k=>/^[\w-]{1,40}$/.test(k?.id)&&/^#[0-9a-f]{3,8}$/i.test(k.color)&&/^[\w.,-]{1,300}$/.test(k.r?.s)).map(k=>({id:k.id,nombre:String(k.nombre).slice(0,60),color:k.color,r:{s:k.r.s},...(/^[\w./-]{1,60}$/.test(k.g)?{g:k.g}:{})})),ordV=()=>{if(VIS?.h!=null){hoja=VIS.h;soloC=true}};
 let verH='';
 function abreVer(h){
  verH=h;history.replaceState(null,'',location.pathname+location.search);
@@ -603,8 +605,8 @@ function abreVer(h){
 async function abreCon(cl){
  $('verm').textContent='Abriendo…';let v;try{v=await abreCl(verH,cl)}catch(x){$('verm').textContent='Esa clave no abre este link. Revisa que esté igual a como te la dieron.';return}
  if(!v.k){$('ses').close();location.hash=v.s;return}
- const a=[VIS,ses];VIS={n:String(v.n).slice(0,24),k:v.k};ses='';if(!await abreMio()){[VIS,ses]=a;await abreMio();$('verm').textContent='No pude cargar las cartas. Revisa tu conexión y prueba de nuevo.';return}
- try{sessionStorage.visita=JSON.stringify(VIS)}catch(x){}$('ses').close();leeMio();refCol();barra();home();location.hash?location.hash='':route();scrollTo(0,0)}
+ const a=[VIS,ses];VIS={n:String(v.n).slice(0,24),k:v.k,f:carpV(v.f),h:HOJAS.some(x=>x[0]==v.h)?v.h:null};ses='';if(!await abreMio()){[VIS,ses]=a;await abreMio();$('verm').textContent='No pude cargar las cartas. Revisa tu conexión y prueba de nuevo.';return}
+ try{sessionStorage.visita=JSON.stringify(VIS)}catch(x){}$('ses').close();ordV();leeMio();refCol();barra();home();const va=mias.some(k=>'mia-'+k.id==v.v)?v.v:'';location.hash.slice(1)!=va?location.hash=va:route();scrollTo(0,0)}
 const saleVis=async()=>{VIS=null;try{sessionStorage.removeItem('visita')}catch(x){}ses=sesG()||'';await abreMio();if(!conAlbum())await cDemo();leeMio();refCol();barra();home();location.hash='';scrollTo(0,0)};
 const at5=p=>`background-position:${p%5*25}% ${Math.floor(p/5)*25}%`;
 const face=(c,now)=>`<i class="im" role="img" aria-label="Foto de ${esc(c.name)}" ${now?'data-now':''} data-bg="${esc(c.img[0])}" style="${at5(+c.img[1])}"></i>`;
@@ -743,7 +745,7 @@ function open(id){
   if(falta){(id=='sets'?cSets():cCartas()).then(()=>{if(view==id)open(id)},()=>{if(view==id){$('ts').textContent=id=='buscar'?'No pude cargar el catálogo completo. Estos son mis sets.':'No pude cargar el catálogo. Revisa tu conexión y vuelve a entrar.'}});if(id!='buscar')return}
   if(id=='sets')return drawSets()}
  const V=VISTAS[id],T=TIPOS.find(x=>'tipo-'+x[0]==id),K=id.startsWith('poke-')&&id.slice(5),RK2=/^rareza-[1-5]$/.test(id)&&+id.slice(7);
- $('mesc').hidden=!!RG;$('mgua').hidden=!RG||!!P;$('mcom').hidden=!RG;$('mren').hidden=$('mbor').hidden=!P;
+ $('mesc').hidden=!!RG;$('mgua').hidden=!RG||!!P;$('mcom').hidden=!RG||!!VIS;$('mren').hidden=$('mbor').hidden=!P||!!VIS;
  if(RG){pool=porRegla(RG.r);if(esCarp(RG)){const o=RG.r.s.split(',');pool=[...pool].sort((a,b)=>o.indexOf(a.s)-o.indexOf(b.s))}t=RG.nombre;col=RG.color;$('mtools').hidden=$('mtools2').hidden=$('filt').hidden=false}
  else if(P){pool=deMia(P);t=P.nombre;col=P.color;$('mtools').hidden=false;$('seg').hidden=true;$('none').textContent='Todavía no hay cartas aquí. Sácale una foto a la primera.'}
  else if(Z){pool=CA.L.filter(c=>c.s==Z).sort((a,b)=>a.lab.localeCompare(b.lab,'en',{numeric:true}));t=SE.por[Z].n;col='#1d1b22';$('filt').hidden=false;$('mtools2').hidden=marca==id;$('mkb').hidden=!!VIS}
@@ -946,13 +948,13 @@ let vezL=0,relojL;
 async function armaL(){
  const d=$('com'),v=++vezL,con=$('comk')?.checked,cl=$('comp')?.value.trim()||'',dice=t=>{$('comm').textContent=t};$('come').disabled=$('comc').disabled=true;$('comw').hidden=!con;
  if(con&&plano(cl).length<6)return dice('Usa una clave de al menos 6 letras o números.');dice('Preparando tu link…');
- try{const s=con&&dueno()?null:await miA(ses),h=con?'ver='+await cierra(s?{n:ses,s}:{n:ses,k:lee('llave','')},cl):s;if(v!=vezL)return;d.link=location.origin+location.pathname+'#'+h;d.con=con;$('come').disabled=$('comc').disabled=false;dice('')}
+ try{const s=con&&dueno()?null:await miA(ses),h=con?'ver='+await cierra(s?{n:ses,s}:{n:ses,k:lee('llave',''),f:mias.filter(esCarp).map(({id,nombre,color,r,g})=>({id,nombre,color,r,g})),h:hoja,v:esCarp(actual())?view:''},cl):s;if(v!=vezL)return;d.link=location.origin+location.pathname+'#'+h;d.con=con;$('come').disabled=$('comc').disabled=false;dice('')}
  catch(x){if(v==vezL)dice('No pude armar el link. Revisa tu conexión y prueba de nuevo.')}
 }
-async function comparte(){
+async function comparte(con){
  if(!await conSesion())return;const n=misIds().size,d=$('com'),pega='<label for="coml">¿Te mandaron un link? Pégalo aquí</label><input id="coml" autocomplete="off" inputmode="url"><div class="fila"><button data-cierra>Volver</button></div>';
  d.innerHTML=`<h3 id="comt">Comparte tu colección</h3>${n?`<p>Tu amigo abre el link, ve tus ${pl(n.toLocaleString('es-CL'))} y las compara con las suyas. Lleva tu nombre y qué cartas tienes. No lleva lo que pagaste.</p><label class="chk"><input type="checkbox" id="comk">Pedir una clave para verla</label><div id="comw" hidden><label for="comp">Clave</label><input id="comp" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" value="${claveN()}"><p style="margin-top:8px">${dueno()?'Verá tu álbum con las fotos de tus cartas, siempre al día. ':''}Mándale la clave aparte del link.</p></div><div class="fila"><button class="si" id="come" disabled>Enviar link</button><button id="comc" disabled>Copiar link</button></div><p id="comm" role="status">Preparando tu link…</p>`:'<p>Todavía no tienes cartas para compartir. Sácale una foto a la primera.</p><div class="fila"><button class="si" data-esc>Sacar foto</button></div>'}${pega}`;
- if(!d.open)d.showModal();if(n)armaL();
+ if(!d.open)d.showModal();if(n){if(con===1)$('comk').checked=true;armaL()}
 }
 // Agregar una carta suelta: pide iniciar sesion la primera vez
 let alEntrar=null;const conSesion=()=>ses?Promise.resolve(true):new Promise(ok=>{alEntrar=ok;sesion()}),juega=()=>demo()&&!puede()?Promise.resolve(true):conSesion();
@@ -1289,7 +1291,7 @@ document.addEventListener('click',async e=>{
  if(b.id=='aqu'&&confirm(`¿Quitar a ${a.n} de tus amigos?`)){amigos=amigos.filter(x=>claveA(x.n)!=claveA(a.n));pon(clave('amigos'),amigos);amigosH();location.hash=''}
  if(b.id=='mgu2')nueva(null,limpiaR({q:$('q2').value,...fl}));
  if(b.id=='mgua'){const x=ideaDe(view);if(await juega()){const k=crea(x.nombre,x.color,x.r);home();location.hash='mia-'+k.id}}
- if(b.id=='mcom'){const x=actual()||ideaDe(view);manda(`Mira esta colección de cartas: ${x.nombre}`,linkIdea(x))}
+ if(b.id=='mcom'&&dueno()&&esCarp(actual()))comparte(1);else if(b.id=='mcom'){const x=actual()||ideaDe(view);manda(`Mira esta colección de cartas: ${x.nombre}`,linkIdea(x))}
 });
 $('com').addEventListener('click',async e=>{
  const d=$('com'),i=e.target.id;if(e.target==d||e.target.closest('[data-cierra],[data-esc]'))d.close();
@@ -1363,7 +1365,7 @@ document.addEventListener('visibilitychange',()=>document.hidden||releeG());addE
 document.addEventListener('visibilitychange',nuevaPag);addEventListener('pageshow',nuevaPag)}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({f,ord,org,q:$('q2').value,view}));
 const start=async d=>{
- try{try{const v=JSON.parse(sessionStorage.visita||'null');if(v?.k){VIS=v;ses=''}}catch(x){}
+ try{try{const v=JSON.parse(sessionStorage.visita||'null');if(v?.k){VIS=v;VIS.f=carpV(v.f);ses='';ordV()}}catch(x){}
   // usd es el precio de la versión normal y u1 el de la 1ª edición
   all=await bajaJ('cards.json');all.forEach(c=>{const u0=c.usd||null;Object.defineProperties(c,{pu:{value:u0},usd:{enumerable:true,get:()=>base1(c)&&idi(c)!='japonés'?Math.round(c.ue*(idi(c)=='inglés'?1:B1ES)*100)/100:enJap(c)?Math.min(c.j,u0||c.j):c.ed1&&c.u1&&c.s!='base'?c.u1:u0,set(){}},ed1:{get:()=>c.o0?c.e1||0:tengo[c.tid]?.v?1:0},own:{get:()=>c.o0||(c.tid&&(tengo[c.tid]||enCol.has(c.tid))?1:0)},q:{get:()=>cant(c)}})});
   await Promise.all([cSets().catch(()=>{}),abreMio()]);if(!conAlbum())await cDemo();leeMio();refCol();barra();try{const m=META=await bajaJ('meta.json');DOL=m.dolar||DOL;const[y,mo,da]=m.fecha.split('-');FECHA=new Date(y,mo-1,da).toLocaleDateString('es-CL',{day:'numeric',month:'long',year:'numeric'});HOYP=+new Date(y,mo-1,da,12)}catch(e){}HOYP||=Date.now();org=d?.org||'set';home();if(d?.view&&d.view==location.hash.slice(1)){view=d.view;f=d.f;ord=d.ord;$('q2').value=d.q}route();const cerca=new IntersectionObserver(v=>{if(v.some(x=>x.isIntersecting)){cerca.disconnect();cCartas().then(()=>{amigosH();gusto()},()=>{})}},{rootMargin:'150px'});cerca.observe($('ami'))}
